@@ -345,9 +345,10 @@
       escapeHTML(story.title) +
       paywall +
       `</a></h3>` +
+      `<span class="cat">${icon(topic.icon)}${escapeHTML(topic.label)}</span>` +
       summary +
       note +
-      `<div class="refs">${refs}<span class="cat">${icon(topic.icon)}${escapeHTML(topic.label)}</span></div>` +
+      `<div class="refs">${refs}</div>` +
       `</div></article>`
     );
   }

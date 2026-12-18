@@ -689,7 +689,11 @@ fieldset:has(input:checked) .bulk {
   display: grid;
   grid-template-columns: 52px minmax(0, 1fr);
   column-gap: 20px;
-  padding: 15px 0 15px 14px;
+  padding: 13px 0 13px 14px;
+  border-top: 1px solid var(--line);
+}
+.day + .it {
+  border-top: 0;
 }
 .it::before {
   content: "";
@@ -760,21 +764,35 @@ fieldset:has(input:checked) .bulk {
 .fav[aria-pressed="true"] .ic {
   fill: currentColor;
 }
-/* A story: headline, then who wrote it and what it is about, then two lines of summary. */
+/* A story: headline with the topic on its right, summary, sources. */
 .body {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 16px;
+  align-items: baseline;
   min-width: 0;
+}
+.body > * {
+  grid-column: 1 / -1;
+}
+.body > h3 {
+  grid-column: 1;
+}
+.body > .cat {
+  grid-column: 2;
+  align-items: baseline;
+  font-size: 13px;
+  color: var(--muted);
+}
+.body > .cat .ic {
+  align-self: center;
 }
 .it h3 {
   margin: 0;
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.35;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
   color: var(--title);
-}
-.it.k-hot h3 {
-  font-size: 20px;
 }
 .it h3 a {
   overflow-wrap: anywhere;
@@ -804,10 +822,9 @@ fieldset:has(input:checked) .bulk {
   height: 13px;
 }
 .it p {
-  order: 2;
   margin: 6px 0 0;
-  font-size: 15.5px;
-  line-height: 1.6;
+  font-size: 14px;
+  line-height: 1.5;
   color: var(--para);
   overflow-wrap: anywhere;
   display: -webkit-box;
@@ -817,13 +834,12 @@ fieldset:has(input:checked) .bulk {
   overflow: hidden;
 }
 .note {
-  order: 3;
   margin-top: 9px;
   padding: 6px 12px 7px;
   border-left: 2px solid color-mix(in srgb, var(--note) 75%, transparent);
   border-radius: 0 4px 4px 0;
   background: color-mix(in srgb, var(--note) 5%, var(--bg));
-  font-size: 15px;
+  font-size: 14px;
   color: var(--title);
 }
 .note b {
@@ -832,21 +848,16 @@ fieldset:has(input:checked) .bulk {
   margin-right: 6px;
 }
 .refs {
-  order: 1;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  justify-content: flex-end;
   gap: 0 5px;
-  margin-top: 3px;
+  margin-top: 6px;
   font-size: 13px;
   color: var(--muted);
 }
 .refs a {
   color: var(--link);
-}
-.refs .cat {
-  order: 1;
-  margin-left: 13px;
 }
 #more {
   padding: 16px 0;
@@ -1298,6 +1309,17 @@ b.low {
     border-width: 1px 0 0;
     border-radius: 14px 14px 0 0;
     --slide-from: 0 100%;
+  }
+  /* No room for the topic next to the headline: it goes down to the sources. */
+  .body > h3 {
+    grid-column: 1 / -1;
+  }
+  .body > .cat {
+    grid-area: 9 / 2;
+  }
+  .body > .refs {
+    grid-area: 9 / 1;
+    justify-content: flex-start;
   }
   .it {
     grid-template-columns: 46px minmax(0, 1fr);
