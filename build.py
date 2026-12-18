@@ -67,8 +67,6 @@ for _source in config.SOURCES:
     _source["key"] = slug(_source["name"])
     SOURCES.setdefault(_source["key"], _source)
 
-TOPIC_IDS = {topic["id"] for topic in config.TOPICS}
-
 
 # --- Text and links
 class _TextExtractor(HTMLParser):
@@ -658,8 +656,7 @@ def stories_from_releases(releases: dict) -> tuple[list[dict], dict]:
                 "refs": [["kernel.org", url], ["Announcement", announcement]],
                 "version": version,
                 "rating": rating,
-                "topic": "releases",
-                "prerated": 1,  # rating and topic are set here, not by keywords
+                "prerated": 1,  # the rating is set here, not by keywords
             }
         )
     return stories, status
@@ -750,34 +747,35 @@ def relevance(title: str, summary: str, major: int, deep: bool = False) -> float
     return score
 
 
-def pick_topic(story: dict, source: dict, major: int) -> str:
+def pick_topics(story: dict, source: dict, major: int) -> list[str]:
     """
-    Choose the topic of a story.
+    List the topics of a story: every topic with a keyword in it.
 
-    The topic with the most keyword hits wins; title hits count three times.
+    The one with the most keyword hits comes first; title hits count three times.
 
     :param story: the story
     :param source: the source it comes from
     :param major: the major version of the current mainline kernel
-    :return: the topic's id
+    :return: the ids of the topics, at least one
     """
     title, summary = story["title"], story.get("summary", "")
+    scores = {
+        topic_id: 3 * count_matches(patterns, title) + count_matches(patterns, summary)
+        for topic_id, patterns in TOPIC_KEYWORDS
+    }
+    found = [topic_id for topic_id in scores if scores[topic_id]]
+    found.sort(key=lambda topic_id: -scores[topic_id])
+
     names_a_release = kernel_versions(title, major) and RELEASE_WORDS.search(title)
     if RELEASE_TITLE.search(title) or names_a_release:
-        return "releases"
-
-    best, best_score = None, 0
-    for topic_id, patterns in TOPIC_KEYWORDS:
-        score = 3 * count_matches(patterns, title) + count_matches(patterns, summary)
-        if score > best_score:
-            best, best_score = topic_id, score
-    if best:
-        return best
+        return ["releases", *found]
+    if found:
+        return found
 
     for topic_id, patterns in TOPIC_SOFT_KEYWORDS:
         if count_matches(patterns, title + " " + summary):
-            return topic_id
-    return source.get("topic") or config.DEFAULT_TOPIC
+            return [topic_id]
+    return [source.get("topic") or config.DEFAULT_TOPIC]
 
 
 def is_dont_miss(story: dict, source: dict) -> bool:
@@ -838,7 +836,7 @@ def rate(story: dict, source: dict, major: int) -> int | None:
 
 def classify(story: dict, major: int) -> bool:
     """
-    Fill in the rating and the topic of a story.
+    Fill in the rating and the topics of a story.
 
     :param story: the story, changed in place
     :param major: the major version of the current mainline kernel
@@ -848,15 +846,16 @@ def classify(story: dict, major: int) -> bool:
     if not source:
         return False
     if story.get("prerated"):
+        story["topics"] = ["releases"]
         return True
     rating = rate(story, source, major)
     if rating is None:
         return False
     story["rating"] = rating
-    story["topic"] = pick_topic(story, source, major)
+    story["topics"] = pick_topics(story, source, major)
 
     # linux-next snapshots are daily routine.
-    is_release_news = story["rating"] == SELECTED and story["topic"] == "releases"
+    is_release_news = story["rating"] == SELECTED and story["topics"][0] == "releases"
     if is_release_news and re.search(r"linux-next", story["title"], re.IGNORECASE):
         story["rating"] = FILTERED
     return True
@@ -931,7 +930,7 @@ def _release_covered_by(
     :param major: the major version of the current mainline kernel
     :return: the release story, or None when the story does not announce one
     """
-    if story.get("version") or story.get("topic") != "releases":
+    if story.get("version") or story["topics"][0] != "releases":
         return None
     if SOURCES[story["source"]]["type"] != "press":
         return None
@@ -954,7 +953,6 @@ REFRESHED_FIELDS = (
     "points",
     "comments",
     "rating",
-    "topic",
     "version",
     "prerated",
     "url",
@@ -1160,8 +1158,6 @@ def select_stories(store: dict, now: int) -> list[dict]:
             continue
         for name in names & notes.keys():
             story["note"] = notes[name]
-        if story["topic"] not in TOPIC_IDS:
-            story["topic"] = config.DEFAULT_TOPIC
         if story["source"] == "hacker-news":
             story["summary"] = (
                 f"{story.get('points', 0)} points and {story.get('comments', 0)} "
@@ -1192,7 +1188,7 @@ def page_data(stories: list[dict], store: dict, now: int) -> dict:
             "summary": story.get("summary", ""),
             "source": story["source"],
             "type": SOURCES[story["source"]]["type"],
-            "topic": story["topic"],
+            "topics": story["topics"],
             "rating": story["rating"],
             "refs": story["refs"],
         }

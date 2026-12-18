@@ -44,9 +44,10 @@ relevance score from the keyword lists in `config.py`:
   hidden until the reader turns on "Show filtered"
 - everything else from the general-interest feeds is dropped
 
-Topics are assigned the same way. Keywords get things wrong now and then; fix a
-misfire by editing the lists and running `python3 build.py --offline`. Entries
-that were dropped are not stored, so use `--full` to give them a second chance.
+Topics are assigned the same way, and a story can have several. Keywords get
+things wrong now and then; fix a misfire by editing the lists and running
+`python3 build.py --offline`. Entries that were dropped are not stored, so use
+`--full` to give them a second chance.
 
 Press coverage of a release ("Linux 7.4-rc7 released") is folded into the
 kernel.org item for that version, as extra links.

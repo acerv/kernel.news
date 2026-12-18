@@ -103,7 +103,7 @@
     "summary",
     "source",
     "type",
-    "topic",
+    "topics",
     "rating",
     "refs",
     "paywalled",
@@ -123,11 +123,12 @@
   for (const story of STORIES) {
     story.day = dayKey(new Date(story.published * 1000));
     story.refs = Array.isArray(story.refs) ? story.refs : [];
+    story.topics = Array.isArray(story.topics) ? story.topics : [];
     story.searchText = [
       story.title,
       story.summary,
       (SOURCES[story.source] || {}).label,
-      (TOPICS[story.topic] || {}).label,
+      ...story.topics.map((id) => (TOPICS[id] || {}).label),
       (TYPES[story.type] || {}).label,
       story.note,
       ...story.refs.map((ref) => ref[0]),
@@ -165,11 +166,12 @@
     .slice()
     .sort((a, b) => (storiesPerSource[b.id] || 0) - (storiesPerSource[a.id] || 0));
 
-  // The three groups of checkboxes. `field` names the story field, the filter
-  // and the URL parameter at once.
+  // The three groups of checkboxes. `field` names the filter and the URL
+  // parameter, `idsOf` gives the options a story belongs to.
   const FACETS = [
     {
       field: "type",
+      idsOf: (story) => [story.type],
       title: "Type",
       options: DATA.types,
       tip:
@@ -178,12 +180,16 @@
     },
     {
       field: "topic",
+      idsOf: (story) => story.topics,
       title: "Topic",
       options: DATA.topics,
-      tip: "What the story is about. Assigned by keyword rules, so now and then it is wrong.",
+      tip:
+        "What the story is about, often more than one thing. Assigned by keyword rules, " +
+        "so now and then it is wrong.",
     },
     {
       field: "source",
+      idsOf: (story) => [story.source],
       title: "Source",
       options: sourcesByVolume,
       tip: "Where the story was collected from.",
@@ -220,6 +226,15 @@
   const facetValue = (facet, ids) =>
     ids.length === 0 || ids.length === facet.options.length ? null : new Set(ids);
 
+  // With most of the boxes ticked, the filter is about the ones left out.
+  const isExclusion = (facet, ticked) => ticked.size > facet.options.length / 2;
+
+  function passesFacet(story, facet, ticked) {
+    const isTicked = (id) => ticked.has(id);
+    const ids = facet.idsOf(story);
+    return isExclusion(facet, ticked) ? ids.every(isTicked) : ids.some(isTicked);
+  }
+
   // A set of filters as a URL query string. With `withoutSearch` the search words and
   // the favourites view are left out: that is the form presets and "my
   // filters" are stored in.
@@ -232,11 +247,11 @@
       const ticked = given[facet.field];
       if (!ticked) continue;
       const ids = facet.options.map((option) => option.id);
-      const on = ids.filter((id) => ticked.has(id));
-      const off = ids.filter((id) => !ticked.has(id));
       // Whichever list is shorter: "bpf,mm" or "-bpf,-mm".
-      const excluded = off.map((id) => "-" + id);
-      params.set(facet.field, (on.length <= off.length ? on : excluded).join(","));
+      const names = isExclusion(facet, ticked)
+        ? ids.filter((id) => !ticked.has(id)).map((id) => "-" + id)
+        : ids.filter((id) => ticked.has(id));
+      params.set(facet.field, names.join(","));
     }
     return params.toString().replace(/%2C/g, ",");
   }
@@ -254,8 +269,7 @@
       if (value === null) continue;
       const ids = facet.options.map((option) => option.id);
       const names = value.split(",").filter(Boolean);
-      const isExclusion = names.every((name) => name[0] === "-");
-      const ticked = isExclusion
+      const ticked = names.every((name) => name[0] === "-")
         ? ids.filter((id) => !names.includes("-" + id))
         : ids.filter((id) => names.includes(id));
       result[facet.field] = facetValue(facet, ticked);
@@ -285,7 +299,7 @@
     }
     for (const facet of FACETS) {
       const ticked = given[facet.field];
-      if (facet.field !== exceptField && ticked && !ticked.has(story[facet.field])) return false;
+      if (facet.field !== exceptField && ticked && !passesFacet(story, facet, ticked)) return false;
     }
     for (const word of given.words) {
       if (!story.searchText.includes(word)) return false;
@@ -306,7 +320,9 @@
     openInNewTab ? ' target="_blank" rel="noopener"' : ' rel="noopener"';
 
   function storyHTML(story) {
-    const topic = TOPICS[story.topic] || { label: "Other", icon: "hash" };
+    // Of its topics, show the one the reader asked for, or else the main one.
+    const topicId = story.topics.find((id) => filters.topic?.has(id)) || story.topics[0];
+    const topic = TOPICS[topicId] || { label: "Other", icon: "hash" };
     const type = TYPES[story.type] || { label: "", icon: "paper" };
     const source = SOURCES[story.source] || { label: (story.refs[0] || [""])[0] };
     const published = new Date(story.published * 1000);
@@ -404,8 +420,7 @@
       const countByOption = {};
       for (const story of STORIES) {
         if (!matches(story, filters, facet.field)) continue;
-        const option = story[facet.field];
-        countByOption[option] = (countByOption[option] || 0) + 1;
+        for (const id of facet.idsOf(story)) countByOption[id] = (countByOption[id] || 0) + 1;
       }
       for (const label of $$(`fieldset[data-key="${facet.field}"] label`)) {
         const count = countByOption[$("input", label).value] || 0;
@@ -499,7 +514,7 @@
   const selectedPerTopic = {};
   for (const story of DATA.stories) {
     if (story.rating < SELECTED) continue;
-    selectedPerTopic[story.topic] = (selectedPerTopic[story.topic] || 0) + 1;
+    for (const id of story.topics) selectedPerTopic[id] = (selectedPerTopic[id] || 0) + 1;
   }
   const topicsByVolume = DATA.topics
     .slice()

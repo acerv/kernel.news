@@ -390,8 +390,9 @@ DISTRO_WORDS = {
 }
 
 # --------------------------------------------------------------------------
-# Topics: what the story is about. The topic with the most keyword hits wins
-# (title hits count three times); on a tie the one listed first wins.
+# Topics: what the story is about. A story gets every topic with a keyword in it;
+# the one with the most hits is its main topic (title hits count three times, and
+# on a tie the one listed first wins).
 # `soft` keywords are consulted only when nothing else matched.
 # --------------------------------------------------------------------------
 TOPICS = [
