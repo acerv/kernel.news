@@ -32,7 +32,7 @@
   <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.9M12 16.8v.1"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 5v14" stroke-width="2.4"/><path d="M9 7h11M9 12h11M9 17h7"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4.5L6 20z"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
   <!-- types -->
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></symbol>
@@ -62,54 +62,36 @@
 </svg>
 
 <main>
-  <div class="layout">
-    <aside id="aside">
-      <div class="sheethead">@@TITLE@@<button type="button" id="closefilt" aria-label="Close filters"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-      <a class="brand" href="./" aria-label="@@TITLE@@">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 6v20" stroke="var(--hot)" stroke-width="2.6" stroke-linecap="round"/><path d="M13 9h13M13 16h13M13 23h8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
-        <div>@@BRAND@@</div>
-      </a>
-      <div class="scroll">
-        <form id="form" onsubmit="return false">
-          <div class="view" role="group" aria-label="Which stories">
-            <button type="button" data-v="sel" data-tip="Selection" aria-label="Selection"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></button>
-            <button type="button" data-v="fav" data-tip="My favourites" aria-label="My favourites"><svg class="ic heart" aria-hidden="true"><use href="#i-heart"/></svg><span class="n" id="favn"></span></button>
-            <button type="button" data-v="mine" aria-label="My filters"><svg class="ic" aria-hidden="true"><use href="#i-funnel"/></svg></button>
-          </div>
-          <div class="preset"><select id="preset" aria-label="Filter presets"></select></div>
-          <fieldset class="rate">
-            <p class="legend"><b id="l-all"></b> stories, <b id="l-sel"></b> selected and <span class="nw"><button type="button" class="onlyhot" data-tip="Show only these"><i class="bar"></i><b id="l-hot"></b> don't miss</button>.</span></p>
-            <label><input type="checkbox" class="switch" id="low"> Show filtered
-              <button type="button" class="q" data-tip="Routine traffic: stable point releases, individual CVEs, posts that only brush the kernel. Grey bar in the list." aria-label="What is filtered"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg></button>
-              <span class="n" id="l-low"></span></label>
-          </fieldset>
-          <div id="facets"></div>
-        </form>
-      </div>
-      <div class="foot">
-        <button type="button" id="b-about" data-tip="About" aria-label="About"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button>
-        <button type="button" id="b-prefs" data-tip="Settings" aria-label="Settings"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button>
-      </div>
-    </aside>
+  <header class="masthead">
+    <a class="brand" href="./" aria-label="@@TITLE@@">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 6v20" stroke="var(--hot)" stroke-width="2.6" stroke-linecap="round"/><path d="M13 9h13M13 16h13M13 23h8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div>@@BRAND@@</div>
+    </a>
+    <button type="button" id="b-about" data-tip="About" aria-label="About"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button>
+    <button type="button" id="b-prefs" data-tip="Settings" aria-label="Settings"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button>
+  </header>
 
-    <div>
-      <div class="top">
-        <div class="searchbar">
-          <label class="search">
-            <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
-            <input type="search" id="q" placeholder="Search kernel news" autocomplete="off" spellcheck="false">
-            <kbd title="Press / to search">/</kbd>
-          </label>
-          <button type="button" class="filt" id="filt" aria-label="Filters"><svg class="ic" aria-hidden="true"><use href="#i-funnel"/></svg></button>
-        </div>
-        <div class="count"><span><span id="newc"></span><span id="count"></span></span><span class="upd" data-tip="Last update"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span id="upd"></span></span></div>
-      </div>
-      <section class="now" id="now" aria-label="Current kernel releases" hidden></section>
-      <div id="list"></div>
-      <div id="more" hidden>Loading more stories…</div>
-      <div class="empty" id="none" hidden>No stories with these filters. <button type="button" class="linkbtn" id="reset">Reset them</button></div>
+  <div class="top">
+    <div class="searchbar">
+      <label class="search">
+        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+        <input type="search" id="q" placeholder="Search kernel news" autocomplete="off" spellcheck="false">
+        <kbd title="Press / to search">/</kbd>
+      </label>
+      <button type="button" id="b-fav" data-tip="My favourites" aria-label="My favourites"><svg class="ic heart" aria-hidden="true"><use href="#i-heart"/></svg><span id="favn"></span></button>
+      <button type="button" id="b-mine" data-tip="My filters" aria-label="My filters" hidden><svg class="ic" aria-hidden="true"><use href="#i-bookmark"/></svg></button>
+      <button type="button" id="b-filters" aria-label="Filters"><svg class="ic" aria-hidden="true"><use href="#i-funnel"/></svg><span class="word">Filters</span><span id="filtn"></span></button>
     </div>
+    <div class="topicbar">
+      <div class="topics" id="topics" role="group" aria-label="Topics"></div>
+      <button type="button" class="linkbtn" id="moretopics" aria-controls="topics">More</button>
+    </div>
+    <div class="count"><span><span id="newc"></span><span id="count"></span></span><span class="upd" data-tip="Last update"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span id="upd"></span></span></div>
   </div>
+  <section class="now" id="now" aria-label="Current kernel releases" hidden></section>
+  <div id="list"></div>
+  <div id="more" hidden>Loading more stories…</div>
+  <div class="empty" id="none" hidden>No stories with these filters. <button type="button" class="linkbtn" id="reset">Reset them</button></div>
 
   <noscript>
     <div class="plain">
@@ -123,9 +105,22 @@
 </main>
 
 <nav class="tl" id="tl" aria-label="Jump to a day" hidden><div class="tk"></div><span class="tt" hidden></span></nav>
-<div id="shade" hidden></div>
 <div id="tip" role="tooltip" hidden></div>
 <button type="button" class="toast" id="toast" hidden>New stories are available<small>reload</small></button>
+
+<dialog id="filters" aria-label="Filters">
+  <div class="dh"><b>Filters</b><form method="dialog"><button class="close" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></form></div>
+  <form class="db" id="form" onsubmit="return false">
+    <div class="preset"><select id="preset" aria-label="Filter presets"></select></div>
+    <fieldset class="rate">
+      <p class="legend"><b id="l-all"></b> stories, <b id="l-sel"></b> selected and <span class="nw"><button type="button" class="onlyhot" data-tip="Show only these"><i class="bar"></i><b id="l-hot"></b> don't miss</button>.</span></p>
+      <label><input type="checkbox" class="switch" id="low"> Show filtered
+        <button type="button" class="q" data-tip="Routine traffic: stable point releases, individual CVEs, posts that only brush the kernel. Grey bar in the list." aria-label="What is filtered"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg></button>
+        <span class="n" id="l-low"></span></label>
+    </fieldset>
+    <div id="facets"></div>
+  </form>
+</dialog>
 
 <dialog id="about" aria-labelledby="ptitle">
   <nav class="tabs" role="tablist">
@@ -173,7 +168,7 @@
     <label class="opt"><input type="checkbox" id="o-remember"> Remember my filters between visits</label>
     <div class="mine" id="mine">
       <b>My filters</b>
-      <p>Set the filters you like in the sidebar, then save them here. The funnel next to the favourites brings them back with one click.</p>
+      <p>Set the filters you like, then save them here. A bookmark next to the heart then turns them on and off.</p>
       <button type="button" class="btn" id="savemine">Save current filters</button><button type="button" class="linkbtn" id="delmine" hidden>remove</button><span id="minemsg"></span>
     </div>
     <p class="solo">Everything is stored only in this browser. <button type="button" class="linkbtn" id="wipe">Forget it all</button></p>

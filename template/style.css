@@ -11,7 +11,6 @@
   --faint: #2c343e;
   --input: #191e25;
   --panel: #1b2128;
-  --sheet: #181d24;
   --tip: #222a33;
   --tab-on: #273039;
   --link: #9fbbdb;
@@ -52,7 +51,6 @@
   --faint: #d5dbe1;
   --input: #fafbfc;
   --panel: #fafbfc;
-  --sheet: #f5f6f8;
   --tip: #fff;
   --tab-on: #e1e5ea;
   --link: #1f4f8a;
@@ -94,7 +92,7 @@ body {
   font: 15px/1.5 var(--font);
 }
 main {
-  max-width: 1190px;
+  max-width: 892px;
   margin: 0 auto;
   padding: 0 24px 64px;
 }
@@ -134,29 +132,38 @@ button {
   text-decoration: underline;
 }
 
-/* Two columns: filters on the left, stories on the right. */
-.layout {
-  display: grid;
-  grid-template-columns: 250px minmax(0, 1fr);
-  gap: 48px;
-}
-aside {
-  position: sticky;
-  top: 0;
-  align-self: start;
-  height: 100vh;
-  height: 100dvh;
+.masthead {
   display: flex;
-  flex-direction: column;
-  padding-top: 28px;
+  align-items: center;
+  gap: 6px;
+  padding-top: 18px;
+}
+.masthead button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  color: var(--muted);
+  cursor: pointer;
+}
+.masthead button:hover {
+  color: var(--title);
+  border-color: var(--border);
+}
+.masthead button .ic {
+  width: 16px;
+  height: 16px;
 }
 .brand {
   display: flex;
   align-items: center;
   gap: 9px;
   height: 46px;
-  flex: none;
-  margin-bottom: 12px;
+  margin-right: auto;
   font: 500 16px/1 var(--mono);
   color: var(--title);
   letter-spacing: -0.01em;
@@ -172,64 +179,7 @@ aside {
 .brand:hover {
   text-decoration: none;
 }
-aside .scroll {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  padding-right: 16px;
-  scrollbar-gutter: stable;
-  scrollbar-width: thin;
-  scrollbar-color: var(--scroll) transparent;
-}
-
-/* Selection / favourites / my filters. */
-.view {
-  display: flex;
-  gap: 2px;
-  padding: 2px;
-  margin-bottom: 14px;
-  background: var(--input);
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
-}
-.view button {
-  flex: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 26px;
-  padding: 0;
-  background: none;
-  border: 0;
-  border-radius: var(--r-sm);
-  color: var(--muted);
-  font-size: 12px;
-  cursor: pointer;
-}
-.view button:hover {
-  color: var(--title);
-}
-.view button.on {
-  background: var(--tab-on);
-  color: var(--title);
-}
-.view button.empty {
-  opacity: 0.45;
-}
-.view button.empty:hover {
-  opacity: 0.8;
-}
-.view .heart {
-  color: var(--fav);
-  fill: currentColor;
-  width: 13px;
-  height: 13px;
-}
-.view .n {
-  font-variant-numeric: tabular-nums;
-}
-
+/* The Filters panel. */
 .preset select {
   width: 100%;
   appearance: none;
@@ -314,7 +264,7 @@ legend {
   letter-spacing: 0.06em;
   color: var(--muted);
 }
-aside label {
+#form label {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -322,21 +272,21 @@ aside label {
   padding: 2px 0;
   cursor: pointer;
 }
-aside label .n {
+#form label .n {
   margin-left: auto;
   color: var(--muted);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
-aside label.zero {
+#form label.zero {
   opacity: 0.45;
 }
-fieldset[data-key="source"] label.zero:has(input:checked) {
+fieldset[data-key="source"] label.zero:not(:has(input:checked)) {
   display: none;
 }
-aside input[type="checkbox"] {
+#form input[type="checkbox"] {
   margin: 0;
-  accent-color: var(--check);
+  accent-color: var(--fav);
 }
 .cat {
   white-space: nowrap;
@@ -351,7 +301,7 @@ aside input[type="checkbox"] {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.all {
+.bulk {
   display: none;
   padding: 0 2px;
   background: none;
@@ -362,27 +312,20 @@ aside input[type="checkbox"] {
   letter-spacing: normal;
   cursor: pointer;
 }
-.q + .all {
+.q + .bulk {
   margin-left: auto;
 }
-.all:hover {
+.bulk:hover {
   text-decoration: underline;
 }
-.all + .all::before {
+.bulk + .bulk::before {
   content: "· ";
   color: var(--muted);
   display: inline-block;
   margin-right: 4px;
 }
-legend:hover .all,
-fieldset:focus-within .all {
+fieldset:has(input:checked) .bulk {
   display: inline;
-}
-@media (hover: none) {
-  .all {
-    display: inline;
-    color: var(--muted);
-  }
 }
 .q {
   display: inline-flex;
@@ -436,35 +379,7 @@ fieldset:focus-within .all {
   background: #fff;
 }
 
-.foot {
-  display: flex;
-  gap: 6px;
-  width: calc(100% - 16px);
-  flex: none;
-  margin: 10px 0 12px;
-}
-.foot button {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px 0;
-  background: var(--input);
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
-  color: var(--text);
-  cursor: pointer;
-}
-.foot button:hover {
-  color: var(--title);
-  border-color: var(--border-hi);
-}
-.foot .ic {
-  width: 16px;
-  height: 16px;
-}
-
-/* Search stays put while the list scrolls under it. */
+/* Search and topics stay put while the list scrolls under them. */
 .top {
   position: sticky;
   top: 0;
@@ -484,7 +399,7 @@ fieldset:focus-within .all {
 .searchbar {
   display: flex;
   gap: 8px;
-  padding: 28px 0 12px;
+  padding: 10px 0;
 }
 .search {
   flex: 1;
@@ -545,22 +460,92 @@ fieldset:focus-within .all {
 .search:has(input:not(:placeholder-shown)) kbd {
   display: none;
 }
-.filt {
-  display: none;
+.searchbar button {
   flex: none;
-  width: 46px;
-  height: 46px;
+  display: flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
+  min-width: 46px;
+  height: 46px;
+  padding: 0 14px;
   background: var(--input);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
   color: var(--text);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
 }
-.filt .ic {
-  width: 18px;
-  height: 18px;
+.searchbar button:hover {
+  border-color: var(--border-hi);
+  color: var(--title);
+}
+.searchbar button[aria-pressed="true"] {
+  border-color: var(--fav);
+  background: var(--tab-on);
+}
+.searchbar button .ic {
+  width: 17px;
+  height: 17px;
+}
+.searchbar button span:empty {
+  display: none;
+}
+.searchbar .heart {
+  color: var(--fav);
+  fill: currentColor;
+}
+#filtn {
+  color: var(--fav);
+}
+.topicbar {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+.topics {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  height: 30px;
+  overflow: hidden;
+}
+.topics.open {
+  height: auto;
+}
+.topics button {
+  flex: none;
+  height: 30px;
+  padding: 0 11px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  color: var(--text);
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.topics button:hover {
+  border-color: var(--border-hi);
+  color: var(--title);
+}
+.topics button[aria-pressed="true"] {
+  background: var(--title);
+  border-color: var(--title);
+  color: var(--bg);
+}
+.topics button:focus-visible {
+  outline-offset: -3px;
+}
+#moretopics {
+  flex: none;
+  height: 30px;
+  font-size: 13px;
 }
 .count {
   display: flex;
@@ -692,7 +677,6 @@ fieldset:focus-within .all {
   color: var(--day);
   font-size: 14px;
   font-weight: 600;
-  scroll-margin-top: 118px;
 }
 .day::after {
   content: "";
@@ -707,7 +691,6 @@ fieldset:focus-within .all {
   grid-template-columns: 52px minmax(0, 1fr);
   column-gap: 20px;
   padding: 15px 0 15px 14px;
-  scroll-margin-top: 118px;
 }
 .it::before {
   content: "";
@@ -885,7 +868,7 @@ fieldset:focus-within .all {
   position: fixed;
   z-index: 6;
   top: 122px;
-  right: max(6px, (100vw - 1190px) / 2 - 40px);
+  right: max(6px, (100vw - 892px) / 2 - 40px);
   width: 40px;
   cursor: pointer;
   user-select: none;
@@ -942,7 +925,7 @@ fieldset:focus-within .all {
   font-size: 11.5px;
   margin-left: 6px;
 }
-@media (max-width: 1290px) {
+@media (max-width: 960px) {
   main {
     padding-right: 62px;
   }
@@ -1179,6 +1162,34 @@ b.low {
   --c: var(--link);
 }
 
+/* A panel on the right side, or at the bottom of a narrow screen. */
+#filters {
+  width: 340px;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  border-width: 0 0 0 1px;
+  border-radius: 0;
+  overflow: hidden;
+  animation: slide-in 0.2s ease;
+  --slide-from: 100% 0;
+}
+#filters[open] {
+  display: flex;
+  flex-direction: column;
+}
+#filters .db {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll) transparent;
+}
+@keyframes slide-in {
+  from {
+    translate: var(--slide-from);
+  }
+}
+
 #prefs {
   max-width: 520px;
 }
@@ -1239,9 +1250,6 @@ b.low {
   padding-top: 18px;
   border-top: 1px solid var(--faint);
 }
-.mine.lit {
-  animation: flash 1.8s ease-out;
-}
 .mine p,
 .solo {
   color: var(--muted);
@@ -1274,90 +1282,26 @@ b.low {
   margin: 26px 0 0;
 }
 
-/* Narrow screens: one column, the filters slide up from the bottom. */
-.sheethead,
-#shade {
-  display: none;
-}
+/* Narrow screens. */
 @media (max-width: 860px) {
   main {
     padding-right: 24px;
   }
-  .layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
   .tl {
     display: none;
-  }
-  .filt {
-    display: flex;
-  }
-  .searchbar {
-    padding-top: 14px;
   }
   .search kbd {
     display: none;
   }
-  aside {
-    position: fixed;
-    z-index: 20;
-    inset: auto 0 0 0;
-    height: auto;
-    max-height: 86vh;
-    max-height: 86dvh;
-    padding: 0 20px;
-    background: var(--sheet);
-    border-top: 1px solid var(--border);
-    border-radius: 14px 14px 0 0;
-    transform: translateY(102%);
-    visibility: hidden;
-    transition:
-      transform 0.22s ease,
-      visibility 0s 0.22s;
-  }
-  aside.open {
-    transform: none;
-    visibility: visible;
-    transition: transform 0.22s ease;
-  }
-  aside .brand {
-    display: none;
-  }
-  .sheethead {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex: none;
-    padding: 14px 0 10px;
-    font: 500 15px/1 var(--mono);
-    color: var(--title);
-  }
-  .sheethead button {
-    display: flex;
-    padding: 6px;
-    margin-right: -6px;
-    background: none;
-    border: 0;
-    color: var(--muted);
-    cursor: pointer;
-  }
-  .sheethead .ic {
-    width: 18px;
-    height: 18px;
-  }
-  aside .scroll {
-    padding-right: 0;
-  }
-  .foot {
+  #filters {
     width: 100%;
-  }
-  #shade {
-    display: block;
-    position: fixed;
-    z-index: 19;
-    inset: 0;
-    background: var(--backdrop);
+    max-width: none;
+    height: auto;
+    max-height: 86dvh;
+    margin: auto 0 0;
+    border-width: 1px 0 0;
+    border-radius: 14px 14px 0 0;
+    --slide-from: 0 100%;
   }
   .it {
     grid-template-columns: 46px minmax(0, 1fr);
@@ -1367,15 +1311,25 @@ b.low {
     -webkit-line-clamp: 4;
     line-clamp: 4;
   } /* short lines: let summaries run longer */
-  .day,
-  .it {
-    scroll-margin-top: 104px;
-  }
   .rels {
     gap: 4px 12px;
   }
 }
 @media (max-width: 560px) {
+  .searchbar .word,
+  #moretopics {
+    display: none;
+  }
+  .searchbar button {
+    padding: 0 10px;
+  }
+  /* One row to swipe, up to the edge of the screen. */
+  .topics {
+    flex-wrap: nowrap;
+    margin-right: -24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
   #about[open] {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
@@ -1412,8 +1366,7 @@ b.low {
 }
 
 /* Without scripts: a plain list of the latest stories. */
-.nojs .layout,
-.nojs .tl {
+.nojs main > :not(noscript) {
   display: none;
 }
 .plain {

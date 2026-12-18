@@ -190,6 +190,8 @@
     },
   ];
 
+  const TOPIC_FACET = FACETS.find((facet) => facet.field === "topic");
+
   // Ready-made filter sets, written the way they appear in the URL.
   const PRESETS = [
     { id: "sel", label: "The selection", query: "" },
@@ -202,8 +204,8 @@
   ];
 
   // The filters in force. `show` is "selected", "hot" (don't miss only) or
-  // "all" (filtered stories too). A facet is null when all its boxes are
-  // ticked, otherwise the Set of ticked ids.
+  // "all" (filtered stories too). A facet is null when it lets everything
+  // through, otherwise the Set of ticked ids.
   const noFilters = () => ({
     search: "",
     show: "selected",
@@ -213,6 +215,10 @@
     source: null,
   });
   let filters = noFilters();
+
+  // The value of a facet: ticking nothing and ticking everything both mean "no filter".
+  const facetValue = (facet, ids) =>
+    ids.length === 0 || ids.length === facet.options.length ? null : new Set(ids);
 
   // A set of filters as a URL query string. With `withoutSearch` the search words and
   // the favourites view are left out: that is the form presets and "my
@@ -228,13 +234,9 @@
       const ids = facet.options.map((option) => option.id);
       const on = ids.filter((id) => ticked.has(id));
       const off = ids.filter((id) => !ticked.has(id));
-      if (!off.length) continue;
       // Whichever list is shorter: "bpf,mm" or "-bpf,-mm".
-      let value;
-      if (!on.length) value = "none";
-      else if (on.length <= off.length) value = on.join(",");
-      else value = off.map((id) => "-" + id).join(",");
-      params.set(facet.field, value);
+      const excluded = off.map((id) => "-" + id);
+      params.set(facet.field, (on.length <= off.length ? on : excluded).join(","));
     }
     return params.toString().replace(/%2C/g, ",");
   }
@@ -252,16 +254,11 @@
       if (value === null) continue;
       const ids = facet.options.map((option) => option.id);
       const names = value.split(",").filter(Boolean);
-      let ticked;
-      if (value === "none") {
-        ticked = new Set();
-      } else if (names.length && names.every((name) => name[0] === "-")) {
-        const excluded = new Set(names.map((name) => name.slice(1)));
-        ticked = new Set(ids.filter((id) => !excluded.has(id)));
-      } else {
-        ticked = new Set(ids.filter((id) => names.includes(id)));
-      }
-      result[facet.field] = ticked.size === ids.length ? null : ticked;
+      const isExclusion = names.every((name) => name[0] === "-");
+      const ticked = isExclusion
+        ? ids.filter((id) => !names.includes("-" + id))
+        : ids.filter((id) => names.includes(id));
+      result[facet.field] = facetValue(facet, ticked);
     }
     return result;
   }
@@ -426,25 +423,30 @@
 
   // ---- keeping the controls, the URL and the filters in step
 
-  function syncViewButtons() {
-    const view = $(".view");
+  function syncBar() {
     const saved = myFilters();
-    const mineActive = usingMyFilters();
-    const mineButton = $('[data-v="mine"]', view);
     $("#favn").textContent = Object.keys(favourites).length || "";
-    $('[data-v="sel"]', view).classList.toggle("on", !filters.favouritesOnly && !mineActive);
-    $('[data-v="fav"]', view).classList.toggle("on", filters.favouritesOnly);
-    mineButton.classList.toggle("on", mineActive);
-    mineButton.classList.toggle("empty", saved === null);
-    mineButton.dataset.tip = saved === null ? "My filters: set them up in Settings" : "My filters";
+    setPressed($("#b-fav"), filters.favouritesOnly);
+    $("#b-mine").hidden = saved === null;
+    setPressed($("#b-mine"), usingMyFilters());
     $("#delmine").hidden = saved === null;
+
+    for (const button of topicButtons) {
+      const id = button.dataset.topic;
+      const pressed = id ? Boolean(filters.topic?.has(id)) : !filters.topic;
+      setPressed(button, pressed);
+      if (pressed && button.offsetTop > 0) showAllTopics(true);
+    }
+
+    const facetsInUse = FACETS.filter((facet) => filters[facet.field]).length;
+    $("#filtn").textContent = facetsInUse + (filters.show === "selected" ? 0 : 1) || "";
   }
 
   function syncForm() {
     for (const facet of FACETS) {
       const ticked = filters[facet.field];
       for (const box of $$(`fieldset[data-key="${facet.field}"] input`)) {
-        box.checked = !ticked || ticked.has(box.value);
+        box.checked = Boolean(ticked?.has(box.value));
       }
     }
     $("#low").checked = filters.show === "all";
@@ -458,7 +460,7 @@
     const current = toQuery(filters, true);
     const preset = PRESETS.find((candidate) => canonical(candidate.query) === current);
     $("#preset").value = preset ? preset.id : "custom";
-    syncViewButtons();
+    syncBar();
   }
 
   function syncURL() {
@@ -475,9 +477,11 @@
 
   function readForm() {
     for (const facet of FACETS) {
-      const boxes = $$(`fieldset[data-key="${facet.field}"] input`);
-      const ticked = boxes.filter((box) => box.checked).map((box) => box.value);
-      filters[facet.field] = ticked.length === boxes.length ? null : new Set(ticked);
+      const ticked = $$(`fieldset[data-key="${facet.field}"] input:checked`);
+      filters[facet.field] = facetValue(
+        facet,
+        ticked.map((box) => box.value),
+      );
     }
   }
 
@@ -487,20 +491,72 @@
     filters = newFilters;
   }
 
-  // ---- sidebar
+  // ---- the buttons under and next to the search box
+
+  const setPressed = (button, pressed) => button.setAttribute("aria-pressed", pressed);
+
+  const selectedPerTopic = {};
+  for (const story of DATA.stories) {
+    if (story.rating < SELECTED) continue;
+    selectedPerTopic[story.topic] = (selectedPerTopic[story.topic] || 0) + 1;
+  }
+  const topicsByVolume = DATA.topics
+    .slice()
+    .sort((a, b) => (selectedPerTopic[b.id] || 0) - (selectedPerTopic[a.id] || 0));
+  const topicsEl = $("#topics");
+  topicsEl.innerHTML = [{ id: "", label: "All" }, ...topicsByVolume]
+    .map(
+      (topic) =>
+        `<button type="button" data-topic="${escapeHTML(topic.id)}">${escapeHTML(topic.label)}</button>`,
+    )
+    .join("");
+  const topicButtons = $$("button", topicsEl);
+
+  function showAllTopics(all) {
+    topicsEl.classList.toggle("open", all);
+    $("#moretopics").textContent = all ? "Less" : "More";
+    $("#moretopics").setAttribute("aria-expanded", all);
+  }
+  showAllTopics(false);
+  $("#moretopics").addEventListener("click", () => {
+    showAllTopics(!topicsEl.classList.contains("open"));
+  });
+
+  topicsEl.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    const id = button.dataset.topic;
+    const ticked = new Set(id ? filters.topic : []);
+    if (id && !ticked.delete(id)) ticked.add(id);
+    filters.topic = facetValue(TOPIC_FACET, [...ticked]);
+    applyFilters();
+  });
+
+  $("#b-fav").addEventListener("click", () => {
+    filters.favouritesOnly = !filters.favouritesOnly;
+    applyFilters();
+  });
+  $("#b-mine").addEventListener("click", () => {
+    setFilters(usingMyFilters() ? noFilters() : fromQuery(myFilters()));
+    applyFilters();
+  });
+  $("#b-filters").addEventListener("click", () => $("#filters").showModal());
+
+  // ---- the Filters panel
 
   const facetHTML = (facet) =>
     `<fieldset data-key="${facet.field}">` +
     `<legend>${escapeHTML(facet.title)} ` +
     `<button type="button" class="q" data-tip="${escapeHTML(facet.tip)}"` +
     ` aria-label="${escapeHTML(facet.tip)}">${icon("help")}</button>` +
-    `<button type="button" class="all" data-all="1">all</button>` +
-    `<button type="button" class="all" data-all="0">none</button>` +
+    `<button type="button" class="bulk" data-bulk="invert"` +
+    ` data-tip="Show everything except what is ticked">hide these</button>` +
+    `<button type="button" class="bulk" data-bulk="clear">clear</button>` +
     `</legend><div>` +
     facet.options.map(optionHTML).join("") +
     `</div></fieldset>`;
   const optionHTML = (option) =>
-    `<label><input type="checkbox" value="${escapeHTML(option.id)}" checked> ` +
+    `<label><input type="checkbox" value="${escapeHTML(option.id)}"> ` +
     `<span class="cat">${option.icon ? icon(option.icon) : ""}` +
     `<span class="tx">${escapeHTML(option.label)}</span></span> ` +
     `<span class="n"></span></label>`;
@@ -532,32 +588,15 @@
   });
 
   $("#form").addEventListener("click", (event) => {
-    const allOrNone = event.target.closest(".all");
-    const viewButton = event.target.closest(".view button");
-    if (allOrNone) {
-      for (const box of $$("input", allOrNone.closest("fieldset"))) {
-        box.checked = allOrNone.dataset.all === "1";
+    const bulkButton = event.target.closest(".bulk");
+    if (bulkButton) {
+      for (const box of $$("input", bulkButton.closest("fieldset"))) {
+        box.checked = bulkButton.dataset.bulk === "invert" && !box.checked;
       }
       readForm();
       applyFilters();
     } else if (event.target.closest(".onlyhot")) {
       filters.show = filters.show === "hot" ? "selected" : "hot";
-      applyFilters();
-    } else if (viewButton) {
-      const view = viewButton.dataset.v;
-      if (view === "mine") {
-        if (myFilters() === null) {
-          openSettings(true);
-          return;
-        }
-        setFilters(fromQuery(myFilters()));
-      } else if (view === "fav") {
-        filters.favouritesOnly = true;
-      } else if (usingMyFilters()) {
-        setFilters(noFilters());
-      } else {
-        filters.favouritesOnly = false;
-      }
       applyFilters();
     }
   });
@@ -620,7 +659,7 @@
       heart.setAttribute("aria-pressed", isFavourite);
       heart.setAttribute("aria-label", favouriteLabel(isFavourite));
     }
-    syncViewButtons();
+    syncBar();
   });
 
   // A story un-favourited in the favourites view leaves the list at once,
@@ -695,6 +734,13 @@
       `<p class="now-note">${escapeHTML(cycle.note)} <span>Estimate.</span></p>`
     );
   }
+
+  // The bar over the list grows when all the topics are shown: whatever is scrolled to
+  // must stop below it.
+  const topEl = $(".top");
+  new ResizeObserver(() => {
+    document.documentElement.style.scrollPaddingTop = topEl.offsetHeight + "px";
+  }).observe(topEl);
 
   // ---- timeline: one tick per calendar day, from the newest story shown
   // down to the oldest. Hover to see a day, click to go there.
@@ -774,7 +820,8 @@
     if (timelineEl.hidden || !timelineDays.length) return;
     let current = null;
     for (const heading of listEl.querySelectorAll(".day")) {
-      if (!current || heading.getBoundingClientRect().top <= 140) current = heading;
+      if (!current || heading.getBoundingClientRect().top <= topEl.offsetHeight + 20)
+        current = heading;
       else break;
     }
     const previousTick = $(".cur", ticksEl);
@@ -810,6 +857,8 @@
   const tooltipEl = $("#tip");
   function showTooltip(target) {
     tooltipEl.textContent = target.dataset.tip;
+    // An open dialog covers the rest of the page, so the tooltip moves into it.
+    (target.closest("dialog") || document.body).append(tooltipEl);
     tooltipEl.hidden = false;
     const box = target.getBoundingClientRect();
     const width = tooltipEl.offsetWidth;
@@ -823,7 +872,7 @@
   }
   function tooltipFor(event) {
     const target = event.target.closest && event.target.closest("[data-tip]");
-    if (target && !target.closest("dialog")) showTooltip(target);
+    if (target) showTooltip(target);
     else tooltipEl.hidden = true;
   }
   document.addEventListener("mouseover", tooltipFor);
@@ -840,10 +889,7 @@
       if (event.target === dialog) dialog.close();
     });
   }
-  $("#b-about").addEventListener("click", () => {
-    closeFilterSheet();
-    $("#about").showModal();
-  });
+  $("#b-about").addEventListener("click", () => $("#about").showModal());
   for (const tab of $$("#about [role=tab]")) {
     tab.addEventListener("click", () => {
       for (const other of $$("#about [role=tab]"))
@@ -876,22 +922,11 @@
     $("#o-remember").checked = rememberFilters;
   }
 
-  // `highlightMyFilters` flashes that section, for a reader who clicked the
-  // "my filters" button before saving any.
-  function openSettings(highlightMyFilters) {
-    closeFilterSheet();
+  $("#b-prefs").addEventListener("click", () => {
     syncSettings();
-    syncViewButtons();
     $("#minemsg").textContent = "";
     $("#prefs").showModal();
-    if (highlightMyFilters) {
-      const section = $("#mine");
-      section.classList.remove("lit");
-      void section.offsetWidth; // restart the animation
-      section.classList.add("lit");
-    }
-  }
-  $("#b-prefs").addEventListener("click", () => openSettings(false));
+  });
 
   // The browser's own bars take the colour of the page.
   function syncThemeColor() {
@@ -927,17 +962,17 @@
   $("#savemine").addEventListener("click", () => {
     const query = toQuery(filters, true);
     if (!query) {
-      $("#minemsg").textContent = "these are the default filters: change them in the sidebar first";
+      $("#minemsg").textContent = "these are the default filters: change them first";
       return;
     }
     settings.set("mine", query);
     $("#minemsg").textContent = "saved";
-    syncViewButtons();
+    syncBar();
   });
   $("#delmine").addEventListener("click", () => {
     settings.remove("mine");
     $("#minemsg").textContent = "";
-    syncViewButtons();
+    syncBar();
   });
 
   // "Forget everything": remove all this site keeps in the browser.
@@ -950,21 +985,6 @@
     } catch {}
     location.href = location.pathname;
   });
-
-  // ---- on narrow screens the filters are a sheet that slides up
-
-  const sidebarEl = $("#aside");
-  const shadeEl = $("#shade");
-  function closeFilterSheet() {
-    sidebarEl.classList.remove("open");
-    shadeEl.hidden = true;
-  }
-  $("#filt").addEventListener("click", () => {
-    sidebarEl.classList.add("open");
-    shadeEl.hidden = false;
-  });
-  $("#closefilt").addEventListener("click", closeFilterSheet);
-  shadeEl.addEventListener("click", closeFilterSheet);
 
   // ---- a newer build on the server: offer to reload
 
