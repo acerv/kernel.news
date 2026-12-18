@@ -21,16 +21,16 @@ host. Feeds only list recent entries, so the build adds them to the archive in
 
 ## Files
 
-| File                                    | Role                                                                                           |
-| --------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `config.py`                             | Sources, topics and their keywords, relevance rules, retention                                 |
-| `curation.json`                         | Hand curation: promote a story to "don't miss", hide one, attach a note                        |
-| `template/`                             | The page in three parts, joined into one file by the build: `page.html`, `style.css`, `app.js` |
-| `build.py`                              | Fetch, classify, merge, render                                                                 |
-| `public/`                               | The site (generated), with `news.json`, the archive of stories that the next build starts from |
-| `static/`                               | Copied into the site as they are: the 404 page                                                 |
-| `.github/workflows/update.yml`          | The scheduled update                                                                           |
-| `.github/workflows/static-analysis.yml` | The formatting, linting and type checks                                                        |
+| File                           | Role                                                                                           |
+| ------------------------------ | ---------------------------------------------------------------------------------------------- |
+| `config.py`                    | Sources, topics and their keywords, relevance rules, retention                                 |
+| `curation.json`                | Hand curation: promote a story to "don't miss", hide one, attach a note                        |
+| `template/`                    | The page in three parts, joined into one file by the build: `page.html`, `style.css`, `app.js` |
+| `build.py`                     | Fetch, classify, merge, render                                                                 |
+| `public/`                      | The site (generated), with `news.json`, the archive of stories that the next build starts from |
+| `static/`                      | Copied into the site as they are: the 404 page                                                 |
+| `.github/workflows/update.yml` | The scheduled update                                                                           |
+| `.github/workflows/static.yml` | The formatting, linting and type checks                                                        |
 
 ## How stories are sorted
 
