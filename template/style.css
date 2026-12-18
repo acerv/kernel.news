@@ -91,7 +91,7 @@ body {
   font: 15px/1.5 var(--font);
 }
 main {
-  max-width: 892px;
+  max-width: 1048px;
   margin: 0 auto;
   padding: 0 24px 64px;
 }
@@ -872,7 +872,7 @@ fieldset:has(input:checked) .bulk {
   position: fixed;
   z-index: 6;
   top: 122px;
-  right: max(6px, (100vw - 892px) / 2 - 40px);
+  right: max(6px, (100vw - 1048px) / 2 - 40px);
   width: 40px;
   cursor: pointer;
   user-select: none;
@@ -925,7 +925,7 @@ fieldset:has(input:checked) .bulk {
   font-size: 11.5px;
   margin-left: 6px;
 }
-@media (max-width: 960px) {
+@media (max-width: 1116px) {
   main {
     padding-right: 62px;
   }
@@ -1280,6 +1280,33 @@ b.low {
 }
 .solo {
   margin: 26px 0 0;
+}
+
+/* With enough room, everything on top is one row that stays put: the masthead has no
+   height of its own and lies over the two ends of the search bar. */
+@media (min-width: 861px) {
+  main {
+    padding-top: 14px;
+  }
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    align-items: flex-start;
+    gap: 2px;
+    height: 0;
+    padding: 0;
+  }
+  .brand {
+    margin-top: 10px;
+  }
+  .masthead button {
+    margin-top: 15px;
+  }
+  .searchbar {
+    padding-left: 157px; /* the name of the site */
+    padding-right: 82px; /* About and Settings */
+  }
 }
 
 /* Narrow screens. */
