@@ -107,7 +107,6 @@
     "rating",
     "refs",
     "paywalled",
-    "note",
   ];
   const copyForFavourites = (story) =>
     Object.fromEntries(SAVED_FIELDS.map((field) => [field, story[field]]));
@@ -130,7 +129,6 @@
       (SOURCES[story.source] || {}).label,
       ...story.topics.map((id) => (TOPICS[id] || {}).label),
       (TYPES[story.type] || {}).label,
-      story.note,
       ...story.refs.map((ref) => ref[0]),
     ]
       .join(" ")
@@ -342,9 +340,6 @@
       ? `<span class="pay" data-tip="Subscribers only for the first week">${icon("lock")}</span>`
       : "";
     const summary = story.summary ? `<p>${escapeHTML(story.summary)}</p>` : "";
-    const note = story.note
-      ? `<div class="note"><b>Editor's note</b>${escapeHTML(story.note)}</div>`
-      : "";
 
     return (
       `<article class="${classes}" id="n-${escapeHTML(story.id)}" data-i="${escapeHTML(story.id)}">` +
@@ -363,7 +358,6 @@
       `</a></h3>` +
       `<span class="cat">${icon(topic.icon)}${escapeHTML(topic.label)}</span>` +
       summary +
-      note +
       `<div class="refs">${refs}</div>` +
       `</div></article>`
     );

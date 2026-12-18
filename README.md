@@ -24,7 +24,6 @@ host. Feeds only list recent entries, so the build adds them to the archive in
 | File                           | Role                                                                                           |
 | ------------------------------ | ---------------------------------------------------------------------------------------------- |
 | `config.py`                    | Sources, topics and their keywords, relevance rules, retention                                 |
-| `curation.json`                | Hand curation: promote a story to "don't miss", hide one, attach a note                        |
 | `template/`                    | The page in three parts, joined into one file by the build: `page.html`, `style.css`, `app.js` |
 | `build.py`                     | Fetch, classify, merge, render                                                                 |
 | `public/`                      | The site (generated), with `news.json`, the archive of stories that the next build starts from |
@@ -39,8 +38,7 @@ relevance score from the keyword lists in `config.py`:
 
 - **selected**: clearly about the kernel
 - **don't miss**: mainline releases, LWN merge-window articles, security holes,
-  stories with 400 points on Hacker News, plus anything listed under `hot` in
-  `curation.json`
+  stories with 400 points on Hacker News
 - **filtered**: individual CVEs, weak matches. Kept, but hidden until the reader
   turns on "Show filtered"
 - everything else from the general-interest feeds is dropped

@@ -875,8 +875,7 @@ DEFAULT_TOPIC = "core"
 
 # --------------------------------------------------------------------------
 # "Don't miss": the merge window, security holes and what many readers of Hacker News
-# voted for. Only selected stories qualify. Mainline releases are always in; add more
-# by hand in curation.json.
+# voted for. Only selected stories qualify. Mainline releases are always in.
 # --------------------------------------------------------------------------
 HOT = [
     {"source": "LWN.net", "title": r"merge window"},

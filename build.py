@@ -6,10 +6,9 @@ kernel.live: collect Linux kernel news and build a static site.
     python3 build.py --full       ignore HTTP caching and re-read every feed
     python3 build.py --serve      build, then serve public/ on http://127.0.0.1:8000
 
-Standard library only. Sources and sorting rules live in config.py, hand
-curation in curation.json, the page in template/ (markup, styles and script,
-joined into one file by the build), and the files copied into the site as they
-are in static/.
+Standard library only. Sources and sorting rules live in config.py, the page in
+template/ (markup, styles and script, joined into one file by the build), and
+the files copied into the site as they are in static/.
 """
 
 from __future__ import annotations
@@ -37,7 +36,6 @@ from pathlib import Path
 import config
 
 ROOT = Path(__file__).resolve().parent
-CURATION = ROOT / "curation.json"
 TEMPLATE = ROOT / "template"
 STATIC = ROOT / "static"
 
@@ -1085,37 +1083,6 @@ def collect(store: dict, now: int, full: bool) -> int:
 
 
 # --- Rendering the site
-def load_curation() -> tuple[set, set, dict]:
-    """
-    Read curation.json.
-
-    A story is named there by its address or by its id on the page.
-
-    :return: the names of the stories to promote, the names of those to hide and
-        the notes by name; a name is an id or the :func:`url_key` of an address
-    """
-    try:
-        curation = json.loads(CURATION.read_text(encoding="utf-8"))
-    except FileNotFoundError:
-        return set(), set(), {}
-
-    def normalize(name: str) -> str:
-        """
-        Write the name of a story the way :func:`select_stories` compares it.
-
-        :param name: the story's address, or its id with or without ``n-``
-        :return: the :func:`url_key` of the address, or the id
-        """
-        url = clean_url(name)
-        return url_key(url) if url else name.removeprefix("n-")
-
-    return (
-        {normalize(name) for name in curation.get("hot", [])},
-        {normalize(name) for name in curation.get("hide", [])},
-        {normalize(name): note for name, note in curation.get("notes", {}).items()},
-    )
-
-
 def select_stories(store: dict, now: int) -> list[dict]:
     """
     Choose the stories the page shows.
@@ -1128,22 +1095,13 @@ def select_stories(store: dict, now: int) -> list[dict]:
     :return: the stories, newest first
     """
     major = mainline_major(store)
-    promoted, hidden, notes = load_curation()
     archive = store["stories"]
     stories = []
     for story_key in list(archive):
         story = dict(archive[story_key])
-        names = {story_key, url_key(story["url"])}
-        is_wanted = classify(story, major)
-        if names & promoted:
-            story["rating"] = DONT_MISS
-        if not is_wanted or expired(story, now):
+        if not classify(story, major) or expired(story, now):
             del archive[story_key]
             continue
-        if names & hidden:
-            continue
-        for name in names & notes.keys():
-            story["note"] = notes[name]
         if story["source"] == "hacker-news":
             story["summary"] = (
                 f"{story.get('points', 0)} points and {story.get('comments', 0)} "
@@ -1180,8 +1138,6 @@ def page_data(stories: list[dict], store: dict, now: int) -> dict:
         }
         if story.get("paywalled"):
             page_story["paywalled"] = 1
-        if story.get("note"):
-            page_story["note"] = story["note"]
         page_stories.append(page_story)
 
     status = dict(store.get("status") or {})
