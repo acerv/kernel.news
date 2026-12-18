@@ -38,8 +38,9 @@ There is no language model and nobody rates stories by hand. Every entry gets a
 relevance score from the keyword lists in `config.py`:
 
 - **selected**: clearly about the kernel
-- **don't miss**: mainline releases, LWN merge-window articles, serious security
-  holes, plus anything listed under `hot` in `curation.json`
+- **don't miss**: mainline releases, LWN merge-window articles, security holes,
+  stories with 400 points on Hacker News, plus anything listed under `hot` in
+  `curation.json`
 - **filtered**: individual CVEs, weak matches. Kept, but hidden until the reader
   turns on "Show filtered"
 - everything else from the general-interest feeds is dropped

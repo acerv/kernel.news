@@ -786,7 +786,8 @@ def is_dont_miss(story: dict, source: dict) -> bool:
     """
     return any(
         rule.get("source", source["name"]) == source["name"]
-        and re.search(rule["title"], story["title"], re.IGNORECASE)
+        and re.search(rule.get("title", ""), story["title"], re.IGNORECASE)
+        and story.get("points", 0) >= rule.get("min_points", 0)
         for rule in config.HOT
     )
 
@@ -1010,9 +1011,12 @@ def upsert(stories: dict, new: dict, now: int) -> bool:
         # Hacker News found it first; the publisher's own entry becomes the headline.
         new["added"] = current["added"]
         new["refs"] = merge_refs(new["refs"], current["refs"])
+        new["points"] = current.get("points", 0)
         stories[new["id"]] = new
     else:
         current["refs"] = merge_refs(current["refs"], new["refs"])
+        if "points" in new:
+            current["points"] = new["points"]
     return False
 
 
