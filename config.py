@@ -228,6 +228,16 @@ SOURCES = [
         "type": "community",
         "secondary": True,
     },
+    {
+        "id": "kernellogger",
+        "name": "Kernel Logger",
+        "home": "https://hachyderm.io/@kernellogger",
+        "kind": "mastodon",
+        "url": "https://hachyderm.io/@kernellogger.rss",
+        "type": "community",
+        "drop": [r"^[2-9]/"],  # the later posts of a thread
+        "secondary": True,
+    },
 ]
 
 # --------------------------------------------------------------------------

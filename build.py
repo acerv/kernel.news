@@ -478,6 +478,8 @@ def story_from_entry(source: dict, entry: dict, now: int) -> dict | None:
     :param now: the time of this run, as a Unix timestamp
     :return: the story, or None when the entry is unusable, unwanted or too old
     """
+    if source.get("kind") == "mastodon":
+        entry = _entry_from_post(entry)
     title = plain_text(entry.get("title"))
     url = clean_url(entry.get("link"))
     if not title or not url:
@@ -501,6 +503,35 @@ def story_from_entry(source: dict, entry: dict, now: int) -> dict | None:
     }
     apply_source_quirks(source, entry, story)
     return story
+
+
+def _entry_from_post(post: dict) -> dict:
+    """
+    Turn a Mastodon post, which has no title, into an entry like those of other feeds.
+
+    The title is the start of the first paragraph. The link is the first one in the
+    text that is not a hashtag or a person, and the post counts as its discussion.
+
+    :param post: the post, as :func:`parse_feed` returns it
+    :return: the entry
+    """
+    link_pattern = r'<a href="([^"]+)" target="_blank".*?</a>'
+    markup = (post.get("summary") or "").replace("&quot;&quot;", "&quot;")
+    links = re.findall(link_pattern, markup)
+    markup = re.sub(link_pattern, "", markup)
+    first_paragraph = plain_text(markup.split("</p>")[0]).replace("#", "")
+    title = shorten(first_paragraph, 120).rstrip(" :.")
+    # Posts end with a row of hashtags.
+    text = re.sub(r"(\s+#\w+)+$", "", plain_text(markup)).replace("#", "")
+    if not title.endswith("…"):
+        text = text[len(title) :].lstrip(" :.")
+    return {
+        "title": html.escape(title),
+        "link": html.unescape(links[0]) if links else post.get("link"),
+        "comments": post.get("link"),
+        "summary": html.escape(text),
+        "date": post.get("date"),
+    }
 
 
 def apply_source_quirks(source: dict, entry: dict, story: dict) -> None:
@@ -529,6 +560,8 @@ def apply_source_quirks(source: dict, entry: dict, story: dict) -> None:
         _link_thread(source, entry, story)
     elif source_id == "lobsters":
         story["summary"] = ""  # the feed only has a link to the thread there
+        _link_thread(source, entry, story)
+    elif source_id == "kernellogger":
         _link_thread(source, entry, story)
     elif source_id == "cve":
         _read_cve_announcement(entry, story)
@@ -929,7 +962,7 @@ def _release_covered_by(
     """
     if story.get("version") or story["topics"][0] != "releases":
         return None
-    if SOURCES[story["source"]]["type"] != "press":
+    if SOURCES[story["source"]]["type"] not in ("press", "community"):
         return None
     versions = kernel_versions(story["title"], major)
     if len(versions) != 1:
