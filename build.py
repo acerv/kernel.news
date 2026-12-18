@@ -786,17 +786,11 @@ def is_dont_miss(story: dict, source: dict) -> bool:
     :param source: the source it comes from
     :return: True when a rule applies
     """
-    for rule in config.HOT:
-        if rule.get("source") and rule["source"] != source["name"]:
-            continue
-        if rule.get("title") and not re.search(
-            rule["title"], story["title"], re.IGNORECASE
-        ):
-            continue
-        if rule.get("min_points") and story.get("points", 0) < rule["min_points"]:
-            continue
-        return True
-    return False
+    return any(
+        rule.get("source", source["name"]) == source["name"]
+        and re.search(rule["title"], story["title"], re.IGNORECASE)
+        for rule in config.HOT
+    )
 
 
 def rate(story: dict, source: dict, major: int) -> int | None:

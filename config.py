@@ -874,10 +874,13 @@ TOPICS = [
 DEFAULT_TOPIC = "core"
 
 # --------------------------------------------------------------------------
-# "Don't miss": the few stories that mark a turning point. Mainline releases
-# are always in; add more by hand in curation.json.
+# "Don't miss": the merge window and serious security holes. Only selected stories
+# qualify. Mainline releases are always in; add more by hand in curation.json.
 # --------------------------------------------------------------------------
 HOT = [
     {"source": "LWN.net", "title": r"merge window"},
-    {"source": "Hacker News", "min_points": 500},
+    {
+        "title": r"\bremote (?:root|code execution)\b|\broot exploit|\bprivilege escalation\b"
+        r"|\b(?:zero|0)-day\b|\bexploited in the wild\b|\bbackdoor"
+    },
 ]
