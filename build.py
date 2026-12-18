@@ -37,6 +37,7 @@ import config
 
 ROOT = Path(__file__).resolve().parent
 TEMPLATE = ROOT / "template"
+CHANGELOG = ROOT / "changelog.json"
 STATIC = ROOT / "static"
 
 DAY = 24 * 60 * 60
@@ -1236,6 +1237,22 @@ def noscript_list(selected: list[dict]) -> str:
     return "\n".join(rows)
 
 
+def changelog_html() -> str:
+    """
+    Turn changelog.json, which has one text per day, into the Changelog tab.
+
+    :return: one block per day, in the order of the file
+    """
+    blocks = []
+    for day, text in json.loads(CHANGELOG.read_text(encoding="utf-8")).items():
+        label = dt.date.fromisoformat(day).strftime("%-d %B %Y")
+        blocks.append(
+            f'<div class="cl"><h3><time datetime="{day}">{label}</time></h3>'
+            f"<p>{html.escape(text)}</p></div>"
+        )
+    return "\n".join(blocks)
+
+
 def atom_feed(selected: list[dict], now: int) -> str:
     """
     Write the latest stories as an Atom feed.
@@ -1322,6 +1339,7 @@ def render(store: dict, out: Path, now: int) -> int:
     page = page.replace("@@BRAND@@", brand)
     page = page.replace("@@TITLE@@", title)
     page = page.replace("@@NOSCRIPT@@", noscript_list(selected))
+    page = page.replace("@@CHANGELOG@@", changelog_html())
     # The data goes in last, so nothing in it can be mistaken for a placeholder.
     page = page.replace("@@DATA@@", json_for_script(page_data(stories, store, now)))
 

@@ -25,11 +25,24 @@ host. Feeds only list recent entries, so the build adds them to the archive in
 | ------------------------------ | ---------------------------------------------------------------------------------------------- |
 | `config.py`                    | Sources, topics and their keywords, relevance rules, retention                                 |
 | `template/`                    | The page in three parts, joined into one file by the build: `page.html`, `style.css`, `app.js` |
+| `changelog.json`               | What changed for the readers, shown in the About window of the site                            |
 | `build.py`                     | Fetch, classify, merge, render                                                                 |
 | `public/`                      | The site (generated), with `news.json`, the archive of stories that the next build starts from |
 | `static/`                      | Copied into the site as they are: the 404 page                                                 |
 | `.github/workflows/update.yml` | The scheduled update                                                                           |
 | `.github/workflows/static.yml` | The formatting, linting and type checks                                                        |
+
+## Changelog
+
+When a change is worth telling the readers, describe it in `changelog.json`: one
+text per day, newest day first.
+
+```json
+{
+  "2026-12-31": "What changed for the readers.",
+  "2026-12-19": "What changed before that."
+}
+```
 
 ## How stories are sorted
 
