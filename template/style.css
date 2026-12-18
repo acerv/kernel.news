@@ -36,7 +36,6 @@
   --r-lg: 4px;
   --r-md: 4px;
   --r-sm: 3px;
-  --measure: 32.5rem; /* widest a headline or summary runs: about 75 characters */
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -769,7 +768,6 @@ fieldset:has(input:checked) .bulk {
 }
 .it h3 {
   margin: 0;
-  max-width: var(--measure);
   font-size: 18px;
   font-weight: 600;
   line-height: 1.35;
@@ -808,15 +806,14 @@ fieldset:has(input:checked) .bulk {
 .it p {
   order: 2;
   margin: 6px 0 0;
-  max-width: var(--measure);
   font-size: 15.5px;
   line-height: 1.6;
   color: var(--para);
   overflow-wrap: anywhere;
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
   overflow: hidden;
 }
 .note {
@@ -826,7 +823,6 @@ fieldset:has(input:checked) .bulk {
   border-left: 2px solid color-mix(in srgb, var(--note) 75%, transparent);
   border-radius: 0 4px 4px 0;
   background: color-mix(in srgb, var(--note) 5%, var(--bg));
-  max-width: var(--measure);
   font-size: 15px;
   color: var(--title);
 }
