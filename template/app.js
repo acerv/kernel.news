@@ -205,7 +205,7 @@
     { id: "core", label: "Core kernel", query: "topic=sched,mm,fs,net,bpf,virt,rust,core" },
     { id: "hw", label: "Hardware & drivers", query: "topic=gpu,drivers,arch,power" },
     { id: "sec", label: "Security, CVEs included", query: "topic=security&show=all" },
-    { id: "rel", label: "Releases, stable included", query: "topic=releases&show=all" },
+    { id: "rel", label: "Releases", query: "topic=releases" },
     { id: "all", label: "Everything", query: "show=all" },
   ];
 

@@ -624,19 +624,19 @@ def stories_from_releases(releases: dict) -> tuple[list[dict], dict]:
         series = ".".join(version.split("-")[0].split(".")[:2])
         candidate = re.search(r"-rc(\d+)$", version)
         if candidate:
-            title, rating = f"Linux {version}", SELECTED
+            title = f"Linux {version}"
             summary = (
                 f"Release candidate {candidate.group(1)} of the {series} "
                 f"development cycle, tagged by Linus Torvalds."
             )
         elif re.fullmatch(r"\d+\.\d+", version):
-            title, rating = f"Linux {version} released", DONT_MISS
+            title = f"Linux {version} released"
             summary = (
                 f"A new mainline kernel is out. The merge window for the next release "
                 f"opens now, and {version}.y stable updates will follow."
             )
         else:
-            title, rating = f"Linux {version}", FILTERED
+            title = f"Linux {version}"
             kind = "Longterm" if moniker == "longterm" else "Stable"
             summary = f"{kind} maintenance update for the {series} series."
             if release.get("iseol"):
@@ -655,8 +655,6 @@ def stories_from_releases(releases: dict) -> tuple[list[dict], dict]:
                 "summary": summary,
                 "refs": [["kernel.org", url], ["Announcement", announcement]],
                 "version": version,
-                "rating": rating,
-                "prerated": 1,  # the rating is set here, not by keywords
             }
         )
     return stories, status
@@ -818,11 +816,6 @@ def rate(story: dict, source: dict, major: int) -> int | None:
         else:
             return None
 
-    # "Five stable kernels for Monday" is routine.
-    if rating == SELECTED and re.search(
-        r"stable kernels?", story["title"], re.IGNORECASE
-    ):
-        rating = FILTERED
     if rating == SELECTED and is_dont_miss(story, source):
         rating = DONT_MISS
     return rating
@@ -839,7 +832,9 @@ def classify(story: dict, major: int) -> bool:
     source = SOURCES.get(story["source"])
     if not source:
         return False
-    if story.get("prerated"):
+    if story.get("version"):
+        is_mainline = re.fullmatch(r"\d+\.\d+", story["version"])
+        story["rating"] = DONT_MISS if is_mainline else SELECTED
         story["topics"] = ["releases"]
         return True
     rating = rate(story, source, major)
@@ -847,11 +842,6 @@ def classify(story: dict, major: int) -> bool:
         return False
     story["rating"] = rating
     story["topics"] = pick_topics(story, source, major)
-
-    # linux-next snapshots are daily routine.
-    is_release_news = story["rating"] == SELECTED and story["topics"][0] == "releases"
-    if is_release_news and re.search(r"linux-next", story["title"], re.IGNORECASE):
-        story["rating"] = FILTERED
     return True
 
 
@@ -946,9 +936,7 @@ REFRESHED_FIELDS = (
     "summary",
     "points",
     "comments",
-    "rating",
     "version",
-    "prerated",
     "url",
 )
 
@@ -1013,7 +1001,7 @@ def upsert(stories: dict, new: dict, now: int) -> bool:
             current["paywalled"] = 1
         else:
             current.pop("paywalled", None)
-        if new.get("prerated"):
+        if new.get("version"):
             current["refs"] = new["refs"]
         return False
 

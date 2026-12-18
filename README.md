@@ -40,8 +40,8 @@ relevance score from the keyword lists in `config.py`:
 - **selected**: clearly about the kernel
 - **don't miss**: mainline releases, LWN merge-window articles, serious security
   holes, plus anything listed under `hot` in `curation.json`
-- **filtered**: stable point releases, individual CVEs, weak matches. Kept, but
-  hidden until the reader turns on "Show filtered"
+- **filtered**: individual CVEs, weak matches. Kept, but hidden until the reader
+  turns on "Show filtered"
 - everything else from the general-interest feeds is dropped
 
 Topics are assigned the same way, and a story can have several. Keywords get

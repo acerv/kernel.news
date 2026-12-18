@@ -10,7 +10,7 @@ SITE_URL = "https://kernel.live/"  # the public address, used by the Atom feed
 TIMEOUT = 25  # seconds per feed
 BACKFILL_DAYS = 150  # ignore feed entries older than this when first seen
 KEEP_SELECTED_DAYS = 365
-KEEP_FILTERED_DAYS = 45  # stable point releases, CVEs, weak matches
+KEEP_FILTERED_DAYS = 45  # CVEs, weak matches
 
 # --------------------------------------------------------------------------
 # Types: who is speaking.
