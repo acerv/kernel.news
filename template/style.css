@@ -893,12 +893,8 @@ fieldset:has(input:checked) .bulk {
   width: 8px;
   background: var(--dot);
 }
-.tl .tk i.w {
-  width: 12px;
-}
 .tl .tk i.m {
   width: 18px;
-  background: var(--muted);
 }
 .tl:hover .tk i.on {
   background: var(--muted);

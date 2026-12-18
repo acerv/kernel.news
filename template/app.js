@@ -766,8 +766,10 @@
   const timelineTipEl = $(".tt", timelineEl);
   let timelineDays = []; // Date objects, newest first
   let storiesPerDay = new Map(); // day key -> number of visible stories
+  let lastJump = {}; // the day last jumped to, and where the page was scrolled to for it
 
   function drawTimeline() {
+    lastJump = {};
     storiesPerDay = new Map();
     for (const story of visible) {
       storiesPerDay.set(story.day, (storiesPerDay.get(story.day) || 0) + 1);
@@ -788,9 +790,7 @@
     ticksEl.innerHTML = timelineDays
       .map((date, index) => {
         let classes = storiesPerDay.has(dayKey(date)) ? "on" : "";
-        if (date.getDate() === 1)
-          classes += " m"; // first of the month
-        else if (date.getDay() === 1) classes += " w"; // Monday
+        if (date.getDate() === 1) classes += " m"; // first of the month
         const top = ((index / (days - 1)) * 100).toFixed(2);
         return `<i class="${classes}" style="top:${top}%"></i>`;
       })
@@ -798,20 +798,23 @@
     timelineEl.hidden = false;
   }
 
+  // The day with stories closest to the mouse.
   function timelineIndexAt(event) {
     const box = ticksEl.getBoundingClientRect();
     const fraction = Math.min(1, Math.max(0, (event.clientY - box.top) / box.height));
-    return Math.round(fraction * (timelineDays.length - 1));
+    const distance = (index) => Math.abs(index - fraction * (timelineDays.length - 1));
+    return [...timelineDays.keys()]
+      .filter((index) => storiesPerDay.has(dayKey(timelineDays[index])))
+      .reduce((closest, index) => (distance(index) < distance(closest) ? index : closest));
   }
 
   timelineEl.addEventListener("mousemove", (event) => {
     if (!timelineDays.length) return;
     const index = timelineIndexAt(event);
     const date = timelineDays[index];
-    const count = storiesPerDay.get(dayKey(date)) || 0;
+    const count = storiesPerDay.get(dayKey(date));
     timelineTipEl.innerHTML =
-      escapeHTML(tickDate.format(date)) +
-      `<small>${count ? formatNumber(count) : "nothing"}</small>`;
+      escapeHTML(tickDate.format(date)) + `<small>${formatNumber(count)}</small>`;
     timelineTipEl.style.top = (index / (timelineDays.length - 1)) * 100 + "%";
     timelineTipEl.hidden = false;
   });
@@ -822,28 +825,40 @@
     if (timelineDays.length) jumpToDay(dayKey(timelineDays[timelineIndexAt(event)]));
   });
 
-  // Scroll to the given day, or to the first one before it that has stories.
   function jumpToDay(day) {
-    let index = visible.findIndex((story) => story.day <= day);
-    if (index < 0) index = visible.length - 1;
-    if (index < 0) return;
-    renderUpTo(index);
-    const heading = document.getElementById("d-" + visible[index].day);
-    if (heading) heading.scrollIntoView({ block: "start" });
+    renderUpTo(visible.findIndex((story) => story.day === day));
+    document.getElementById("d-" + day).scrollIntoView({ block: "start" });
+    lastJump = { day, scrollY };
+    markCurrentDay();
+  }
+
+  // The story being read is the first one with its title below this height: the bottom
+  // edge of the bar on top. The last stories never get up there, so over the last
+  // screen of the page the line moves down to them.
+  function readingLine() {
+    const barHeight = topEl.offsetHeight;
+    const scrollable = document.documentElement.scrollHeight - innerHeight;
+    if (!moreEl.hidden || scrollable <= 0) return barHeight;
+    const lastScreen = Math.min(innerHeight, scrollable);
+    const progress = Math.max(0, 1 - (scrollable - scrollY) / lastScreen);
+    return barHeight + progress * (innerHeight - barHeight);
+  }
+
+  function dayBeingRead() {
+    if (scrollY === lastJump.scrollY) return lastJump.day;
+    const line = readingLine();
+    const topOf = (title) => title.getBoundingClientRect().top;
+    const titles = $$("h3", listEl).filter((title) => topOf(title) < innerHeight);
+    const title = titles.find((title) => topOf(title) >= line) || titles.at(-1) || $("h3", listEl);
+    return storyById.get(title.closest(".it").dataset.i).day;
   }
 
   function markCurrentDay() {
     if (timelineEl.hidden || !timelineDays.length) return;
-    let current = null;
-    for (const heading of listEl.querySelectorAll(".day")) {
-      if (!current || heading.getBoundingClientRect().top <= topEl.offsetHeight + 20)
-        current = heading;
-      else break;
-    }
     const previousTick = $(".cur", ticksEl);
     if (previousTick) previousTick.classList.remove("cur");
-    if (!current) return;
-    const index = timelineDays.findIndex((date) => dayKey(date) === current.dataset.d);
+    const day = dayBeingRead();
+    const index = timelineDays.findIndex((date) => dayKey(date) === day);
     if (index >= 0) ticksEl.children[index].classList.add("cur");
   }
 
