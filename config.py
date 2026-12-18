@@ -77,6 +77,13 @@ SOURCES = [
         "type": "press",
     },
     {
+        "id": "linux-magazine",
+        "name": "Linux Magazine",
+        "home": "https://www.linux-magazine.com/",
+        "url": "https://www.linux-magazine.com/rss/feed/lmi_news",
+        "type": "press",
+    },
+    {
         "id": "gregkh",
         "name": "Greg Kroah-Hartman",
         "home": "http://www.kroah.com/log/",
@@ -93,6 +100,22 @@ SOURCES = [
         "type": "blog",
         "nomatch": "filtered",
         "topic": "power",
+    },
+    {
+        "id": "people",
+        "name": "people.kernel.org",
+        "home": "https://people.kernel.org/read",
+        "url": "https://people.kernel.org/read/feed/",
+        "type": "blog",
+        "nomatch": "filtered",
+    },
+    {
+        "id": "popov",
+        "name": "Alexander Popov",
+        "home": "https://a13xp0p0v.github.io/",
+        "url": "https://a13xp0p0v.github.io/feed.xml",
+        "type": "blog",
+        "topic": "security",
     },
     # After the blogs above: it repeats their posts, and the first source to list
     # an article stays its headline.
@@ -165,6 +188,13 @@ SOURCES = [
         "type": "org",
     },
     {
+        "id": "planet-igalia",
+        "name": "Planet Igalia",
+        "home": "https://planet.igalia.com/",
+        "url": "https://planet.igalia.com/atom.xml",
+        "type": "blog",
+    },
+    {
         "id": "linaro",
         "name": "Linaro",
         "home": "https://www.linaro.org/blog/",
@@ -188,6 +218,14 @@ SOURCES = [
         "url": "https://hnrss.org/newest?q=linux+kernel&points=80",
         "type": "community",
         "nomatch": "filtered",
+        "secondary": True,
+    },
+    {
+        "id": "lobsters",
+        "name": "Lobsters",
+        "home": "https://lobste.rs/t/linux",
+        "url": "https://lobste.rs/t/linux.rss",
+        "type": "community",
         "secondary": True,
     },
 ]

@@ -489,13 +489,14 @@ def story_from_entry(source: dict, entry: dict, now: int) -> dict | None:
     published = min(parse_date(entry.get("date")) or now, now)
     if now - published > config.BACKFILL_DAYS * DAY:
         return None
+    text = plain_text(entry.get("summary")) or plain_text(entry.get("content"))
     story = {
         "id": story_id(url_key(url)),
         "source": source["key"],
         "title": title,
         "url": url,
         "published": published,
-        "summary": shorten(plain_text(entry.get("summary") or entry.get("content"))),
+        "summary": shorten(text),
         "refs": [[source["name"], url]],
     }
     apply_source_quirks(source, entry, story)
@@ -525,6 +526,10 @@ def apply_source_quirks(source: dict, entry: dict, story: dict) -> None:
         )
     elif source_id == "hn":
         _read_hacker_news(entry, story)
+        _link_thread(source, entry, story)
+    elif source_id == "lobsters":
+        story["summary"] = ""  # the feed only has a link to the thread there
+        _link_thread(source, entry, story)
     elif source_id == "cve":
         _read_cve_announcement(entry, story)
 
@@ -544,10 +549,9 @@ def _tidy_planet_title(title: str) -> str:
 
 def _read_hacker_news(entry: dict, story: dict) -> None:
     """
-    Read the score of a Hacker News entry and link its thread.
+    Read the score of a Hacker News entry.
 
-    The feed's summary carries the points and the number of comments; the story
-    links to the article and to the thread.
+    The feed's summary carries the points and the number of comments.
 
     :param entry: the feed entry
     :param story: the story made from it, changed in place
@@ -558,11 +562,21 @@ def _read_hacker_news(entry: dict, story: dict) -> None:
     story["points"] = int(points.group(1)) if points else 0
     story["comments"] = int(comments.group(1)) if comments else 0
     story["summary"] = ""
+
+
+def _link_thread(source: dict, entry: dict, story: dict) -> None:
+    """
+    Link a story to the article and to the thread that discusses it.
+
+    :param source: the source's entry in config.SOURCES
+    :param entry: the feed entry
+    :param story: the story made from it, changed in place
+    """
     thread = clean_url(entry.get("comments"))
     if thread and url_key(thread) != url_key(story["url"]):
         story["refs"] = [
             [host_of(story["url"]), story["url"]],
-            ["Hacker News", thread],
+            [source["name"], thread],
         ]
 
 
@@ -1006,7 +1020,7 @@ def upsert(stories: dict, new: dict, now: int) -> bool:
 
     current_is_secondary = SOURCES.get(current["source"], {}).get("secondary")
     if current_is_secondary and not SOURCES[new["source"]].get("secondary"):
-        # Hacker News found it first; the publisher's own entry becomes the headline.
+        # A discussion site found it first; the publisher's own entry becomes the headline.
         new["added"] = current["added"]
         new["refs"] = merge_refs(new["refs"], current["refs"])
         new["points"] = current.get("points", 0)
