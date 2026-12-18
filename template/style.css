@@ -873,12 +873,10 @@ fieldset:has(input:checked) .bulk {
   width: 4px;
   background: var(--faint);
 }
+/* The more stories a day has, the longer its tick. */
 .tl .tk i.on {
-  width: 8px;
+  width: min(16px, 4px + 2px * var(--stories));
   background: var(--dot);
-}
-.tl .tk i.m {
-  width: 18px;
 }
 .tl:hover .tk i.on {
   background: var(--muted);

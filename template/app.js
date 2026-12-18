@@ -783,10 +783,9 @@
     timelineEl.style.height = Math.min(days * 5, Math.max(120, innerHeight - 200)) + "px";
     ticksEl.innerHTML = timelineDays
       .map((date, index) => {
-        let classes = storiesPerDay.has(dayKey(date)) ? "on" : "";
-        if (date.getDate() === 1) classes += " m"; // first of the month
+        const count = storiesPerDay.get(dayKey(date)) || 0;
         const top = ((index / (days - 1)) * 100).toFixed(2);
-        return `<i class="${classes}" style="top:${top}%"></i>`;
+        return `<i class="${count ? "on" : ""}" style="top:${top}%; --stories:${count}"></i>`;
       })
       .join("");
     timelineEl.hidden = false;
