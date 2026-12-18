@@ -5,6 +5,10 @@
 - Code must not have external dependencies: use only the standard libraries.
 - Code must be human-readable and simple, with no duplication.
 
+## Commits
+
+- Never add Co-developed tags with agent name.
+
 ## Comments
 
 - Comment code only when strictly needed, to explain complex parts to a human
