@@ -680,7 +680,7 @@ def development_cycle(status: dict, now: int) -> dict | None:
     mainline = status.get("mainline")
     if not mainline:
         return None
-    match = re.fullmatch(r"(\d+\.\d+)(?:-rc(\d+))?", mainline["version"])
+    match = re.fullmatch(r"\d+\.\d+(?:-rc(\d+))?", mainline["version"])
     if not match:
         return None
 
@@ -693,26 +693,22 @@ def development_cycle(status: dict, now: int) -> dict | None:
         """
         return utc(timestamp).strftime("%a %-d %b")
 
-    series, candidate = match.group(1), int(match.group(2) or 0)
+    candidate = int(match.group(1) or 0)
     candidates = max(7, candidate)
     steps = ["merge window", *(f"rc{n}" for n in range(1, candidates + 1)), "release"]
 
     if candidate:
         weeks_left = 1 if candidate >= 7 else 8 - candidate
         expected = mainline["released"] + weeks_left * 7 * DAY
-        note = f"{series} is at rc{candidate}. Final release expected "
+        note = "Final release expected "
         note += f"around {day(expected)}" if expected > now else "any day now"
         if candidate == 7:
             note += ", or a week later if an rc8 is needed"
-        note += "; the next merge window opens right after."
         return {"steps": steps, "current": candidate, "note": note}
 
     expected = mainline["released"] + 14 * DAY
-    note = f"{series} is out and the merge window for the next release is open"
-    if expected > now:
-        note += f": expected to close around {day(expected)} with rc1."
-    else:
-        note += "; rc1 is due any day now."
+    note = "Merge window open, rc1 expected "
+    note += f"around {day(expected)}" if expected > now else "any day now"
     return {"steps": steps, "current": 0, "note": note}
 
 

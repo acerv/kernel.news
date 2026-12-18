@@ -732,7 +732,7 @@
     });
     return (
       `<div class="cycle" role="img" aria-label="${escapeHTML(cycle.note)}">${steps.join("")}</div>` +
-      `<p class="now-note">${escapeHTML(cycle.note)} <span>Estimate.</span></p>`
+      `<p class="now-note">${escapeHTML(cycle.note)}</p>`
     );
   }
 
