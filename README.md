@@ -1,0 +1,83 @@
+# kernel.live
+
+Linux kernel news on one page: release announcements, LWN and Phoronix coverage,
+developer and vendor blogs, CVE announcements, Hacker News discussions.
+A static site, rebuilt by one Python script with no dependencies.
+
+## Run it
+
+    python3 build.py --serve        # fetch, build, open http://127.0.0.1:8000
+
+| Command                           | What it does                                                             |
+| --------------------------------- | ------------------------------------------------------------------------ |
+| `python3 build.py`                | Fetch the feeds and write `public/`                                      |
+| `python3 build.py --offline`      | Rebuild `public/` from its archive (after editing rules or the template) |
+| `python3 build.py --full`         | Ignore HTTP caching and re-read every feed                               |
+| `python3 build.py --serve [PORT]` | Build, then serve `public/` locally                                      |
+
+Needs Python 3.11 or later. `public/` is the whole site and works on any static
+host. Feeds only list recent entries, so the build adds them to the archive in
+`public/news.json`.
+
+## Files
+
+| File                                    | Role                                                                                           |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `config.py`                             | Sources, topics and their keywords, relevance rules, retention                                 |
+| `curation.json`                         | Hand curation: promote a story to "don't miss", hide one, attach a note                        |
+| `template/`                             | The page in three parts, joined into one file by the build: `page.html`, `style.css`, `app.js` |
+| `build.py`                              | Fetch, classify, merge, render                                                                 |
+| `public/`                               | The site (generated), with `news.json`, the archive of stories that the next build starts from |
+| `static/`                               | Copied into the site as they are: the 404 page                                                 |
+| `.github/workflows/update.yml`          | The scheduled update                                                                           |
+| `.github/workflows/static-analysis.yml` | The formatting, linting and type checks                                                        |
+
+## How stories are sorted
+
+There is no language model and nobody rates stories by hand. Every entry gets a
+relevance score from the keyword lists in `config.py`:
+
+- **selected**: clearly about the kernel
+- **don't miss**: mainline releases, LWN merge-window articles, Hacker News
+  threads above 500 points, plus anything listed under `hot` in `curation.json`
+- **filtered**: stable point releases, individual CVEs, weak matches. Kept, but
+  hidden until the reader turns on "Show filtered"
+- everything else from the general-interest feeds is dropped
+
+Topics are assigned the same way. Keywords get things wrong now and then; fix a
+misfire by editing the lists and running `python3 build.py --offline`. Entries
+that were dropped are not stored, so use `--full` to give them a second chance.
+
+Press coverage of a release ("Linux 7.4-rc7 released") is folded into the
+kernel.org item for that version, as extra links.
+
+The status box at the top is read from `kernel.org/releases.json`. The dates it
+expects are estimates from the usual rhythm: two weeks of merge window, then
+seven weekly release candidates.
+
+## Adding a source
+
+Append an entry to `SOURCES` in `config.py` with an RSS or Atom URL:
+
+    {
+        "id": "example",
+        "name": "Example Blog",
+        "home": "https://example.org/",
+        "url": "https://example.org/feed.xml",
+        "type": "blog",
+        "nomatch": "filtered",
+    },
+
+`"rate": "selected"` keeps everything from a source that only writes about the
+kernel; the default scores each entry by keywords.
+
+## In the browser
+
+Favourites, saved filters and settings live in `localStorage` and are sent
+nowhere. Filters are mirrored in the URL, so a filtered view can be shared as a
+link. Without JavaScript the page shows a plain list of the latest selected
+stories; `feed.xml` carries the same selection as an Atom feed.
+
+## Thanks
+
+Inspired by [Enkk's Osservatorio AI](https://enkk.me/aio/).

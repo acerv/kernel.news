@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>@@TITLE@@</title>
+<meta name="description" content="Linux kernel news on one page: releases, LWN and Phoronix coverage, developer blogs, CVE announcements. Sorted by plain keyword rules, filterable by topic and source.">
+<link rel="alternate" type="application/atom+xml" title="@@TITLE@@" href="feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314181d'/%3E%3Cpath d='M8 8v16' stroke='%23e8707e' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M13 10h11M13 16h11M13 22h7' stroke='%23e6e6e4' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#14181d">
+<script>
+  // Before first paint: scripts are on, and the theme chosen in Settings.
+  document.documentElement.classList.remove("nojs");
+  try {
+    if (JSON.parse(localStorage.getItem("kn.theme")) === "light") document.documentElement.dataset.theme = "light";
+  } catch (e) {}
+</script>
+<style>
+@@STYLE@@
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- interface -->
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-funnel" viewBox="0 0 24 24"><path d="M3 5h18l-7 8.5V19l-4 2v-7.5z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5 4.6 13a4.9 4.9 0 0 1 7-6.9l.4.4.4-.4a4.9 4.9 0 0 1 7 6.9z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.9M12 16.8v.1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 5v14" stroke-width="2.4"/><path d="M9 7h11M9 12h11M9 17h7"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <!-- types -->
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></symbol>
+  <symbol id="i-paper" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 10h3v7a2 2 0 0 1-2 2h-1M8 9h5M8 12.5h5M8 16h3"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 20 1-4.5L15.5 5l3.5 3.5L8.5 19zM13.5 7l3.5 3.5"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M5 21V4h9v17M14 9h5v12M3 21h18M8.5 8h2M8.5 12h2M8.5 16h2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="m3.5 7.5 8.5 6 8.5-6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11h-9l-5 4v-4H4z"/></symbol>
+  <!-- topics -->
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 11.5V4h7.5L21 14.5 14.5 21z"/><circle cx="7.6" cy="8.6" r="1.2"/></symbol>
+  <symbol id="i-hex" viewBox="0 0 24 24"><path d="m12 3 7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.5 3 7.7 7 9.5 4-1.8 7-5 7-9.5V6z"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h15M15.5 4.5 19 8l-3.5 3.5M20 16H5M8.5 12.5 5 16l3.5 3.5"/></symbol>
+  <symbol id="i-ram" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="9" rx="1"/><path d="M7 16v3M12 16v3M17 16v3M7.5 10.5v2M12 10.5v2M16.5 10.5v2"/></symbol>
+  <symbol id="i-disk" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.4 3.2 14.6 0 18M12 3c-3.2 3.4-3.2 14.6 0 18"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="11" rx="1.5"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 4 9 4.5-9 4.5-9-4.5zM3 12.5 12 17l9-4.5M3 16.5 12 21l9-4.5"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.2 9a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 9V3M7.5 15h9"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m7.5 10 3 2.2-3 2.3M13 15h3.5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l9-11.5h-6.5z"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5.2a3 3 0 0 1 0 5.6M18 14.5a6 6 0 0 1 3 5.5"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 24 24"><path d="M9.5 4 7.5 20M16.5 4l-2 16M4.5 9h16M3.5 15h16"/></symbol>
+</svg>
+
+<main>
+  <div class="layout">
+    <aside id="aside">
+      <div class="sheethead">@@TITLE@@<button type="button" id="closefilt" aria-label="Close filters"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <a class="brand" href="./" aria-label="@@TITLE@@">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 6v20" stroke="var(--hot)" stroke-width="2.6" stroke-linecap="round"/><path d="M13 9h13M13 16h13M13 23h8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <div>@@BRAND@@</div>
+      </a>
+      <div class="scroll">
+        <form id="form" onsubmit="return false">
+          <div class="view" role="group" aria-label="Which stories">
+            <button type="button" data-v="sel" data-tip="Selection" aria-label="Selection"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></button>
+            <button type="button" data-v="fav" data-tip="My favourites" aria-label="My favourites"><svg class="ic heart" aria-hidden="true"><use href="#i-heart"/></svg><span class="n" id="favn"></span></button>
+            <button type="button" data-v="mine" aria-label="My filters"><svg class="ic" aria-hidden="true"><use href="#i-funnel"/></svg></button>
+          </div>
+          <div class="preset"><select id="preset" aria-label="Filter presets"></select></div>
+          <fieldset class="rate">
+            <p class="legend"><b id="l-all"></b> stories, <b id="l-sel"></b> selected and <span class="nw"><button type="button" class="onlyhot" data-tip="Show only these"><i class="bar"></i><b id="l-hot"></b> don't miss</button>.</span></p>
+            <label><input type="checkbox" class="switch" id="low"> Show filtered
+              <button type="button" class="q" data-tip="Routine traffic: stable point releases, individual CVEs, posts that only brush the kernel. Grey bar in the list." aria-label="What is filtered"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg></button>
+              <span class="n" id="l-low"></span></label>
+          </fieldset>
+          <div id="facets"></div>
+        </form>
+      </div>
+      <div class="foot">
+        <button type="button" id="b-about" data-tip="About" aria-label="About"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button>
+        <button type="button" id="b-prefs" data-tip="Settings" aria-label="Settings"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button>
+      </div>
+    </aside>
+
+    <div>
+      <div class="top">
+        <div class="searchbar">
+          <label class="search">
+            <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+            <input type="search" id="q" placeholder="Search kernel news" autocomplete="off" spellcheck="false">
+            <kbd title="Press / to search">/</kbd>
+          </label>
+          <button type="button" class="filt" id="filt" aria-label="Filters"><svg class="ic" aria-hidden="true"><use href="#i-funnel"/></svg></button>
+        </div>
+        <div class="count"><span><span id="newc"></span><span id="count"></span></span><span class="upd" data-tip="Last update"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span id="upd"></span></span></div>
+      </div>
+      <section class="now" id="now" aria-label="Current kernel releases" hidden></section>
+      <div id="list"></div>
+      <div id="more" hidden>Loading more stories…</div>
+      <div class="empty" id="none" hidden>No stories with these filters. <button type="button" class="linkbtn" id="reset">Reset them</button></div>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="plain">
+      <h1>@@TITLE@@</h1>
+      <p>The latest selected Linux kernel stories. Filters, search and favourites need JavaScript. <a href="feed.xml">Atom feed</a></p>
+      <ul>
+@@NOSCRIPT@@
+      </ul>
+    </div>
+  </noscript>
+</main>
+
+<nav class="tl" id="tl" aria-label="Jump to a day" hidden><div class="tk"></div><span class="tt" hidden></span></nav>
+<div id="shade" hidden></div>
+<div id="tip" role="tooltip" hidden></div>
+<button type="button" class="toast" id="toast" hidden>New stories are available<small>reload</small></button>
+
+<dialog id="about" aria-labelledby="ptitle">
+  <nav class="tabs" role="tablist">
+    <button type="button" role="tab" aria-selected="true" aria-controls="tab-how">How it works</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="tab-src">Sources</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="tab-log">Changelog</button>
+    <p class="stamp" id="stamp"></p>
+  </nav>
+  <div class="panes">
+    <header class="phd"><h2 id="ptitle">How it works</h2></header>
+    <section class="pane" id="tab-how" role="tabpanel">
+      <p>The Linux kernel moves fast: a release every nine or ten weeks, thousands of patches in each, and far
+        more written about them than anyone can follow. <i>@@TITLE@@</i> collects it on one page: release
+        announcements, LWN and Phoronix coverage, developer and vendor blogs, CVE announcements, Hacker News
+        discussions.</p>
+      <p>Nobody rates the stories by hand and there is no language model behind them: they are sorted by plain
+        keyword rules. What is clearly about the kernel is <b>selected</b>. The few stories that mark a turning
+        point of the development cycle, such as a mainline release or the merge window, carry a red bar: those
+        are the <b class="hot">don't miss</b>. Routine traffic (stable point releases, individual CVEs, posts
+        that only brush the kernel) is <b class="low">filtered</b>: grey bar, hidden until you turn on
+        «Show filtered».</p>
+      <p>Keywords get things wrong now and then: a story lands under the wrong topic, or one worth reading ends up
+        filtered. The box at the top is read straight from kernel.org; the dates it expects are estimates from
+        the usual rhythm of two merge-window weeks and seven release candidates.</p>
+      <p>Topics, sources and search narrow the list down; the heart keeps a story. Favourites, filters and
+        settings stay in this browser and are sent nowhere. There is also an <a href="feed.xml">Atom feed</a> of
+        the selection.</p>
+    </section>
+    <section class="pane" id="tab-src" role="tabpanel" hidden>
+      <ul class="srcs" id="srcs"></ul>
+    </section>
+    <section class="pane" id="tab-log" role="tabpanel" hidden>
+      <div class="cl"><h3><time datetime="2026-12-18">18 December 2026</time></h3>
+        <ul><li><span class="pill new">New</span><span>First version: the list with topics, types and sources, search, favourites, the kernel.org status box, the timeline of days, dark and light themes.</span></li></ul></div>
+    </section>
+  </div>
+  <form method="dialog" class="xtop"><button class="close" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></form>
+</dialog>
+
+<dialog id="prefs" aria-label="Settings">
+  <div class="dh"><b>Settings</b><form method="dialog"><button class="close" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></form></div>
+  <div class="db">
+    <div class="row"><span>Theme</span><div class="seg" id="theme"><button type="button" data-v="dark">Dark</button><button type="button" data-v="light">Light</button></div></div>
+    <label class="opt"><input type="checkbox" id="o-newtab"> Open stories in a new tab</label>
+    <label class="opt"><input type="checkbox" id="o-remember"> Remember my filters between visits</label>
+    <div class="mine" id="mine">
+      <b>My filters</b>
+      <p>Set the filters you like in the sidebar, then save them here. The funnel next to the favourites brings them back with one click.</p>
+      <button type="button" class="btn" id="savemine">Save current filters</button><button type="button" class="linkbtn" id="delmine" hidden>remove</button><span id="minemsg"></span>
+    </div>
+    <p class="solo">Everything is stored only in this browser. <button type="button" class="linkbtn" id="wipe">Forget it all</button></p>
+  </div>
+</dialog>
+
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+@@SCRIPT@@
+</script>
+</body>
+</html>

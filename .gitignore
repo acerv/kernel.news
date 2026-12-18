@@ -1,0 +1,5 @@
+# The built site, made by build.py
+/public/
+__pycache__/
+*.tmp
+*.log

@@ -1,0 +1,6 @@
+{
+  "_help": "Hand curation, applied on every build. Keys are story URLs (or the ids shown in the page as #n-<id>). hot: promote to 'Don't miss'. hide: remove from the site. notes: attach an editor's note to a story.",
+  "hot": [],
+  "hide": [],
+  "notes": {}
+}

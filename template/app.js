@@ -1,0 +1,1011 @@
+// Everything shown comes from the JSON that build.py embeds in the page.
+(() => {
+  "use strict";
+
+  const DATA = JSON.parse(document.getElementById("data").textContent);
+
+  // story.rating, as set by build.py
+  const SELECTED = 1;
+  const DONT_MISS = 2;
+
+  // ---- small helpers
+
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+  const settings = {
+    get(name, fallback) {
+      try {
+        const value = localStorage.getItem("kn." + name);
+        return value === null ? fallback : JSON.parse(value);
+      } catch {
+        return fallback;
+      }
+    },
+    set(name, value) {
+      try {
+        localStorage.setItem("kn." + name, JSON.stringify(value));
+      } catch {}
+    },
+    remove(name) {
+      try {
+        localStorage.removeItem("kn." + name);
+      } catch {}
+    },
+  };
+
+  const HTML_ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  const escapeHTML = (text) =>
+    String(text == null ? "" : text).replace(/[&<>"']/g, (char) => HTML_ESCAPES[char]);
+  const safeURL = (url) => (/^https?:\/\//i.test(url || "") ? escapeHTML(url) : "#");
+  const icon = (name) =>
+    `<svg class="ic" aria-hidden="true"><use href="#i-${escapeHTML(name)}"/></svg>`;
+
+  const indexById = (list) => Object.fromEntries(list.map((entry) => [entry.id, entry]));
+  const TOPICS = indexById(DATA.topics);
+  const TYPES = indexById(DATA.types);
+  const SOURCES = indexById(DATA.sources);
+
+  // ---- dates, in the reader's own time zone
+
+  const LOCALE = "en-GB";
+  const dateFormat = (options) => new Intl.DateTimeFormat(LOCALE, options);
+  const shortDate = dateFormat({ day: "numeric", month: "short" });
+  const longDate = dateFormat({ weekday: "long", day: "numeric", month: "long" });
+  const fullDate = dateFormat({ weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const tickDate = dateFormat({ weekday: "short", day: "numeric", month: "short" });
+  const stampDate = dateFormat({
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  const formatNumber = (number) => number.toLocaleString(LOCALE);
+  const thisYear = new Date().getFullYear();
+  const MS_PER_DAY = 864e5;
+
+  // A calendar day as "2026-12-17", and back.
+  const twoDigits = (number) => String(number).padStart(2, "0");
+  const dayKey = (date) =>
+    `${date.getFullYear()}-${twoDigits(date.getMonth() + 1)}-${twoDigits(date.getDate())}`;
+  const parseDay = (key) => {
+    const [year, month, day] = key.split("-").map(Number);
+    return new Date(year, month - 1, day);
+  };
+  const dayLabel = (key) => {
+    const date = parseDay(key);
+    return (date.getFullYear() === thisYear ? longDate : fullDate).format(date);
+  };
+
+  // ---- what this browser remembers
+
+  let openInNewTab = settings.get("newtab", true);
+  let rememberFilters = settings.get("remember", true);
+
+  const currentIds = new Set(DATA.stories.map((story) => story.id));
+
+  // Favourites, by story id. Each one is a copy of the story, so it can still
+  // be shown after the story has left the site's data. One that cannot be
+  // shown either way is forgotten.
+  function loadFavourites() {
+    const canBeShown = ([id, saved]) =>
+      currentIds.has(id) || (saved && saved.id === id && saved.title);
+    return Object.fromEntries(Object.entries(settings.get("fav", {}) || {}).filter(canBeShown));
+  }
+  let favourites = loadFavourites();
+
+  const SAVED_FIELDS = [
+    "id",
+    "title",
+    "url",
+    "published",
+    "added",
+    "summary",
+    "source",
+    "type",
+    "topic",
+    "rating",
+    "refs",
+    "paywalled",
+    "note",
+  ];
+  const copyForFavourites = (story) =>
+    Object.fromEntries(SAVED_FIELDS.map((field) => [field, story[field]]));
+
+  // ---- the stories
+
+  const departedFavourites = Object.entries(favourites)
+    .filter(([id]) => !currentIds.has(id))
+    .map(([, saved]) => ({ ...saved, gone: true }));
+
+  const STORIES = DATA.stories.concat(departedFavourites);
+  STORIES.sort((a, b) => b.published - a.published);
+  for (const story of STORIES) {
+    story.day = dayKey(new Date(story.published * 1000));
+    story.refs = Array.isArray(story.refs) ? story.refs : [];
+    story.searchText = [
+      story.title,
+      story.summary,
+      (SOURCES[story.source] || {}).label,
+      (TOPICS[story.topic] || {}).label,
+      (TYPES[story.type] || {}).label,
+      story.note,
+      ...story.refs.map((ref) => ref[0]),
+    ]
+      .join(" ")
+      .toLowerCase();
+  }
+  const storyById = new Map(STORIES.map((story) => [story.id, story]));
+
+  // "New since your last visit" is measured against the newest story of the
+  // previous session. The mark is kept for the whole session, so a reload
+  // does not make the new stories look old.
+  const newestAdded = DATA.stories.reduce((latest, story) => Math.max(latest, story.added), 0);
+  let seenUntil = null;
+  function setSeenUntil(time) {
+    seenUntil = +time || 0;
+    try {
+      sessionStorage.setItem("kn.base", seenUntil);
+    } catch {}
+  }
+  try {
+    seenUntil = sessionStorage.getItem("kn.base");
+  } catch {}
+  setSeenUntil(seenUntil === null ? settings.get("seen", newestAdded) : seenUntil);
+  settings.set("seen", newestAdded);
+  const isNew = (story) => story.added > seenUntil && !story.gone;
+
+  // ---- filters
+
+  const storiesPerSource = {};
+  for (const story of DATA.stories) {
+    storiesPerSource[story.source] = (storiesPerSource[story.source] || 0) + 1;
+  }
+  const sourcesByVolume = DATA.sources
+    .slice()
+    .sort((a, b) => (storiesPerSource[b.id] || 0) - (storiesPerSource[a.id] || 0));
+
+  // The three groups of checkboxes. `field` names the story field, the filter
+  // and the URL parameter at once.
+  const FACETS = [
+    {
+      field: "type",
+      title: "Type",
+      options: DATA.types,
+      tip:
+        "Who is speaking: a release announcement, the press, a kernel developer, " +
+        "a project or a company, a mailing list, the community.",
+    },
+    {
+      field: "topic",
+      title: "Topic",
+      options: DATA.topics,
+      tip: "What the story is about. Assigned by keyword rules, so now and then it is wrong.",
+    },
+    {
+      field: "source",
+      title: "Source",
+      options: sourcesByVolume,
+      tip: "Where the story was collected from.",
+    },
+  ];
+
+  // Ready-made filter sets, written the way they appear in the URL.
+  const PRESETS = [
+    { id: "sel", label: "The selection", query: "" },
+    { id: "hot", label: "Don't miss only", query: "show=hot" },
+    { id: "core", label: "Core kernel", query: "topic=sched,mm,fs,net,bpf,virt,rust,core" },
+    { id: "hw", label: "Hardware & drivers", query: "topic=gpu,drivers,arch,power" },
+    { id: "sec", label: "Security, CVEs included", query: "topic=security&show=all" },
+    { id: "rel", label: "Releases, stable included", query: "topic=releases&show=all" },
+    { id: "all", label: "Everything", query: "show=all" },
+  ];
+
+  // The filters in force. `show` is "selected", "hot" (don't miss only) or
+  // "all" (filtered stories too). A facet is null when all its boxes are
+  // ticked, otherwise the Set of ticked ids.
+  const noFilters = () => ({
+    search: "",
+    show: "selected",
+    favouritesOnly: false,
+    type: null,
+    topic: null,
+    source: null,
+  });
+  let filters = noFilters();
+
+  // A set of filters as a URL query string. With `withoutSearch` the search words and
+  // the favourites view are left out: that is the form presets and "my
+  // filters" are stored in.
+  function toQuery(given, withoutSearch) {
+    const params = new URLSearchParams();
+    if (!withoutSearch && given.search) params.set("q", given.search);
+    if (!withoutSearch && given.favouritesOnly) params.set("fav", "1");
+    if (given.show !== "selected") params.set("show", given.show);
+    for (const facet of FACETS) {
+      const ticked = given[facet.field];
+      if (!ticked) continue;
+      const ids = facet.options.map((option) => option.id);
+      const on = ids.filter((id) => ticked.has(id));
+      const off = ids.filter((id) => !ticked.has(id));
+      if (!off.length) continue;
+      // Whichever list is shorter: "bpf,mm" or "-bpf,-mm".
+      let value;
+      if (!on.length) value = "none";
+      else if (on.length <= off.length) value = on.join(",");
+      else value = off.map((id) => "-" + id).join(",");
+      params.set(facet.field, value);
+    }
+    return params.toString().replace(/%2C/g, ",");
+  }
+
+  function fromQuery(query) {
+    const params = new URLSearchParams(query);
+    const result = noFilters();
+    result.search = (params.get("q") || "").slice(0, 200);
+    result.favouritesOnly = params.get("fav") === "1";
+    if (params.get("show") === "all" || params.get("show") === "hot") {
+      result.show = params.get("show");
+    }
+    for (const facet of FACETS) {
+      const value = params.get(facet.field);
+      if (value === null) continue;
+      const ids = facet.options.map((option) => option.id);
+      const names = value.split(",").filter(Boolean);
+      let ticked;
+      if (value === "none") {
+        ticked = new Set();
+      } else if (names.length && names.every((name) => name[0] === "-")) {
+        const excluded = new Set(names.map((name) => name.slice(1)));
+        ticked = new Set(ids.filter((id) => !excluded.has(id)));
+      } else {
+        ticked = new Set(ids.filter((id) => names.includes(id)));
+      }
+      result[facet.field] = ticked.size === ids.length ? null : ticked;
+    }
+    return result;
+  }
+
+  // Two query strings that mean the same filters compare equal after this.
+  const canonical = (query) => toQuery(fromQuery(query), true);
+
+  // "My filters": one saved filter set, null until the reader saves one.
+  const myFilters = () => settings.get("mine", null);
+  const usingMyFilters = () =>
+    myFilters() !== null &&
+    !filters.favouritesOnly &&
+    toQuery(filters, true) === canonical(myFilters());
+
+  // Does the story pass the filters? `exceptField` leaves one facet out, to
+  // count what ticking a box of that facet would show.
+  function matches(story, given, exceptField) {
+    if (given.favouritesOnly) {
+      if (!favourites[story.id]) return false;
+    } else {
+      if (story.gone) return false;
+      if (given.show === "hot" && story.rating < DONT_MISS) return false;
+      if (given.show === "selected" && story.rating < SELECTED) return false;
+    }
+    for (const facet of FACETS) {
+      const ticked = given[facet.field];
+      if (facet.field !== exceptField && ticked && !ticked.has(story[facet.field])) return false;
+    }
+    for (const word of given.words) {
+      if (!story.searchText.includes(word)) return false;
+    }
+    return true;
+  }
+
+  // ---- the list
+
+  const listEl = $("#list");
+  const moreEl = $("#more");
+  const BATCH = 60; // stories rendered at a time
+  let visible = []; // the stories that pass the filters
+  let rendered = 0; // how many of them are in the page
+  let lastDayRendered = "";
+
+  const linkAttributes = () =>
+    openInNewTab ? ' target="_blank" rel="noopener"' : ' rel="noopener"';
+
+  function storyHTML(story) {
+    const topic = TOPICS[story.topic] || { label: "Other", icon: "hash" };
+    const type = TYPES[story.type] || { label: "", icon: "paper" };
+    const source = SOURCES[story.source] || { label: (story.refs[0] || [""])[0] };
+    const published = new Date(story.published * 1000);
+    const isFavourite = !!favourites[story.id];
+    const attributes = linkAttributes();
+
+    let classes = "it";
+    if (story.rating === DONT_MISS) classes += " k-hot";
+    else if (story.rating < SELECTED) classes += " k-low";
+    if (isFavourite) classes += " is-fav";
+    if (isNew(story)) classes += " new";
+
+    const refs = story.refs
+      .map((ref) => `<a href="${safeURL(ref[1])}"${attributes}>${escapeHTML(ref[0])}</a>`)
+      .join(" · ");
+    const paywall = story.paywalled
+      ? `<span class="pay" data-tip="Subscribers only for the first week">${icon("lock")}</span>`
+      : "";
+    const summary = story.summary ? `<p>${escapeHTML(story.summary)}</p>` : "";
+    const note = story.note
+      ? `<div class="note"><b>Editor's note</b>${escapeHTML(story.note)}</div>`
+      : "";
+
+    return (
+      `<article class="${classes}" id="n-${escapeHTML(story.id)}" data-i="${escapeHTML(story.id)}">` +
+      `<div class="when">` +
+      `<time datetime="${story.day}" title="${escapeHTML(fullDate.format(published))}">` +
+      escapeHTML(shortDate.format(published)) +
+      `</time>` +
+      `<button type="button" class="fav" aria-pressed="${isFavourite}"` +
+      ` aria-label="${favouriteLabel(isFavourite)}">${icon("heart")}</button>` +
+      `</div>` +
+      `<div class="body">` +
+      `<h3><a href="${safeURL(story.url)}"${attributes}>` +
+      `<span class="src" data-tip="${escapeHTML(type.label + " · " + source.label)}">${icon(type.icon)}</span>` +
+      escapeHTML(story.title) +
+      paywall +
+      `</a></h3>` +
+      summary +
+      note +
+      `<div class="refs">${refs}<span class="cat">${icon(topic.icon)}${escapeHTML(topic.label)}</span></div>` +
+      `</div></article>`
+    );
+  }
+  const favouriteLabel = (isFavourite) =>
+    isFavourite ? "Remove from favourites" : "Add to favourites";
+
+  function renderMore(count) {
+    const end = Math.min(visible.length, rendered + count);
+    let html = "";
+    for (; rendered < end; rendered++) {
+      const story = visible[rendered];
+      if (story.day !== lastDayRendered) {
+        lastDayRendered = story.day;
+        html +=
+          `<div class="day" id="d-${story.day}" data-d="${story.day}">` +
+          `<span>${escapeHTML(dayLabel(story.day))}</span></div>`;
+      }
+      html += storyHTML(story);
+    }
+    listEl.insertAdjacentHTML("beforeend", html);
+    moreEl.hidden = rendered >= visible.length;
+  }
+
+  function fillViewport() {
+    while (rendered < visible.length && moreEl.getBoundingClientRect().top < innerHeight + 800) {
+      renderMore(BATCH);
+    }
+  }
+
+  function renderUpTo(index) {
+    while (rendered <= index && rendered < visible.length) renderMore(BATCH);
+  }
+
+  function applyFilters(keepScroll) {
+    filters.words = filters.search.toLowerCase().split(/\s+/).filter(Boolean);
+    visible = STORIES.filter((story) => matches(story, filters));
+    listEl.textContent = "";
+    rendered = 0;
+    lastDayRendered = "";
+    renderMore(BATCH);
+    $("#none").hidden = visible.length > 0;
+    updateCounts();
+    syncForm();
+    syncURL();
+    drawTimeline();
+    if (!keepScroll) scrollTo(0, 0);
+    fillViewport();
+    markCurrentDay();
+  }
+
+  function updateCounts() {
+    for (const facet of FACETS) {
+      const countByOption = {};
+      for (const story of STORIES) {
+        if (!matches(story, filters, facet.field)) continue;
+        const option = story[facet.field];
+        countByOption[option] = (countByOption[option] || 0) + 1;
+      }
+      for (const label of $$(`fieldset[data-key="${facet.field}"] label`)) {
+        const count = countByOption[$("input", label).value] || 0;
+        $(".n", label).textContent = formatNumber(count);
+        label.classList.toggle("zero", !count);
+      }
+    }
+    const newCount = visible.filter(isNew).length;
+    $("#newc").innerHTML = newCount
+      ? `<b>${formatNumber(newCount)} new</b> since your last visit · ` +
+        `<button type="button" class="linkbtn" id="seen">mark as seen</button> · `
+      : "";
+    $("#count").textContent =
+      visible.length === 1 ? "1 story" : formatNumber(visible.length) + " stories";
+  }
+
+  // ---- keeping the controls, the URL and the filters in step
+
+  function syncViewButtons() {
+    const view = $(".view");
+    const saved = myFilters();
+    const mineActive = usingMyFilters();
+    const mineButton = $('[data-v="mine"]', view);
+    $("#favn").textContent = Object.keys(favourites).length || "";
+    $('[data-v="sel"]', view).classList.toggle("on", !filters.favouritesOnly && !mineActive);
+    $('[data-v="fav"]', view).classList.toggle("on", filters.favouritesOnly);
+    mineButton.classList.toggle("on", mineActive);
+    mineButton.classList.toggle("empty", saved === null);
+    mineButton.dataset.tip = saved === null ? "My filters: set them up in Settings" : "My filters";
+    $("#delmine").hidden = saved === null;
+  }
+
+  function syncForm() {
+    for (const facet of FACETS) {
+      const ticked = filters[facet.field];
+      for (const box of $$(`fieldset[data-key="${facet.field}"] input`)) {
+        box.checked = !ticked || ticked.has(box.value);
+      }
+    }
+    $("#low").checked = filters.show === "all";
+    $(".onlyhot").classList.toggle("on", filters.show === "hot");
+
+    const searchBox = $("#q");
+    if (searchBox.value !== filters.search && document.activeElement !== searchBox) {
+      searchBox.value = filters.search;
+    }
+
+    const current = toQuery(filters, true);
+    const preset = PRESETS.find((candidate) => canonical(candidate.query) === current);
+    $("#preset").value = preset ? preset.id : "custom";
+    syncViewButtons();
+  }
+
+  function syncURL() {
+    const query = toQuery(filters);
+    try {
+      history.replaceState(
+        null,
+        "",
+        location.pathname + (query ? "?" + query : "") + location.hash,
+      );
+    } catch {}
+    if (rememberFilters) settings.set("filters", toQuery(filters, true));
+  }
+
+  function readForm() {
+    for (const facet of FACETS) {
+      const boxes = $$(`fieldset[data-key="${facet.field}"] input`);
+      const ticked = boxes.filter((box) => box.checked).map((box) => box.value);
+      filters[facet.field] = ticked.length === boxes.length ? null : new Set(ticked);
+    }
+  }
+
+  // Replace the filters but keep what is typed in the search box.
+  function setFilters(newFilters) {
+    newFilters.search = filters.search;
+    filters = newFilters;
+  }
+
+  // ---- sidebar
+
+  const facetHTML = (facet) =>
+    `<fieldset data-key="${facet.field}">` +
+    `<legend>${escapeHTML(facet.title)} ` +
+    `<button type="button" class="q" data-tip="${escapeHTML(facet.tip)}"` +
+    ` aria-label="${escapeHTML(facet.tip)}">${icon("help")}</button>` +
+    `<button type="button" class="all" data-all="1">all</button>` +
+    `<button type="button" class="all" data-all="0">none</button>` +
+    `</legend><div>` +
+    facet.options.map(optionHTML).join("") +
+    `</div></fieldset>`;
+  const optionHTML = (option) =>
+    `<label><input type="checkbox" value="${escapeHTML(option.id)}" checked> ` +
+    `<span class="cat">${option.icon ? icon(option.icon) : ""}` +
+    `<span class="tx">${escapeHTML(option.label)}</span></span> ` +
+    `<span class="n"></span></label>`;
+
+  $("#facets").innerHTML = FACETS.map(facetHTML).join("");
+  $("#preset").innerHTML =
+    PRESETS.map(
+      (preset) => `<option value="${preset.id}">${escapeHTML(preset.label)}</option>`,
+    ).join("") + `<option value="custom" disabled>Custom</option>`;
+
+  const countRated = (test) => formatNumber(DATA.stories.filter(test).length);
+  $("#l-all").textContent = formatNumber(DATA.stories.length);
+  $("#l-sel").textContent = countRated((story) => story.rating >= SELECTED);
+  $("#l-hot").textContent = countRated((story) => story.rating === DONT_MISS);
+  $("#l-low").textContent = countRated((story) => story.rating < SELECTED);
+  $("#upd").textContent = stampDate.format(new Date(DATA.built * 1000));
+
+  $("#form").addEventListener("change", (event) => {
+    const control = event.target;
+    if (control.id === "preset") {
+      const preset = PRESETS.find((candidate) => candidate.id === control.value);
+      if (preset) setFilters(fromQuery(preset.query));
+    } else if (control.id === "low") {
+      filters.show = control.checked ? "all" : "selected";
+    } else {
+      readForm();
+    }
+    applyFilters();
+  });
+
+  $("#form").addEventListener("click", (event) => {
+    const allOrNone = event.target.closest(".all");
+    const viewButton = event.target.closest(".view button");
+    if (allOrNone) {
+      for (const box of $$("input", allOrNone.closest("fieldset"))) {
+        box.checked = allOrNone.dataset.all === "1";
+      }
+      readForm();
+      applyFilters();
+    } else if (event.target.closest(".onlyhot")) {
+      filters.show = filters.show === "hot" ? "selected" : "hot";
+      applyFilters();
+    } else if (viewButton) {
+      const view = viewButton.dataset.v;
+      if (view === "mine") {
+        if (myFilters() === null) {
+          openSettings(true);
+          return;
+        }
+        setFilters(fromQuery(myFilters()));
+      } else if (view === "fav") {
+        filters.favouritesOnly = true;
+      } else if (usingMyFilters()) {
+        setFilters(noFilters());
+      } else {
+        filters.favouritesOnly = false;
+      }
+      applyFilters();
+    }
+  });
+
+  $("#reset").addEventListener("click", () => {
+    filters = noFilters();
+    $("#q").value = "";
+    applyFilters();
+  });
+
+  // ---- search
+
+  let searchTimer = 0;
+  $("#q").addEventListener("input", (event) => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      filters.search = event.target.value.trim();
+      applyFilters();
+    }, 90);
+  });
+
+  // "/" jumps to the search box; Escape clears it, then leaves it.
+  document.addEventListener("keydown", (event) => {
+    const searchBox = $("#q");
+    const typingElsewhere = $("input:not([type=checkbox]):focus, select:focus");
+    const plainSlash = event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey;
+    if (plainSlash && !typingElsewhere && !$("dialog[open]")) {
+      event.preventDefault();
+      searchBox.focus();
+      searchBox.select();
+    } else if (event.key === "Escape" && document.activeElement === searchBox) {
+      if (searchBox.value) {
+        searchBox.value = "";
+        filters.search = "";
+        applyFilters();
+      } else {
+        searchBox.blur();
+      }
+    }
+  });
+
+  // ---- favourites
+
+  listEl.addEventListener("click", (event) => {
+    const heart = event.target.closest(".fav");
+    if (!heart) return;
+    const article = heart.closest(".it");
+    const id = article.dataset.i;
+    const isFavourite = !favourites[id];
+
+    favourites = loadFavourites(); // another tab may have changed them
+    if (isFavourite) favourites[id] = copyForFavourites(storyById.get(id));
+    else delete favourites[id];
+    settings.set("fav", favourites);
+
+    if (filters.favouritesOnly && !isFavourite) {
+      removeFromList(article, id);
+    } else {
+      article.classList.toggle("is-fav", isFavourite);
+      heart.setAttribute("aria-pressed", isFavourite);
+      heart.setAttribute("aria-label", favouriteLabel(isFavourite));
+    }
+    syncViewButtons();
+  });
+
+  // A story un-favourited in the favourites view leaves the list at once,
+  // and takes its day heading along when it was the day's only story.
+  function removeFromList(article, id) {
+    const previous = article.previousElementSibling;
+    const next = article.nextElementSibling;
+    article.remove();
+    const dayIsEmpty =
+      previous && previous.classList.contains("day") && (!next || next.classList.contains("day"));
+    if (dayIsEmpty) previous.remove();
+
+    visible = visible.filter((story) => story.id !== id);
+    rendered = Math.max(0, rendered - 1);
+    lastDayRendered = rendered ? visible[rendered - 1].day : "";
+    $("#none").hidden = visible.length > 0;
+    updateCounts();
+    drawTimeline();
+    fillViewport();
+    markCurrentDay();
+  }
+
+  // "mark as seen": nothing counts as new any more.
+  $(".count").addEventListener("click", (event) => {
+    if (event.target.id !== "seen") return;
+    setSeenUntil(newestAdded);
+    for (const article of $$(".it.new", listEl)) article.classList.remove("new");
+    updateCounts();
+  });
+
+  // ---- kernel.org status box
+
+  function renderStatus() {
+    const status = DATA.status || {};
+    const box = $("#now");
+    if (!status.mainline) {
+      box.hidden = true;
+      return;
+    }
+    const attributes = linkAttributes();
+    const releaseHTML = (release) =>
+      `<a class="rel${release.eol ? " eol" : ""}" href="${safeURL(release.url)}"${attributes}` +
+      `${release.eol ? ' data-tip="End of life"' : ""}>` +
+      `<b>${escapeHTML(release.version)}</b>` +
+      `<small>${escapeHTML(shortDate.format(new Date(release.released * 1000)))}</small></a>`;
+    const releasesHTML = (releases) => releases.map(releaseHTML).join("");
+
+    let rows = `<dt>mainline</dt><dd class="lead">${releaseHTML(status.mainline)}</dd>`;
+    if ((status.stable || []).length)
+      rows += `<dt>stable</dt><dd>${releasesHTML(status.stable)}</dd>`;
+    if ((status.longterm || []).length)
+      rows += `<dt>longterm</dt><dd>${releasesHTML(status.longterm)}</dd>`;
+    if (status.next) rows += `<dt>linux-next</dt><dd>${releaseHTML(status.next)}</dd>`;
+
+    box.innerHTML =
+      `<div class="now-head"><i></i>kernel.org</div>` +
+      `<dl class="rels">${rows}</dl>` +
+      (status.cycle ? cycleHTML(status.cycle) : "");
+    box.hidden = false;
+  }
+
+  function cycleHTML(cycle) {
+    const steps = cycle.steps.map((step, index) => {
+      let classes = "";
+      if (index < cycle.current) classes = "done";
+      else if (index === cycle.current) classes = "cur";
+      if (index === 0) classes += " mw";
+      return `<i class="${classes}" data-tip="${escapeHTML(step)}"></i>`;
+    });
+    return (
+      `<div class="cycle" role="img" aria-label="${escapeHTML(cycle.note)}">${steps.join("")}</div>` +
+      `<p class="now-note">${escapeHTML(cycle.note)} <span>Estimate.</span></p>`
+    );
+  }
+
+  // ---- timeline: one tick per calendar day, from the newest story shown
+  // down to the oldest. Hover to see a day, click to go there.
+
+  const timelineEl = $("#tl");
+  const ticksEl = $(".tk", timelineEl);
+  const timelineTipEl = $(".tt", timelineEl);
+  let timelineDays = []; // Date objects, newest first
+  let storiesPerDay = new Map(); // day key -> number of visible stories
+
+  function drawTimeline() {
+    storiesPerDay = new Map();
+    for (const story of visible) {
+      storiesPerDay.set(story.day, (storiesPerDay.get(story.day) || 0) + 1);
+    }
+    const newest = visible.length ? parseDay(visible[0].day) : null;
+    const oldest = visible.length ? parseDay(visible[visible.length - 1].day) : null;
+    const days = newest ? Math.round((newest - oldest) / MS_PER_DAY) + 1 : 0;
+    if (days < 4 || days > 800) {
+      timelineEl.hidden = true;
+      timelineDays = [];
+      return;
+    }
+    timelineDays = Array.from(
+      { length: days },
+      (_, index) => new Date(newest.getFullYear(), newest.getMonth(), newest.getDate() - index),
+    );
+    timelineEl.style.height = Math.min(days * 5, Math.max(120, innerHeight - 200)) + "px";
+    ticksEl.innerHTML = timelineDays
+      .map((date, index) => {
+        let classes = storiesPerDay.has(dayKey(date)) ? "on" : "";
+        if (date.getDate() === 1)
+          classes += " m"; // first of the month
+        else if (date.getDay() === 1) classes += " w"; // Monday
+        const top = ((index / (days - 1)) * 100).toFixed(2);
+        return `<i class="${classes}" style="top:${top}%"></i>`;
+      })
+      .join("");
+    timelineEl.hidden = false;
+  }
+
+  function timelineIndexAt(event) {
+    const box = ticksEl.getBoundingClientRect();
+    const fraction = Math.min(1, Math.max(0, (event.clientY - box.top) / box.height));
+    return Math.round(fraction * (timelineDays.length - 1));
+  }
+
+  timelineEl.addEventListener("mousemove", (event) => {
+    if (!timelineDays.length) return;
+    const index = timelineIndexAt(event);
+    const date = timelineDays[index];
+    const count = storiesPerDay.get(dayKey(date)) || 0;
+    timelineTipEl.innerHTML =
+      escapeHTML(tickDate.format(date)) +
+      `<small>${count ? formatNumber(count) : "nothing"}</small>`;
+    timelineTipEl.style.top = (index / (timelineDays.length - 1)) * 100 + "%";
+    timelineTipEl.hidden = false;
+  });
+  timelineEl.addEventListener("mouseleave", () => {
+    timelineTipEl.hidden = true;
+  });
+  timelineEl.addEventListener("click", (event) => {
+    if (timelineDays.length) jumpToDay(dayKey(timelineDays[timelineIndexAt(event)]));
+  });
+
+  // Scroll to the given day, or to the first one before it that has stories.
+  function jumpToDay(day) {
+    let index = visible.findIndex((story) => story.day <= day);
+    if (index < 0) index = visible.length - 1;
+    if (index < 0) return;
+    renderUpTo(index);
+    const heading = document.getElementById("d-" + visible[index].day);
+    if (heading) heading.scrollIntoView({ block: "start" });
+  }
+
+  function markCurrentDay() {
+    if (timelineEl.hidden || !timelineDays.length) return;
+    let current = null;
+    for (const heading of listEl.querySelectorAll(".day")) {
+      if (!current || heading.getBoundingClientRect().top <= 140) current = heading;
+      else break;
+    }
+    const previousTick = $(".cur", ticksEl);
+    if (previousTick) previousTick.classList.remove("cur");
+    if (!current) return;
+    const index = timelineDays.findIndex((date) => dayKey(date) === current.dataset.d);
+    if (index >= 0) ticksEl.children[index].classList.add("cur");
+  }
+
+  // Scrolling renders more stories and moves the highlight, once per frame.
+  let scrollHandled = true;
+  addEventListener(
+    "scroll",
+    () => {
+      $("#tip").hidden = true;
+      if (!scrollHandled) return;
+      scrollHandled = false;
+      requestAnimationFrame(() => {
+        scrollHandled = true;
+        fillViewport();
+        markCurrentDay();
+      });
+    },
+    { passive: true },
+  );
+  addEventListener("resize", () => {
+    drawTimeline();
+    markCurrentDay();
+  });
+
+  // ---- tooltips, for anything with a data-tip attribute
+
+  const tooltipEl = $("#tip");
+  function showTooltip(target) {
+    tooltipEl.textContent = target.dataset.tip;
+    tooltipEl.hidden = false;
+    const box = target.getBoundingClientRect();
+    const width = tooltipEl.offsetWidth;
+    const height = tooltipEl.offsetHeight;
+    // Below the element, or above it when there is no room below.
+    let top = box.bottom + 7;
+    if (top + height > innerHeight - 8) top = box.top - height - 7;
+    const left = box.left + box.width / 2 - width / 2;
+    tooltipEl.style.left = Math.min(innerWidth - width - 8, Math.max(8, left)) + "px";
+    tooltipEl.style.top = top + "px";
+  }
+  function tooltipFor(event) {
+    const target = event.target.closest && event.target.closest("[data-tip]");
+    if (target && !target.closest("dialog")) showTooltip(target);
+    else tooltipEl.hidden = true;
+  }
+  document.addEventListener("mouseover", tooltipFor);
+  document.addEventListener("focusin", tooltipFor);
+  document.addEventListener("focusout", () => {
+    tooltipEl.hidden = true;
+  });
+
+  // ---- the About dialog
+
+  for (const dialog of $$("dialog")) {
+    // A click on the backdrop closes the dialog.
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+  $("#b-about").addEventListener("click", () => {
+    closeFilterSheet();
+    $("#about").showModal();
+  });
+  for (const tab of $$("#about [role=tab]")) {
+    tab.addEventListener("click", () => {
+      for (const other of $$("#about [role=tab]"))
+        other.setAttribute("aria-selected", other === tab);
+      for (const pane of $$("#about .pane"))
+        pane.hidden = pane.id !== tab.getAttribute("aria-controls");
+      $("#ptitle").textContent = tab.textContent;
+      $("#about .panes").scrollTop = 0;
+    });
+  }
+  $("#srcs").innerHTML = sourcesByVolume
+    .map(
+      (source) =>
+        `<li><a href="${safeURL(source.home)}" target="_blank" rel="noopener">${escapeHTML(source.label)}</a>` +
+        `<span class="n">${formatNumber(storiesPerSource[source.id] || 0)}</span></li>`,
+    )
+    .join("");
+  $("#stamp").innerHTML =
+    `${formatNumber(DATA.stories.length)} stories from ${DATA.sources.length} sources<br>` +
+    `updated ${escapeHTML(stampDate.format(new Date(DATA.built * 1000)))}`;
+
+  // ---- the Settings dialog
+
+  function syncSettings() {
+    const light = document.documentElement.dataset.theme === "light";
+    for (const button of $$("#theme button")) {
+      button.classList.toggle("on", (button.dataset.v === "light") === light);
+    }
+    $("#o-newtab").checked = openInNewTab;
+    $("#o-remember").checked = rememberFilters;
+  }
+
+  // `highlightMyFilters` flashes that section, for a reader who clicked the
+  // "my filters" button before saving any.
+  function openSettings(highlightMyFilters) {
+    closeFilterSheet();
+    syncSettings();
+    syncViewButtons();
+    $("#minemsg").textContent = "";
+    $("#prefs").showModal();
+    if (highlightMyFilters) {
+      const section = $("#mine");
+      section.classList.remove("lit");
+      void section.offsetWidth; // restart the animation
+      section.classList.add("lit");
+    }
+  }
+  $("#b-prefs").addEventListener("click", () => openSettings(false));
+
+  // The browser's own bars take the colour of the page.
+  function syncThemeColor() {
+    const background = getComputedStyle(document.documentElement).getPropertyValue("--bg");
+    $('meta[name="theme-color"]').content = background.trim();
+  }
+
+  function setTheme(theme) {
+    if (theme === "light") document.documentElement.dataset.theme = "light";
+    else delete document.documentElement.dataset.theme;
+    settings.set("theme", theme);
+    syncThemeColor();
+    syncSettings();
+  }
+  $("#theme").addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (button) setTheme(button.dataset.v);
+  });
+
+  $("#o-newtab").addEventListener("change", (event) => {
+    openInNewTab = event.target.checked;
+    settings.set("newtab", openInNewTab);
+    renderStatus();
+    applyFilters(true);
+  });
+  $("#o-remember").addEventListener("change", (event) => {
+    rememberFilters = event.target.checked;
+    settings.set("remember", rememberFilters);
+    if (rememberFilters) settings.set("filters", toQuery(filters, true));
+    else settings.remove("filters");
+  });
+
+  $("#savemine").addEventListener("click", () => {
+    const query = toQuery(filters, true);
+    if (!query) {
+      $("#minemsg").textContent = "these are the default filters: change them in the sidebar first";
+      return;
+    }
+    settings.set("mine", query);
+    $("#minemsg").textContent = "saved";
+    syncViewButtons();
+  });
+  $("#delmine").addEventListener("click", () => {
+    settings.remove("mine");
+    $("#minemsg").textContent = "";
+    syncViewButtons();
+  });
+
+  // "Forget everything": remove all this site keeps in the browser.
+  $("#wipe").addEventListener("click", () => {
+    try {
+      for (const key of Object.keys(localStorage)) {
+        if (key.startsWith("kn.")) localStorage.removeItem(key);
+      }
+      sessionStorage.removeItem("kn.base");
+    } catch {}
+    location.href = location.pathname;
+  });
+
+  // ---- on narrow screens the filters are a sheet that slides up
+
+  const sidebarEl = $("#aside");
+  const shadeEl = $("#shade");
+  function closeFilterSheet() {
+    sidebarEl.classList.remove("open");
+    shadeEl.hidden = true;
+  }
+  $("#filt").addEventListener("click", () => {
+    sidebarEl.classList.add("open");
+    shadeEl.hidden = false;
+  });
+  $("#closefilt").addEventListener("click", closeFilterSheet);
+  shadeEl.addEventListener("click", closeFilterSheet);
+
+  // ---- a newer build on the server: offer to reload
+
+  const servedOverHTTP = /^https?:$/.test(location.protocol);
+  if (servedOverHTTP) {
+    setInterval(
+      async () => {
+        try {
+          const response = await fetch("build.json?" + Date.now(), { cache: "no-store" });
+          if (response.ok && (await response.json()).built > DATA.built) $("#toast").hidden = false;
+        } catch {}
+      },
+      10 * 60 * 1000,
+    );
+  }
+  $("#toast").addEventListener("click", () => location.reload());
+
+  // ---- start: filters from the address, else the remembered ones
+
+  if (location.search.length > 1) {
+    filters = fromQuery(location.search);
+  } else if (rememberFilters) {
+    const remembered = settings.get("filters", "");
+    if (typeof remembered === "string" && remembered) filters = fromQuery(remembered);
+  }
+  $("#q").value = filters.search;
+  syncThemeColor();
+  renderStatus();
+  applyFilters(true);
+
+  // A link to one story (#n-<id>): scroll to it and flash it.
+  if (/^#n-\w+$/.test(location.hash)) {
+    const anchor = location.hash.slice(1);
+    const index = visible.findIndex((story) => "n-" + story.id === anchor);
+    if (index >= 0) {
+      renderUpTo(index);
+      const article = document.getElementById(anchor);
+      if (article) {
+        article.scrollIntoView({ block: "center" });
+        article.classList.add("flash");
+      }
+    }
+  }
+})();

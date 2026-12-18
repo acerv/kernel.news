@@ -1,0 +1,107 @@
+# Fetch the feeds, rebuild the site and publish it on GitHub Pages.
+#
+# How often: every 5 hours, or the number of hours in the repository variable
+# UPDATE_EVERY_HOURS (Settings, Secrets and variables, Actions, Variables).
+# GitHub does not accept a variable in a schedule, so the workflow wakes up
+# every hour and goes on only when the published site is that many hours old.
+# A push and a run started by hand always update.
+#
+# The archive of stories, news.json, is part of the published site: each run
+# downloads it from there, and nothing is committed to the repository. The very
+# first run has nothing to download: start it by hand with "new archive" ticked.
+name: Update the site
+
+on:
+  schedule:
+    - cron: "17 * * * *"  # the hourly wake-up, not the update itself
+  push:
+    branches: [main]
+    paths-ignore: ["README.md", "AGENTS.md"]
+  workflow_dispatch:
+    inputs:
+      new_archive:
+        description: "Start a new archive (first run only: it forgets the old stories)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pages: read
+
+jobs:
+  check:
+    name: Is an update due?
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      due: ${{ steps.age.outputs.due }}
+      site: ${{ steps.pages.outputs.base_url }}
+    steps:
+      - id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Check the age of the published site
+        id: age
+        env:
+          EVENT: ${{ github.event_name }}
+          EVERY: ${{ vars.UPDATE_EVERY_HOURS || '5' }}
+          SITE: ${{ steps.pages.outputs.base_url }}
+        run: |
+          if [ "$EVENT" != schedule ]; then
+            echo "due=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          case "$EVERY" in
+            "" | *[!0-9]* | 0*)
+              echo "::warning::UPDATE_EVERY_HOURS must be a whole number of hours, 1 or more. Using 5."
+              EVERY=5
+              ;;
+          esac
+          built=$(curl -fsSL --retry 3 "$SITE/build.json" | python3 -c "import json, sys; print(int(json.load(sys.stdin)['built']))" || echo 0)
+          age=$(( $(date +%s) - built ))
+          # Scheduled runs start a few minutes late, never at the same second: allow 15 minutes.
+          if [ "$age" -ge $(( EVERY * 3600 - 900 )) ]; then due=true; else due=false; fi
+          echo "The site was built $(( age / 60 )) minutes ago, updating every $EVERY hours: due=$due"
+          echo "due=$due" >> "$GITHUB_OUTPUT"
+
+  update:
+    name: Update and publish
+    needs: check
+    if: needs.check.outputs.due == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: update-the-site
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # Publishing without the archive would replace it with one that holds only
+      # what the feeds list today, so a failed download stops the run.
+      - name: Get the archive from the published site
+        if: ${{ !inputs.new_archive }}
+        env:
+          SITE: ${{ needs.check.outputs.site }}
+        run: |
+          if ! curl -fsSL --retry 3 --retry-all-errors --create-dirs -o public/news.json "$SITE/news.json"; then
+            echo "::error::No archive at $SITE/news.json, so nothing was published. If the site was never published, run this workflow by hand with 'new archive' ticked."
+            exit 1
+          fi
+
+      - name: Fetch the feeds and build the site
+        run: python3 build.py
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+      - name: Publish
+        id: publish
+        uses: actions/deploy-pages@v5
