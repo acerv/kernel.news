@@ -76,8 +76,8 @@
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnojed67osq2-ey2\"",
-   "modified": "Sat, 19 Dec 2026 07:39:19 GMT",
+   "etag": "\"dnojhbd5jzgz-ey2\"",
+   "modified": "Sat, 19 Dec 2026 07:43:11 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -102,7 +102,7 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Sat, 19 Dec 2026 07:39:53 GMT",
+   "modified": "Sat, 19 Dec 2026 07:44:55 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
