@@ -1,0 +1,9 @@
+{
+  "name": "knews",
+  "compatibility_date": "2026-12-19",
+  "assets": {
+    "directory": "./public/",
+    // Unknown addresses get 404.html instead of an empty answer.
+    "not_found_handling": "404-page"
+  }
+}

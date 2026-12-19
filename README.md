@@ -33,6 +33,7 @@ commits what each run added. The build also publishes a copy of it as
 | `static/`                      | Copied into the site as they are: the 404 page                                                 |
 | `.github/workflows/update.yml` | The scheduled update                                                                           |
 | `.github/workflows/static.yml` | The formatting, linting and type checks                                                        |
+| `wrangler.jsonc`               | Serves `public/`, with the 404 page for unknown addresses                                      |
 
 ## Changelog
 
