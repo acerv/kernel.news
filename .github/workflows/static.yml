@@ -24,6 +24,9 @@ jobs:
     - name: Test the build
       run: python3 build.py --offline
 
+    - name: Run the tests
+      run: python3 -m unittest
+
     - name: Static formatting
       run: ruff format --check
 

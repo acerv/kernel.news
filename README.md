@@ -28,11 +28,12 @@ commits what each run added. The build also publishes a copy of it as
 | `template/`                    | The page in three parts, joined into one file by the build: `page.html`, `style.css`, `app.js` |
 | `changelog.json`               | What changed for the readers, shown in the About window of the site                            |
 | `build.py`                     | Fetch, classify, merge, render                                                                 |
+| `test_build.py`                | The tests of the build and of the sorting rules                                                |
 | `archive/news.json`            | The archive of stories that the next build starts from, committed by the update                |
 | `public/`                      | The site (generated), with a copy of the archive as `news.json`                                |
 | `static/`                      | Copied into the site as they are: the 404 page, the icons and the link preview image           |
 | `.github/workflows/update.yml` | The scheduled update                                                                           |
-| `.github/workflows/static.yml` | The formatting, linting and type checks                                                        |
+| `.github/workflows/static.yml` | The tests and the formatting, linting and type checks                                          |
 | `wrangler.jsonc`               | Serves `public/`, with the 404 page for unknown addresses                                      |
 
 ## Changelog
@@ -46,6 +47,13 @@ text per day, newest day first.
   "2026-12-19": "What changed before that."
 }
 ```
+
+## Tests
+
+    python3 -m unittest
+
+They need no network. Run them after editing the keywords in `config.py`: a new
+keyword can move stories that were sorted well before.
 
 ## How stories are sorted
 
