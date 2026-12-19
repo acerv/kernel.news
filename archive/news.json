@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b260582-29957\"",
-   "modified": "Sat, 19 Dec 2026 04:18:10 GMT",
+   "etag": "\"6b263d6b-29957\"",
+   "modified": "Sat, 19 Dec 2026 08:16:43 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Sat, 19 Dec 2026 07:30:09 GMT",
+   "modified": "Sat, 19 Dec 2026 09:30:20 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnojhbd5jzgz-ey2\"",
-   "modified": "Sat, 19 Dec 2026 07:43:11 GMT",
+   "etag": "\"dnom3flbr2yx-ey2\"",
+   "modified": "Sat, 19 Dec 2026 09:46:06 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -102,17 +102,17 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Sat, 19 Dec 2026 07:44:55 GMT",
+   "modified": "Sat, 19 Dec 2026 09:48:08 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"58d8b-662f7322ac006\"",
-   "modified": "Sat, 19 Dec 2026 07:01:38 GMT",
+   "etag": "\"58d8b-662f8df76c8be\"",
+   "modified": "Sat, 19 Dec 2026 09:01:40 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"10623c-662f5815be7b1\"",
-   "modified": "Sat, 19 Dec 2026 05:00:37 GMT",
+   "etag": "\"10623c-662f8051f869f\"",
+   "modified": "Sat, 19 Dec 2026 08:00:37 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
