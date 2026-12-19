@@ -97,6 +97,11 @@ nowhere. Filters are mirrored in the URL, so a filtered view can be shared as a
 link. Without JavaScript the page shows a plain list of the latest selected
 stories; `feed.xml` carries the same selection as an Atom feed.
 
+## Licence
+
+The code is released under the GNU General Public License, version 2 only: see
+`LICENSE`. The stories in `archive/` belong to their publishers.
+
 ## Thanks
 
 Inspired by [Enkk's Osservatorio AI](https://enkk.me/aio/).
