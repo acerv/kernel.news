@@ -1,8 +1,7 @@
 # kernel.news
 
-Linux kernel news on one page: release announcements, LWN and Phoronix coverage,
-developer and vendor blogs, CVE announcements, Hacker News and Lobsters
-discussions. A static site, rebuilt by one Python script with no dependencies.
+Linux kernel news from around the world, on one page, filterable by topic and
+source.
 
 ## Run it
 
@@ -75,6 +74,8 @@ seven weekly release candidates.
 
 Append an entry to `SOURCES` in `config.py` with an RSS or Atom URL:
 
+```json
+{
     {
         "id": "example",
         "name": "Example Blog",
@@ -83,6 +84,7 @@ Append an entry to `SOURCES` in `config.py` with an RSS or Atom URL:
         "type": "blog",
         "nomatch": "filtered",
     },
+```
 
 `"rate": "selected"` keeps everything from a source that only writes about the
 kernel; the default scores each entry by keywords.
