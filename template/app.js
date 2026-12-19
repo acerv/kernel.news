@@ -209,7 +209,8 @@
 
   // The filters in force. `show` is "selected", "hot" (don't miss only) or
   // "all" (filtered stories too). A facet is null when it lets everything
-  // through, otherwise the Set of ticked ids.
+  // through, otherwise the Set of ticked ids. `hiding` has the fields of the facets
+  // that are about what is not ticked: "hide these" was used on them.
   const noFilters = () => ({
     search: "",
     show: "selected",
@@ -217,6 +218,7 @@
     type: null,
     topic: null,
     source: null,
+    hiding: new Set(),
   });
   let filters = noFilters();
 
@@ -228,13 +230,18 @@
   const facetValue = (facet, ids) =>
     ids.length === 0 || ids.length === facet.options.length ? null : new Set(ids);
 
-  // With most of the boxes ticked, the filter is about the ones left out.
-  const isExclusion = (facet, ticked) => ticked.size > facet.options.length / 2;
+  function setFacet(facet, ids) {
+    filters[facet.field] = facetValue(facet, ids);
+    if (!filters[facet.field]) filters.hiding.delete(facet.field);
+  }
 
-  function passesFacet(story, facet, ticked) {
+  // One ticked topic is enough to show a story, one hidden topic is enough to hide it.
+  function passesFacet(story, facet, given) {
+    const ticked = given[facet.field];
+    if (!ticked) return true;
     const isTicked = (id) => ticked.has(id);
     const ids = facet.idsOf(story);
-    return isExclusion(facet, ticked) ? ids.every(isTicked) : ids.some(isTicked);
+    return given.hiding.has(facet.field) ? ids.every(isTicked) : ids.some(isTicked);
   }
 
   // A set of filters as a URL query string. With `withoutSearch` the search words and
@@ -249,8 +256,8 @@
       const ticked = given[facet.field];
       if (!ticked) continue;
       const ids = facet.options.map((option) => option.id);
-      // Whichever list is shorter: "bpf,mm" or "-bpf,-mm".
-      const names = isExclusion(facet, ticked)
+      // "bpf,mm" shows these two, "-bpf,-mm" hides them.
+      const names = given.hiding.has(facet.field)
         ? ids.filter((id) => !ticked.has(id)).map((id) => "-" + id)
         : ids.filter((id) => ticked.has(id));
       params.set(facet.field, names.join(","));
@@ -271,10 +278,12 @@
       if (value === null) continue;
       const ids = facet.options.map((option) => option.id);
       const names = value.split(",").filter(Boolean);
-      const ticked = names.every((name) => name[0] === "-")
+      const hiding = names.every((name) => name[0] === "-");
+      const ticked = hiding
         ? ids.filter((id) => !names.includes("-" + id))
         : ids.filter((id) => names.includes(id));
       result[facet.field] = facetValue(facet, ticked);
+      if (hiding && result[facet.field]) result.hiding.add(facet.field);
     }
     return result;
   }
@@ -300,8 +309,7 @@
       if (given.show === "selected" && story.rating < SELECTED) return false;
     }
     for (const facet of FACETS) {
-      const ticked = given[facet.field];
-      if (facet.field !== exceptField && ticked && !passesFacet(story, facet, ticked)) return false;
+      if (facet.field !== exceptField && !passesFacet(story, facet, given)) return false;
     }
     for (const word of given.words) {
       if (!story.searchText.includes(word)) return false;
@@ -499,7 +507,7 @@
   function readForm() {
     for (const facet of FACETS) {
       const ticked = $$(`fieldset[data-key="${facet.field}"] input:checked`);
-      filters[facet.field] = facetValue(
+      setFacet(
         facet,
         ticked.map((box) => box.value),
       );
@@ -549,7 +557,7 @@
     const id = button.dataset.topic;
     const ticked = new Set(id ? filters.topic : []);
     if (id && !ticked.delete(id)) ticked.add(id);
-    filters.topic = facetValue(TOPIC_FACET, [...ticked]);
+    setFacet(TOPIC_FACET, [...ticked]);
     applyFilters();
   });
 
@@ -611,9 +619,11 @@
   $("#form").addEventListener("click", (event) => {
     const bulkButton = event.target.closest(".bulk");
     if (bulkButton) {
-      for (const box of $$("input", bulkButton.closest("fieldset"))) {
-        box.checked = bulkButton.dataset.bulk === "invert" && !box.checked;
-      }
+      const fieldset = bulkButton.closest("fieldset");
+      const invert = bulkButton.dataset.bulk === "invert";
+      for (const box of $$("input", fieldset)) box.checked = invert && !box.checked;
+      const field = fieldset.dataset.key;
+      if (invert && !filters.hiding.delete(field)) filters.hiding.add(field);
       readForm();
       applyFilters();
     } else if (event.target.closest(".onlyhot")) {
