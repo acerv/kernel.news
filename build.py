@@ -39,6 +39,7 @@ ROOT = Path(__file__).resolve().parent
 TEMPLATE = ROOT / "template"
 CHANGELOG = ROOT / "changelog.json"
 STATIC = ROOT / "static"
+ARCHIVE = ROOT / "archive" / "news.json"
 
 DAY = 24 * 60 * 60
 MAX_FEED_BYTES = 8 << 20
@@ -976,7 +977,9 @@ def _release_covered_by(
     return release
 
 
-# --- The archive: news.json, part of the site, keeps what the feeds no longer list
+# --- The archive: news.json keeps what the feeds no longer list. It lives in the
+# repository, so every build starts from what the last one stored, and a copy is
+# published with the site for readers who want the data.
 # What a newer copy of the same entry may change in the stored one.
 REFRESHED_FIELDS = (
     "title",
@@ -1014,15 +1017,17 @@ def write_atomic(path: Path, content: bytes) -> None:
     os.replace(temporary, path)
 
 
-def save_store(store: dict, path: Path) -> None:
+def save_store(store: dict, *paths: Path) -> None:
     """
-    Write the archive.
+    Write the archive to every path given: the one in the repository and the
+    copy published with the site.
 
     :param store: the archive, as :func:`load_store` returns it
-    :param path: the archive file
+    :param paths: the files to write
     """
-    text = json.dumps(store, ensure_ascii=False, indent=1, sort_keys=True)
-    write_atomic(path, text.encode())
+    content = json.dumps(store, ensure_ascii=False, indent=1, sort_keys=True).encode()
+    for path in paths:
+        write_atomic(path, content)
 
 
 def upsert(stories: dict, new: dict, now: int) -> bool:
@@ -1427,8 +1432,7 @@ def main() -> int:
     arguments = parse_arguments()
     now = int(time.time())
     out = Path(arguments.out)
-    archive = out / "news.json"
-    store = load_store(archive)
+    store = load_store(ARCHIVE)
 
     if not arguments.offline:
         print(f"Fetching {len(config.SOURCES)} sources")
@@ -1437,7 +1441,7 @@ def main() -> int:
             return 1
 
     shown = render(store, out, now)
-    save_store(store, archive)
+    save_store(store, ARCHIVE, out / "news.json")
     stored = len(store["stories"])
     print(f"Built {arguments.out}/ with {shown} stories ({stored} stored)")
 

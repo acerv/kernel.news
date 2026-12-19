@@ -17,7 +17,9 @@ discussions. A static site, rebuilt by one Python script with no dependencies.
 
 Needs Python 3.11 or later. `public/` is the whole site and works on any static
 host. Feeds only list recent entries, so the build adds them to the archive in
-`public/news.json`.
+`archive/news.json`, which is kept in the repository: the scheduled update
+commits what each run added. The build also publishes a copy of it as
+`public/news.json`. Delete the file to start a new archive.
 
 ## Files
 
@@ -27,7 +29,8 @@ host. Feeds only list recent entries, so the build adds them to the archive in
 | `template/`                    | The page in three parts, joined into one file by the build: `page.html`, `style.css`, `app.js` |
 | `changelog.json`               | What changed for the readers, shown in the About window of the site                            |
 | `build.py`                     | Fetch, classify, merge, render                                                                 |
-| `public/`                      | The site (generated), with `news.json`, the archive of stories that the next build starts from |
+| `archive/news.json`            | The archive of stories that the next build starts from, committed by the update                |
+| `public/`                      | The site (generated), with a copy of the archive as `news.json`                                |
 | `static/`                      | Copied into the site as they are: the 404 page                                                 |
 | `.github/workflows/update.yml` | The scheduled update                                                                           |
 | `.github/workflows/static.yml` | The formatting, linting and type checks                                                        |
