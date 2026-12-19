@@ -220,6 +220,10 @@
   });
   let filters = noFilters();
 
+  // The filters a shared link came with, as a query string. They are not the reader's
+  // own, so they are not remembered unless the reader changes them.
+  let filtersFromLink = null;
+
   // The value of a facet: ticking nothing and ticking everything both mean "no filter".
   const facetValue = (facet, ids) =>
     ids.length === 0 || ids.length === facet.options.length ? null : new Set(ids);
@@ -482,7 +486,14 @@
         location.pathname + (query ? "?" + query : "") + location.hash,
       );
     } catch {}
-    if (rememberFilters) settings.set("filters", toQuery(filters, true));
+    saveFilters();
+  }
+
+  function saveFilters() {
+    const query = toQuery(filters, true);
+    if (!rememberFilters || query === filtersFromLink) return;
+    filtersFromLink = null;
+    settings.set("filters", query);
   }
 
   function readForm() {
@@ -1030,6 +1041,7 @@
 
   if (location.search.length > 1) {
     filters = fromQuery(location.search);
+    filtersFromLink = toQuery(filters, true);
   } else if (rememberFilters) {
     const remembered = settings.get("filters", "");
     if (typeof remembered === "string" && remembered) filters = fromQuery(remembered);
