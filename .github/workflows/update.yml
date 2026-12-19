@@ -1,44 +1,43 @@
-# Fetch the feeds, rebuild the site and publish it on GitHub Pages.
+# Fetch the feeds and commit the stories they added to the archive.
 #
 # How often: every 5 hours, or the number of hours in the repository variable
 # UPDATE_EVERY_HOURS (Settings, Secrets and variables, Actions, Variables).
 # GitHub does not accept a variable in a schedule, so the workflow wakes up
-# every hour and goes on only when the published site is that many hours old.
-# A push and a run started by hand always update.
+# every hour and goes on only when the last archive commit is that many hours
+# old. A run started by hand always updates.
 #
 # The archive of stories, news.json, is stored in the repository: the build reads
-# it there and the run commits what it added. Nothing else is committed.
-name: Update the site
+# it there and the run commits what it added. Nothing else is committed, and the
+# site is not published from here.
+name: Update the archive
 
 on:
   schedule:
     - cron: "17 * * * *"  # the hourly wake-up, not the update itself
-  push:
-    branches: [main]
-    paths-ignore: ["README.md", "AGENTS.md"]
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: read
+  contents: write
+
+concurrency:
+  group: update-the-archive
+  cancel-in-progress: false
 
 jobs:
-  check:
-    name: Is an update due?
+  update:
+    name: Update the archive
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      due: ${{ steps.age.outputs.due }}
+    timeout-minutes: 15
     steps:
-      - id: pages
-        uses: actions/configure-pages@v6
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # the age of the archive is read from the history
 
-      - name: Check the age of the published site
+      - name: Check the age of the archive
         id: age
         env:
           EVENT: ${{ github.event_name }}
           EVERY: ${{ vars.UPDATE_EVERY_HOURS || '5' }}
-          SITE: ${{ steps.pages.outputs.base_url }}
         run: |
           if [ "$EVENT" != schedule ]; then
             echo "due=true" >> "$GITHUB_OUTPUT"
@@ -50,39 +49,18 @@ jobs:
               EVERY=5
               ;;
           esac
-          built=$(curl -fsSL --retry 3 "$SITE/build.json" | python3 -c "import json, sys; print(int(json.load(sys.stdin)['built']))" || echo 0)
-          age=$(( $(date +%s) - built ))
+          age=$(( $(date +%s) - $(git log -1 --format=%ct -- archive/news.json) ))
           # Scheduled runs start a few minutes late, never at the same second: allow 15 minutes.
           if [ "$age" -ge $(( EVERY * 3600 - 900 )) ]; then due=true; else due=false; fi
-          echo "The site was built $(( age / 60 )) minutes ago, updating every $EVERY hours: due=$due"
+          echo "The archive was updated $(( age / 60 )) minutes ago, updating every $EVERY hours: due=$due"
           echo "due=$due" >> "$GITHUB_OUTPUT"
 
-  update:
-    name: Update and publish
-    needs: check
-    if: needs.check.outputs.due == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    concurrency:
-      group: update-the-site
-      cancel-in-progress: false
-    permissions:
-      contents: write
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.publish.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Fetch the feeds and build the site
+      - name: Fetch the feeds
+        if: steps.age.outputs.due == 'true'
         run: python3 build.py
 
-      # The archive is the only memory between runs, so it is committed before
-      # the site is published: a failed deploy cannot lose the stories then.
-      # The commit is made with GITHUB_TOKEN, whose pushes start no workflow.
       - name: Commit the archive
+        if: steps.age.outputs.due == 'true'
         run: |
           if [ -z "$(git status --porcelain -- archive/news.json)" ]; then
             echo "The archive did not change"
@@ -93,11 +71,3 @@ jobs:
           git add archive/news.json
           git commit --message "Update the archive $(date +%s)"
           git push
-
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: public
-
-      - name: Publish
-        id: publish
-        uses: actions/deploy-pages@v5
