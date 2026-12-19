@@ -298,6 +298,8 @@
     !filters.favouritesOnly &&
     toQuery(filters, true) === canonical(myFilters());
 
+  const searchWords = (given) => given.search.toLowerCase().split(/\s+/).filter(Boolean);
+
   // Does the story pass the filters? `exceptField` leaves one facet out, to
   // count what ticking a box of that facet would show.
   function matches(story, given, exceptField) {
@@ -405,7 +407,7 @@
   }
 
   function applyFilters(keepScroll) {
-    filters.words = filters.search.toLowerCase().split(/\s+/).filter(Boolean);
+    filters.words = searchWords(filters);
     visible = STORIES.filter((story) => matches(story, filters));
     listEl.textContent = "";
     rendered = 0;
@@ -414,7 +416,7 @@
     $("#none").hidden = visible.length > 0;
     updateCounts();
     syncForm();
-    syncURL();
+    syncURL(keepScroll);
     drawTimeline();
     if (!keepScroll) scrollTo(0, 0);
     fillViewport();
@@ -485,13 +487,14 @@
     syncBar();
   }
 
-  function syncURL() {
+  // A link to a story has done its job once the reader changes the filters.
+  function syncURL(keepHash) {
     const query = toQuery(filters);
     try {
       history.replaceState(
         null,
         "",
-        location.pathname + (query ? "?" + query : "") + location.hash,
+        location.pathname + (query ? "?" + query : "") + (keepHash ? location.hash : ""),
       );
     } catch {}
     saveFilters();
@@ -1058,22 +1061,24 @@
     const remembered = settings.get("filters", "");
     if (typeof remembered === "string" && remembered) filters = fromQuery(remembered);
   }
+
+  // A link to one story (#n-<id>) shows everything when the filters hide that story.
+  const linkedStory = DATA.stories.find((story) => "#n-" + story.id === location.hash);
+  filters.words = searchWords(filters);
+  if (linkedStory && !matches(linkedStory, filters)) {
+    filters = fromQuery("show=all");
+    filtersFromLink = toQuery(filters, true);
+  }
+
   $("#q").value = filters.search;
   syncThemeColor();
   renderStatus();
   applyFilters(true);
 
-  // A link to one story (#n-<id>): scroll to it and flash it.
-  if (/^#n-\w+$/.test(location.hash)) {
-    const anchor = location.hash.slice(1);
-    const index = visible.findIndex((story) => "n-" + story.id === anchor);
-    if (index >= 0) {
-      renderUpTo(index);
-      const article = document.getElementById(anchor);
-      if (article) {
-        article.scrollIntoView({ block: "center" });
-        article.classList.add("flash");
-      }
-    }
+  if (linkedStory) {
+    renderUpTo(visible.indexOf(linkedStory));
+    const article = document.getElementById("n-" + linkedStory.id);
+    article.scrollIntoView({ block: "center" });
+    article.classList.add("flash");
   }
 })();
