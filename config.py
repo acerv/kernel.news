@@ -1,11 +1,11 @@
-"""kernel.live configuration: where the news comes from and how it is sorted.
+"""kernel.news configuration: where the news comes from and how it is sorted.
 
 Everything here is plain data. Keywords are regular-expression fragments,
 matched case-insensitively on whole words.
 """
 
-SITE_TITLE = "kernel.live"
-SITE_URL = "https://kernel.live/"  # the public address, used by the Atom feed
+SITE_TITLE = "kernel.news"
+SITE_URL = "https://knews.dev/"  # the public address, used by the Atom feed
 
 TIMEOUT = 25  # seconds per feed
 BACKFILL_DAYS = 150  # ignore feed entries older than this when first seen

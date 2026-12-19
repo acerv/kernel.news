@@ -1,5 +1,5 @@
 """
-kernel.live: collect Linux kernel news and build a static site.
+kernel.news: collect Linux kernel news and build a static site.
 
     python3 build.py              fetch the feeds and write public/
     python3 build.py --offline    rebuild public/ from its archive, no network

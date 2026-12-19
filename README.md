@@ -1,4 +1,4 @@
-# kernel.live
+# kernel.news
 
 Linux kernel news on one page: release announcements, LWN and Phoronix coverage,
 developer and vendor blogs, CVE announcements, Hacker News and Lobsters
