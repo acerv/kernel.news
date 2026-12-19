@@ -6,7 +6,10 @@ Tests for build.py and for the sorting rules of config.py.
 Nothing is downloaded and the archive is not touched.
 """
 
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
 import build
 
@@ -328,6 +331,18 @@ class Page(unittest.TestCase):
         text = build.json_for_script({"title": "</script><!-- x"})
         self.assertNotIn("</", text)
         self.assertNotIn("<!--", text)
+
+    def test_update_time(self) -> None:
+        """
+        The site tells when the feeds were read, not when it was built.
+        """
+        fetched = NOW - build.DAY
+        with tempfile.TemporaryDirectory() as folder:
+            build.render({"stories": {}, "fetched": fetched}, Path(folder), NOW)
+            published = json.loads(Path(folder, "build.json").read_text())
+            feed = Path(folder, "feed.xml").read_text()
+        self.assertEqual(published["updated"], fetched)
+        self.assertIn("<updated>2026-12-18T00:00:00Z</updated>", feed)
 
 
 if __name__ == "__main__":

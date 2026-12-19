@@ -1132,6 +1132,8 @@ def collect(store: dict, now: int, full: bool) -> int:
                 print(
                     f"{label} FAILED: {type(error).__name__}: {error}", file=sys.stderr
                 )
+    if answered:
+        store["fetched"] = now
     return answered
 
 
@@ -1165,13 +1167,14 @@ def select_stories(store: dict, now: int) -> list[dict]:
     return merge_release_coverage(stories, major)
 
 
-def page_data(stories: list[dict], store: dict, now: int) -> dict:
+def page_data(stories: list[dict], store: dict, now: int, updated: int) -> dict:
     """
     Gather everything the page's script needs.
 
     :param stories: the stories to show
     :param store: the archive, for the kernel.org status
     :param now: the time of this run, as a Unix timestamp
+    :param updated: when the feeds were last read, as a Unix timestamp
     :return: the data, embedded in the page as JSON
     """
     page_stories = []
@@ -1198,7 +1201,7 @@ def page_data(stories: list[dict], store: dict, now: int) -> dict:
         status["cycle"] = development_cycle(status, now)
 
     return {
-        "built": now,
+        "updated": updated,
         "stories": page_stories,
         "types": config.TYPES,
         "topics": [
@@ -1258,12 +1261,12 @@ def changelog_html() -> str:
     return "\n".join(blocks)
 
 
-def atom_feed(selected: list[dict], now: int) -> str:
+def atom_feed(selected: list[dict], updated: int) -> str:
     """
     Write the latest stories as an Atom feed.
 
     :param selected: the selected stories, newest first
-    :param now: the time of this run, as a Unix timestamp
+    :param updated: when the feeds were last read, as a Unix timestamp
     :return: the feed document
     """
 
@@ -1285,7 +1288,7 @@ def atom_feed(selected: list[dict], now: int) -> str:
         f'<link href="{site}"/>',
         f'<link rel="self" href="{site}feed.xml"/>',
         f"<id>{site}</id>",
-        f"<updated>{iso(now)}</updated>",
+        f"<updated>{iso(updated)}</updated>",
     ]
     for story in selected[:60]:
         author = SOURCES[story["source"]]["name"]
@@ -1334,6 +1337,8 @@ def render(store: dict, out: Path, now: int) -> int:
     """
     stories = select_stories(store, now)
     selected = [story for story in stories if story["rating"] >= SELECTED]
+    # A build without fetching does not make the news any newer.
+    updated = store.get("fetched", now)
 
     title = html.escape(config.SITE_TITLE)
     # The page shows the ending of the name in a quieter tone.
@@ -1347,7 +1352,8 @@ def render(store: dict, out: Path, now: int) -> int:
     page = page.replace("@@NOSCRIPT@@", noscript_list(selected))
     page = page.replace("@@CHANGELOG@@", changelog_html())
     # The data goes in last, so nothing in it can be mistaken for a placeholder.
-    page = page.replace("@@DATA@@", json_for_script(page_data(stories, store, now)))
+    data = page_data(stories, store, now, updated)
+    page = page.replace("@@DATA@@", json_for_script(data))
 
     # Everything is rendered before anything is written: an error leaves no
     # half-built site.
@@ -1355,9 +1361,9 @@ def render(store: dict, out: Path, now: int) -> int:
     for static_file in sorted(STATIC.glob("*")):
         if static_file.is_file():
             files[out / static_file.name] = static_file.read_bytes()
-    files[out / "feed.xml"] = atom_feed(selected, now).encode()
-    # Written last: open pages watch this file to notice a newer build.
-    files[out / "build.json"] = json.dumps({"built": now}).encode()
+    files[out / "feed.xml"] = atom_feed(selected, updated).encode()
+    # Written last: open pages watch this file to notice newer stories.
+    files[out / "build.json"] = json.dumps({"updated": updated}).encode()
 
     for path, content in files.items():
         write_atomic(path, content)

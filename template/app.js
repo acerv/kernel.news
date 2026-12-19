@@ -593,7 +593,7 @@
   $("#l-sel").textContent = countRated((story) => story.rating >= SELECTED);
   $("#l-hot").textContent = countRated((story) => story.rating === DONT_MISS);
   $("#l-low").textContent = countRated((story) => story.rating < SELECTED);
-  $("#upd").textContent = stampDate.format(new Date(DATA.built * 1000));
+  $("#upd").textContent = stampDate.format(new Date(DATA.updated * 1000));
 
   $("#form").addEventListener("change", (event) => {
     const control = event.target;
@@ -944,7 +944,7 @@
     .join("");
   $("#stamp").innerHTML =
     `${formatNumber(DATA.stories.length)} stories from ${DATA.sources.length} sources<br>` +
-    `updated ${escapeHTML(stampDate.format(new Date(DATA.built * 1000)))}`;
+    `updated ${escapeHTML(stampDate.format(new Date(DATA.updated * 1000)))}`;
 
   // ---- the Settings dialog
 
@@ -1021,7 +1021,7 @@
     location.href = location.pathname;
   });
 
-  // ---- a newer build on the server: offer to reload
+  // ---- newer stories on the server: offer to reload
 
   const servedOverHTTP = /^https?:$/.test(location.protocol);
   if (servedOverHTTP) {
@@ -1029,7 +1029,9 @@
       async () => {
         try {
           const response = await fetch("build.json?" + Date.now(), { cache: "no-store" });
-          if (response.ok && (await response.json()).built > DATA.built) $("#toast").hidden = false;
+          if (!response.ok) return;
+          const { updated } = await response.json();
+          if (updated > DATA.updated) $("#toast").hidden = false;
         } catch {}
       },
       10 * 60 * 1000,
