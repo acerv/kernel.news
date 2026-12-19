@@ -5,7 +5,7 @@ matched case-insensitively on whole words.
 """
 
 SITE_TITLE = "kernel.news"
-SITE_URL = "https://knews.dev/"  # the public address, used by the Atom feed
+SITE_URL = "https://knews.dev/"  # the public address
 
 TIMEOUT = 25  # seconds per feed
 BACKFILL_DAYS = 150  # ignore feed entries older than this when first seen

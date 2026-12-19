@@ -1343,6 +1343,7 @@ def render(store: dict, out: Path, now: int) -> int:
     page = page_template()
     page = page.replace("@@BRAND@@", brand)
     page = page.replace("@@TITLE@@", title)
+    page = page.replace("@@URL@@", html.escape(config.SITE_URL))
     page = page.replace("@@NOSCRIPT@@", noscript_list(selected))
     page = page.replace("@@CHANGELOG@@", changelog_html())
     # The data goes in last, so nothing in it can be mistaken for a placeholder.
