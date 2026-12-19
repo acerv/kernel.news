@@ -30,7 +30,7 @@ commits what each run added. The build also publishes a copy of it as
 | `build.py`                     | Fetch, classify, merge, render                                                                 |
 | `archive/news.json`            | The archive of stories that the next build starts from, committed by the update                |
 | `public/`                      | The site (generated), with a copy of the archive as `news.json`                                |
-| `static/`                      | Copied into the site as they are: the 404 page                                                 |
+| `static/`                      | Copied into the site as they are: the 404 page and the icons                                   |
 | `.github/workflows/update.yml` | The scheduled update                                                                           |
 | `.github/workflows/static.yml` | The formatting, linting and type checks                                                        |
 | `wrangler.jsonc`               | Serves `public/`, with the 404 page for unknown addresses                                      |
