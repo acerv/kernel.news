@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b2675ad-29957\"",
-   "modified": "Sat, 19 Dec 2026 12:16:45 GMT",
+   "etag": "\"6b26e632-29957\"",
+   "modified": "Sat, 19 Dec 2026 20:16:50 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Sat, 19 Dec 2026 14:51:30 GMT",
+   "modified": "Sat, 19 Dec 2026 22:13:04 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnosru2xb4vy-eg5\"",
-   "modified": "Sat, 19 Dec 2026 15:00:05 GMT",
+   "etag": "\"dnp21o7s47zi-eg5\"",
+   "modified": "Sat, 19 Dec 2026 22:16:06 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"1a0e17b3d6f98c63e899a9cd7eb1bbf0cceebfb199e613cbaea5a7ac79a310a2\"",
+   "etag": "\"b01c3e9ea697e991ade4614116a7c63353a438fe2c4b36966162df655235be53\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"92483b07a9f398189030d91b9da18809d794e8bddce18e68e462f7af263f91e9\"",
+   "etag": "\"a909cea69d3a3d54482f2e915704592b755f9e41b1585cc19f4b88ee65421d01\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,26 +102,26 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Sat, 19 Dec 2026 15:01:31 GMT",
+   "modified": "Sat, 19 Dec 2026 22:16:04 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"58d8b-662fde58748bc\"",
-   "modified": "Sat, 19 Dec 2026 15:01:17 GMT",
+   "etag": "\"58d8b-66303c3a5054b\"",
+   "modified": "Sat, 19 Dec 2026 22:01:18 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"10623c-662fd0ca80dd3\"",
-   "modified": "Sat, 19 Dec 2026 14:00:38 GMT",
+   "etag": "\"10623c-66302141de59d\"",
+   "modified": "Sat, 19 Dec 2026 20:00:38 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
-   "etag": "\"6b0b4c69-d1026\"",
-   "modified": "Sat, 28 Nov 2026 21:49:29 GMT",
+   "etag": "\"6b0b4c6a-d1026\"",
+   "modified": "Sat, 28 Nov 2026 21:49:30 GMT",
    "url": "https://a13xp0p0v.github.io/feed.xml"
   }
  },
- "fetched": 1797692537,
+ "fetched": 1797718608,
  "status": {
   "longterm": [
    {
@@ -308,6 +308,21 @@
    "summary": "Immediately flush TLBs if a flush is pending after unmapping a GFN range, *before* returning to the caller, if the overall unmap operation may block, i.e. if a *future* call to kvm_unmap_gfn_range() may yield and drop mmu_lock.",
    "title": "CVE-2026-146232: KVM: x86/mmu: Flush TLBs in kvm_unmap_gfn_range() if the unmap may block/yield",
    "url": "https://lore.kernel.org/linux-cve-announce/2026121628-CVE-2026-146232-0f50@gregkh/"
+  },
+  "0c9f65ab3b": {
+   "added": 1797718608,
+   "id": "0c9f65ab3b",
+   "published": 1797710446,
+   "refs": [
+    [
+     "LWN.net",
+     "https://lwn.net/Articles/1115166/"
+    ]
+   ],
+   "source": "lwn-net",
+   "summary": "The 7.3.10, 6.18.69, 6.12.123, 6.6.166, and 6.1.196 stable kernel updates have been released; each contains another set of important fixes.",
+   "title": "Stable kernels for Saturday",
+   "url": "https://lwn.net/Articles/1115166/"
   },
   "0caed84b7e": {
    "added": 1797587940,
@@ -563,6 +578,21 @@
    "title": "Progress Report: Linux 7.3",
    "url": "https://asahilinux.org/2026/11/progress-report-7-3/"
   },
+  "2ad6c7876e": {
+   "added": 1797718608,
+   "id": "2ad6c7876e",
+   "published": 1797712502,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Torvalds-Fixes-Speculative-Help"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Last week Linus Torvalds added new helpers to the Linux kernel for helping to avoid control CPU speculation issues. It turns out his kernel helpers weren't quite as hardened as envisioned in part due to \"incompetent compilers doing truly stupid things\" and…",
+   "title": "Torvalds Adjusts His Speculative Helpers: \"Pointing Fingers At Incompetent Compilers\"",
+   "url": "https://www.phoronix.com/news/Torvalds-Fixes-Speculative-Help"
+  },
   "2c4e4806d1": {
    "added": 1797587940,
    "id": "2c4e4806d1",
@@ -799,21 +829,6 @@
    "summary": "Chronicling Cloudflare’s eight-year journey with eBPF, starting with the move from hardware to the eBPF ecosystem",
    "title": "Cloudflare’s eBPF Replatforming Part 1: The eBPF Pivot – From Hardware Lock-in to Programmable Networking",
    "url": "https://ebpf.io/blog/cloudflare-replatforming-1"
-  },
-  "3738e3c89c": {
-   "added": 1797635061,
-   "id": "3738e3c89c",
-   "published": 1793813100,
-   "refs": [
-    [
-     "people.kernel.org",
-     "https://people.kernel.org/monsieuricon/gmails-non-compliant-dkim-verifier"
-    ]
-   ],
-   "source": "people-kernel-org",
-   "summary": "The short version Gmail fails to verify valid DKIM signatures when both of the following conditions are true: the DKIM-Signature header is folded right after b=, so the signature value starts on the next line, and the value is followed by a ;, i.e.",
-   "title": "Gmail's non-compliant DKIM verifier",
-   "url": "https://people.kernel.org/monsieuricon/gmails-non-compliant-dkim-verifier"
   },
   "375f0b27ba": {
    "added": 1797587940,
