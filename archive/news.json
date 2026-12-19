@@ -1,8 +1,8 @@
 {
  "cache": {
   "9to5linux": {
-   "etag": "W/\"62b86f0c8cb9e68bdadd701105371f74-gzip\"",
-   "modified": "Fri, 18 Dec 2026 18:35:38 GMT",
+   "etag": "W/\"7a83c8940466ebb027e343223a30cfdb-gzip\"",
+   "modified": "Sat, 19 Dec 2026 11:30:42 GMT",
    "url": "https://9to5linux.com/feed"
   },
   "asahi": {
@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b263d6b-29957\"",
-   "modified": "Sat, 19 Dec 2026 08:16:43 GMT",
+   "etag": "\"6b2675ad-29957\"",
+   "modified": "Sat, 19 Dec 2026 12:16:45 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -62,7 +62,7 @@
   },
   "kernelorg": {
    "etag": null,
-   "modified": "Fri, 18 Dec 2026 17:14:22 GMT",
+   "modified": "Sat, 19 Dec 2026 13:15:17 GMT",
    "url": "https://www.kernel.org/releases.json"
   },
   "linaro": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Sat, 19 Dec 2026 09:50:22 GMT",
+   "modified": "Sat, 19 Dec 2026 14:51:30 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnomffwl4f5j-ey2\"",
-   "modified": "Sat, 19 Dec 2026 10:01:47 GMT",
+   "etag": "\"dnosru2xb4vy-eg5\"",
+   "modified": "Sat, 19 Dec 2026 15:00:05 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"1be2bf2bd7d865a6063b23aeb2497cb1c419dfd8c65c0b593b7be97918c49e3b\"",
+   "etag": "\"1a0e17b3d6f98c63e899a9cd7eb1bbf0cceebfb199e613cbaea5a7ac79a310a2\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"ad49ce372fb211aed9634e89889e9badad7c66b82355a352acba11384c8f0cb6\"",
+   "etag": "\"92483b07a9f398189030d91b9da18809d794e8bddce18e68e462f7af263f91e9\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,47 +102,47 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Sat, 19 Dec 2026 10:03:05 GMT",
+   "modified": "Sat, 19 Dec 2026 15:01:31 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"58d8b-662f9b50272f3\"",
-   "modified": "Sat, 19 Dec 2026 10:01:23 GMT",
+   "etag": "\"58d8b-662fde58748bc\"",
+   "modified": "Sat, 19 Dec 2026 15:01:17 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"10623c-662f8051f869f\"",
-   "modified": "Sat, 19 Dec 2026 08:00:37 GMT",
+   "etag": "\"10623c-662fd0ca80dd3\"",
+   "modified": "Sat, 19 Dec 2026 14:00:38 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
-   "etag": "\"6b0b4c6a-d1026\"",
-   "modified": "Sat, 28 Nov 2026 21:49:30 GMT",
+   "etag": "\"6b0b4c69-d1026\"",
+   "modified": "Sat, 28 Nov 2026 21:49:29 GMT",
    "url": "https://a13xp0p0v.github.io/feed.xml"
   }
  },
- "fetched": 1797674615,
+ "fetched": 1797692537,
  "status": {
   "longterm": [
    {
-    "released": 1797243445,
-    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.68",
-    "version": "6.18.68"
+    "released": 1797684528,
+    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.69",
+    "version": "6.18.69"
    },
    {
-    "released": 1797243314,
-    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.12.122",
-    "version": "6.12.122"
+    "released": 1797684376,
+    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.12.123",
+    "version": "6.12.123"
    },
    {
-    "released": 1797243184,
-    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.6.165",
-    "version": "6.6.165"
+    "released": 1797684230,
+    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.6.166",
+    "version": "6.6.166"
    },
    {
-    "released": 1797243106,
-    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.1.195",
-    "version": "6.1.195"
+    "released": 1797683806,
+    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.1.196",
+    "version": "6.1.196"
    },
    {
     "eol": 1,
@@ -169,9 +169,9 @@
   },
   "stable": [
    {
-    "released": 1797243584,
-    "url": "https://cdn.kernel.org/pub/linux/kernel/v7.x/ChangeLog-7.3.9",
-    "version": "7.3.9"
+    "released": 1797684724,
+    "url": "https://cdn.kernel.org/pub/linux/kernel/v7.x/ChangeLog-7.3.10",
+    "version": "7.3.10"
    }
   ]
  },
@@ -194,6 +194,26 @@
    "summary": "@gregkh also wrote: \"this one went \"end-of-life\" a bit sooner than normal. But based on the release cycle at the moment, and the number of pending cc: stable patches in the queue, I figured it was better this way so we can focus on the latest 7.3.y release as…",
    "title": "Linux 7.2 series with today release of 7.2.15 is now \"end-of-life. Please move to 7.3.y at this time.\"",
    "url": "https://lore.kernel.org/all/2026110111-hypnotic-release-9a2c@gregkh/"
+  },
+  "0319010d51": {
+   "added": 1797692537,
+   "id": "0319010d51",
+   "published": 1797684376,
+   "refs": [
+    [
+     "kernel.org",
+     "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.12.123"
+    ],
+    [
+     "Announcement",
+     "https://lore.kernel.org/lkml/?q=s%3A%22Linux%206.12.123%22"
+    ]
+   ],
+   "source": "kernel-org",
+   "summary": "Longterm maintenance update for the 6.12 series.",
+   "title": "Linux 6.12.123",
+   "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.12.123",
+   "version": "6.12.123"
   },
   "040773cc37": {
    "added": 1797635349,
@@ -303,6 +323,26 @@
    "summary": "Tails 7.19.1 anonymous Linux distribution is now available for download with more Persistent Storage improvements, a new kernel, and various bug fixes.",
    "title": "Tails 7.19.1 Anonymous Linux OS Fixes Boot Issues and Updates Persistent Storage",
    "url": "https://9to5linux.com/tails-7-19-1-anonymous-linux-os-fixes-boot-issues-and-updates-persistent-storage"
+  },
+  "0d9892ee32": {
+   "added": 1797692537,
+   "id": "0d9892ee32",
+   "published": 1797684230,
+   "refs": [
+    [
+     "kernel.org",
+     "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.6.166"
+    ],
+    [
+     "Announcement",
+     "https://lore.kernel.org/lkml/?q=s%3A%22Linux%206.6.166%22"
+    ]
+   ],
+   "source": "kernel-org",
+   "summary": "Longterm maintenance update for the 6.6 series.",
+   "title": "Linux 6.6.166",
+   "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.6.166",
+   "version": "6.6.166"
   },
   "0e1b82f27f": {
    "added": 1797587940,
@@ -457,6 +497,26 @@
    "summary": "The Linux CPU scheduler is the result of the work of developers over decades, always trying to ensure that the right processes receive the CPU time they need without delay.",
    "title": "Better response time on heterogeneous systems",
    "url": "https://lwn.net/Articles/1112689/"
+  },
+  "2323c66dfa": {
+   "added": 1797692537,
+   "id": "2323c66dfa",
+   "published": 1797684528,
+   "refs": [
+    [
+     "kernel.org",
+     "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.69"
+    ],
+    [
+     "Announcement",
+     "https://lore.kernel.org/lkml/?q=s%3A%22Linux%206.18.69%22"
+    ]
+   ],
+   "source": "kernel-org",
+   "summary": "Longterm maintenance update for the 6.18 series.",
+   "title": "Linux 6.18.69",
+   "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.69",
+   "version": "6.18.69"
   },
   "2593ff7172": {
    "added": 1797587940,
@@ -785,6 +845,21 @@
    "title": "Nouveau Patches Aim To Avoid Unnecessarily Waking NVIDIA Laptop GPUs So Often",
    "url": "https://www.phoronix.com/news/Nouveau-Reduce-Multi-GPU-Wake"
   },
+  "3a36011b7a": {
+   "added": 1797692537,
+   "id": "3a36011b7a",
+   "published": 1797678120,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Last-Minute-AMDGPU"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Earlier this month was the last planned AMDGPU and AMDKFD feature changes for Linux 7.5 with the Direct Rendering Manager cut-off of new material for the next kernel typically being around -rc6 of the current cycle.",
+   "title": "AMD Sends In Last Minute Fixes & New Hardware Updates For Linux 7.5",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Last-Minute-AMDGPU"
+  },
   "3a4f84859f": {
    "added": 1797587940,
    "id": "3a4f84859f",
@@ -934,6 +1009,26 @@
    "summary": "During ITS table restore (KVM_DEV_ARM_ITS_RESTORE_TABLES), vgic_its_restore_ite() validates only that the restored interrupt ID satisfies `lpi_id >= VGIC_MIN_LPI` (8192) and fails to validate the upper bound against max_lpis_propbaser(propbaser).",
    "title": "CVE-2026-146227: KVM: arm64: vgic-its: Bound PINTID during ITE table restore",
    "url": "https://lore.kernel.org/linux-cve-announce/2026121627-CVE-2026-146227-6df1@gregkh/"
+  },
+  "4b175b2769": {
+   "added": 1797692537,
+   "id": "4b175b2769",
+   "published": 1797683806,
+   "refs": [
+    [
+     "kernel.org",
+     "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.1.196"
+    ],
+    [
+     "Announcement",
+     "https://lore.kernel.org/lkml/?q=s%3A%22Linux%206.1.196%22"
+    ]
+   ],
+   "source": "kernel-org",
+   "summary": "Longterm maintenance update for the 6.1 series.",
+   "title": "Linux 6.1.196",
+   "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.1.196",
+   "version": "6.1.196"
   },
   "4c157beaa1": {
    "added": 1797635061,
@@ -1123,6 +1218,21 @@
    "summary": "The reservation report handler allocates a buffer of 4 * (NUMD + 1) bytes and copies it to the command SGL, but the data is sent back to the host using the SGL length, which is independent of NUMD.",
    "title": "CVE-2026-146211: nvmet: zero the reservation report tail beyond NUMD",
    "url": "https://lore.kernel.org/linux-cve-announce/2026121623-CVE-2026-146211-048e@gregkh/"
+  },
+  "5d3d101928": {
+   "added": 1797692537,
+   "id": "5d3d101928",
+   "published": 1797687747,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-EDAC"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Among the increasing number of early pull requests submitted for the upcoming Linux 7.5 kernel are the Error Detection And Correction \"EDAC\" changes that were sent out today…",
+   "title": "Linux 7.5 AMD EDAC Driver Ready For Zen 6 Clients With ECC Memory",
+   "url": "https://www.phoronix.com/news/Linux-7.5-EDAC"
   },
   "5d51a0547c": {
    "added": 1797587940,
@@ -1498,6 +1608,41 @@
    "summary": "For those with an HP OmniBook 5 laptop powered by the Qualcomm Snapdragon X2 series, improved Linux support is on the way thanks to the development of a new embedded controller (EC) driver…",
    "title": "Snapdragon X2 Powered HP OmniBook 5 16 Seeing EC Linux Driver",
    "url": "https://www.phoronix.com/news/HP-OmniBook-5-EC-Driver"
+  },
+  "86b87978f4": {
+   "added": 1797692537,
+   "id": "86b87978f4",
+   "published": 1797686655,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Btrfs"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Btrfs continues seeing more performance improvements with the upstream Linux kernel. The upcoming Linux 7.5 merge window is set to land some more enhancements for delivering better Btrfs performance in 2027…",
+   "title": "Btrfs Ready With More Performance Enhancements In Linux 7.5",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Btrfs"
+  },
+  "8a25bb2086": {
+   "added": 1797692537,
+   "id": "8a25bb2086",
+   "published": 1797684724,
+   "refs": [
+    [
+     "kernel.org",
+     "https://cdn.kernel.org/pub/linux/kernel/v7.x/ChangeLog-7.3.10"
+    ],
+    [
+     "Announcement",
+     "https://lore.kernel.org/lkml/?q=s%3A%22Linux%207.3.10%22"
+    ]
+   ],
+   "source": "kernel-org",
+   "summary": "Stable maintenance update for the 7.3 series.",
+   "title": "Linux 7.3.10",
+   "url": "https://cdn.kernel.org/pub/linux/kernel/v7.x/ChangeLog-7.3.10",
+   "version": "7.3.10"
   },
   "8d6d30a27b": {
    "added": 1797587940,
