@@ -10,7 +10,7 @@ source.
 | Command                           | What it does                                                             |
 | --------------------------------- | ------------------------------------------------------------------------ |
 | `python3 build.py`                | Fetch the feeds and write `public/`                                      |
-| `python3 build.py --offline`      | Rebuild `public/` from its archive (after editing rules or the template) |
+| `python3 build.py --offline`      | Rebuild `public/` from the archive (after editing rules or the template) |
 | `python3 build.py --full`         | Ignore HTTP caching and re-read every feed                               |
 | `python3 build.py --serve [PORT]` | Build, then serve `public/` locally                                      |
 
@@ -83,16 +83,15 @@ seven weekly release candidates.
 
 Append an entry to `SOURCES` in `config.py` with an RSS or Atom URL:
 
-```json
+```python
 {
-    {
-        "id": "example",
-        "name": "Example Blog",
-        "home": "https://example.org/",
-        "url": "https://example.org/feed.xml",
-        "type": "blog",
-        "nomatch": "filtered",
-    },
+    "id": "example",
+    "name": "Example Blog",
+    "home": "https://example.org/",
+    "url": "https://example.org/feed.xml",
+    "type": "blog",
+    "nomatch": "filtered",
+}
 ```
 
 `"rate": "selected"` keeps everything from a source that only writes about the

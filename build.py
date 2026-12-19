@@ -2,7 +2,7 @@
 kernel.news: collect Linux kernel news and build a static site.
 
     python3 build.py              fetch the feeds and write public/
-    python3 build.py --offline    rebuild public/ from its archive, no network
+    python3 build.py --offline    rebuild public/ from the archive, no network
     python3 build.py --full       ignore HTTP caching and re-read every feed
     python3 build.py --serve      build, then serve public/ on http://127.0.0.1:8000
 
@@ -1394,7 +1394,7 @@ def parse_arguments() -> argparse.Namespace:
     parser.add_argument(
         "--offline",
         action="store_true",
-        help="do not fetch, rebuild from the archive in the output directory",
+        help="do not fetch, rebuild from archive/news.json",
     )
     parser.add_argument(
         "--full",
