@@ -72,8 +72,8 @@ things wrong now and then; fix a misfire by editing the lists and running
 `python3 build.py --offline`. Entries that were dropped are not stored, so use
 `--full` to give them a second chance.
 
-Press coverage of a release ("Linux 7.4-rc7 released") is folded into the
-kernel.org item for that version, as extra links.
+Press coverage of a release ("Linux 7.4-rc7 released") and Linus's announcement
+on LKML are folded into the kernel.org item for that version, as extra links.
 
 The status box at the top is read from `kernel.org/releases.json`. The dates it
 expects are estimates from the usual rhythm: two weeks of merge window, then

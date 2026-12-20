@@ -210,6 +210,27 @@ SOURCES = [
         "rate": "filtered",
         "topic": "security",
     },
+    # Linus's own threads: release announcements, whose text becomes the summary of
+    # the kernel.org story, and the rare statement on process or policy.
+    {
+        "id": "lkml",
+        "name": "LKML",
+        "home": "https://lore.kernel.org/lkml/",
+        "url": "https://lore.kernel.org/lkml/?q=f%3Atorvalds&x=A",
+        "type": "list",
+        "deep": True,
+        "drop": [r"^Re:", r"^\["],  # replies, patches and pull requests
+    },
+    {
+        "id": "ksummit",
+        "name": "ksummit list",
+        "home": "https://lore.kernel.org/ksummit/",
+        "url": "https://lore.kernel.org/ksummit/new.atom",
+        "type": "list",
+        "nomatch": "filtered",
+        "topic": "community",
+        "drop": [r"^Re:", r"^\[PATCH"],  # replies and patch series
+    },
     # "secondary": when another source has the same article, that one stays the headline.
     {
         "id": "hn",

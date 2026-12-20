@@ -260,6 +260,40 @@ class Releases(unittest.TestCase):
         self.assertIn(press["refs"][0], release["refs"])
         self.assertEqual(release["summary"], "Seen by the press.")
 
+    def test_announcement_joins_the_release(self) -> None:
+        """
+        Linus's announcement on LKML gives the release story its summary.
+        """
+        releases = {
+            "releases": [
+                {
+                    "moniker": "mainline",
+                    "version": "7.4",
+                    "released": {"timestamp": NOW},
+                }
+            ]
+        }
+        [release], _ = build.stories_from_releases(releases)
+        release["added"] = NOW
+        build.classify(release, MAJOR)
+        mail = classified("Linux 7.4", "lkml", summary="So here we are.")
+        assert mail is not None
+        self.assertEqual(mail["topics"][0], "releases")
+
+        kept = build.merge_release_coverage([mail, release], MAJOR)
+        self.assertEqual(kept, [release])
+        self.assertEqual(release["summary"], "So here we are.")
+
+    def test_lkml_replies_and_patches_are_dropped(self) -> None:
+        """
+        Only Linus's own threads come from LKML, not his replies or patches.
+        """
+        source = build.SOURCES["lkml"]
+        for title in ("Re: Linux 7.4-rc7", "[PATCH] x86: fix the build"):
+            with self.subTest(title):
+                entry = {"title": title, "link": "https://lore.kernel.org/lkml/x/"}
+                self.assertIsNone(build.story_from_entry(source, entry, NOW))
+
     def test_development_cycle(self) -> None:
         """
         The expected dates follow from the last mainline release.

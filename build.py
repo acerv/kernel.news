@@ -326,6 +326,8 @@ RELEASE_WORDS = re.compile(
 RELEASE_TITLE = re.compile(
     r"merge window|stable kernels?|kernel prepatch|linux-next", re.IGNORECASE
 )
+# The subject of an announcement on LKML: "Linux 7.4-rc7", "Linux 7.4".
+ANNOUNCEMENT_TITLE = re.compile(r"Linux \d+\.\d+(?:\.\d+)?(?:-rc\d+)?")
 
 
 def kernel_versions(text: str, mainline_major: int) -> list[str]:
@@ -812,7 +814,8 @@ def pick_topics(story: dict, source: dict, major: int) -> list[str]:
     found.sort(key=lambda topic_id: -scores[topic_id])
 
     names_a_release = kernel_versions(title, major) and RELEASE_WORDS.search(title)
-    if RELEASE_TITLE.search(title) or names_a_release:
+    announcement = ANNOUNCEMENT_TITLE.fullmatch(title)
+    if RELEASE_TITLE.search(title) or names_a_release or announcement:
         return ["releases", *found]
     if found:
         return found
@@ -964,12 +967,17 @@ def _release_covered_by(
     """
     if story.get("version") or story["topics"][0] != "releases":
         return None
-    if SOURCES[story["source"]]["type"] not in ("press", "community"):
+    if SOURCES[story["source"]]["type"] not in ("press", "community", "list"):
         return None
     versions = kernel_versions(story["title"], major)
     if len(versions) != 1:
         return None
-    if not (RELEASE_WORDS.search(story["title"]) or "-rc" in versions[0]):
+    title = story["title"]
+    if not (
+        RELEASE_WORDS.search(title)
+        or "-rc" in versions[0]
+        or ANNOUNCEMENT_TITLE.fullmatch(title)
+    ):
         return None
     release = release_by_version.get(versions[0])
     if release and abs(release["published"] - story["published"]) > 5 * DAY:
