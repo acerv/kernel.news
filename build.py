@@ -157,16 +157,20 @@ def shorten(text: str, limit: int = 260) -> str:
 
     :param text: the summary
     :param limit: the most characters to keep
-    :return: the summary, ending with an ellipsis when it was cut at a word
+    :return: the summary, ending with an ellipsis when it was cut short
     """
     text = re.sub(r"\s*\.\.\.$", "…", text)
     if len(text) <= limit:
         return text
     cut = text[:limit]
+    floor = limit * 0.55
     sentence_end = max(cut.rfind(". "), cut.rfind("? "), cut.rfind("! "))
-    if sentence_end >= limit * 0.55:
+    if sentence_end >= floor:
         return cut[: sentence_end + 1]
-    return cut[: cut.rfind(" ")].rstrip(" ,;:—–-(") + "…"
+    # A break has to be near the end: an early space would cut the text to one word.
+    space = cut.rfind(" ")
+    end = space if space >= floor else limit - 1
+    return cut[:end].rstrip(" ,;:—–-(") + "…"
 
 
 def clean_url(url: str | None) -> str | None:

@@ -139,6 +139,22 @@ class Feeds(unittest.TestCase):
         self.assertEqual(story["paywalled"], 1)
 
 
+class Text(unittest.TestCase):
+    """
+    Cutting a text to the room the page has for it.
+    """
+
+    def test_shorten(self) -> None:
+        """
+        A summary ends at a sentence near the limit, at a word, or at the limit.
+        """
+        self.assertEqual(build.shorten("y" * 200 + ". " + "z" * 200), "y" * 200 + ".")
+        self.assertEqual(build.shorten("x" * 300), "x" * 259 + "…")
+        one_word = build.shorten("a" * 10 + " " + "b" * 400)
+        self.assertEqual(one_word, "a" * 10 + " " + "b" * 248 + "…")
+        self.assertLessEqual(len(build.shorten("word " * 200)), 260)
+
+
 class Versions(unittest.TestCase):
     """
     Finding kernel versions in a text.
