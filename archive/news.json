@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b27c736-29957\"",
-   "modified": "Sun, 20 Dec 2026 12:16:54 GMT",
+   "etag": "\"6b27ff78-29957\"",
+   "modified": "Sun, 20 Dec 2026 16:16:56 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -62,7 +62,7 @@
   },
   "kernelorg": {
    "etag": null,
-   "modified": "Sat, 19 Dec 2026 13:15:17 GMT",
+   "modified": "Sun, 20 Dec 2026 16:40:16 GMT",
    "url": "https://www.kernel.org/releases.json"
   },
   "linaro": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Sun, 20 Dec 2026 13:17:33 GMT",
+   "modified": "Sun, 20 Dec 2026 18:18:28 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnplgo9s6xgq-eg5\"",
-   "modified": "Sun, 20 Dec 2026 13:29:02 GMT",
+   "etag": "\"dnprvadim094-eg4\"",
+   "modified": "Sun, 20 Dec 2026 18:30:14 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"c8d6cfaa48205b2a54d579f8d6c64e3106610a6b4b5bd764810a84fb12f4c882\"",
+   "etag": "\"0a1d0846635e031128e46c30091ddd9968843dbb239c2cb30a1725e1ea5b6c93\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"82ba12ab05a24e70253e910636512a8c4ce811ee1922d667b60343811dd1d30f\"",
+   "etag": "\"d0f623d3cb29dfd89a3c28fef3e37b39f412c3ca477ab42bb4e00c26dde56080\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,32 +102,32 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Sun, 20 Dec 2026 13:29:17 GMT",
+   "modified": "Sun, 20 Dec 2026 18:32:42 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"58d8b-66310579026d6\"",
-   "modified": "Sun, 20 Dec 2026 13:01:39 GMT",
+   "etag": "\"58d8b-66314895e372a\"",
+   "modified": "Sun, 20 Dec 2026 18:01:55 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"10623c-6630ea6bc4edb\"",
-   "modified": "Sun, 20 Dec 2026 11:00:38 GMT",
+   "etag": "\"10623c-66313ae491e52\"",
+   "modified": "Sun, 20 Dec 2026 17:00:39 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
-   "etag": "\"6b0b4c6a-d1026\"",
-   "modified": "Sat, 28 Nov 2026 21:49:30 GMT",
+   "etag": "\"6b0b4c69-d1026\"",
+   "modified": "Sat, 28 Nov 2026 21:49:29 GMT",
    "url": "https://a13xp0p0v.github.io/feed.xml"
   }
  },
- "fetched": 1797773398,
+ "fetched": 1797791592,
  "status": {
   "longterm": [
    {
-    "released": 1797684528,
-    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.69",
-    "version": "6.18.69"
+    "released": 1797783739,
+    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.70",
+    "version": "6.18.70"
    },
    {
     "released": 1797684376,
@@ -1639,6 +1639,21 @@
    "title": "Snapdragon X2 Powered HP OmniBook 5 16 Seeing EC Linux Driver",
    "url": "https://www.phoronix.com/news/HP-OmniBook-5-EC-Driver"
   },
+  "84a6b9ab60": {
+   "added": 1797791592,
+   "id": "84a6b9ab60",
+   "published": 1797788420,
+   "refs": [
+    [
+     "LWN.net",
+     "https://lwn.net/Articles/1115194/"
+    ]
+   ],
+   "source": "lwn-net",
+   "summary": "Greg Kroah-Hartman has announced the release of the 6.18.70 stable kernel update. This update reverts two commits that were found to cause problems with ping. Affected users should upgrade.",
+   "title": "Stable kernel for Sunday with one fix",
+   "url": "https://lwn.net/Articles/1115194/"
+  },
   "86b87978f4": {
    "added": 1797692537,
    "id": "86b87978f4",
@@ -2428,6 +2443,26 @@
    "summary": "\"So we're getting closer to a final 7.4 release, and the release candidates are slowly - oh so slowly - starting to shrink. Of course, \"starting to shrink\" is still way above the historical sizes: this is not a small rc6 release by any means.",
    "title": "Linux 7.4-rc6 is out",
    "url": "https://lore.kernel.org/lkml/gmail-patch-mxcgq4lc.y6dfpf5e8nx5@linux-foundation.org/"
+  },
+  "d4eecc0c4a": {
+   "added": 1797791592,
+   "id": "d4eecc0c4a",
+   "published": 1797783739,
+   "refs": [
+    [
+     "kernel.org",
+     "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.70"
+    ],
+    [
+     "Announcement",
+     "https://lore.kernel.org/lkml/?q=s%3A%22Linux%206.18.70%22"
+    ]
+   ],
+   "source": "kernel-org",
+   "summary": "Longterm maintenance update for the 6.18 series.",
+   "title": "Linux 6.18.70",
+   "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.70",
+   "version": "6.18.70"
   },
   "d725420997": {
    "added": 1797587940,
