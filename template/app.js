@@ -447,6 +447,10 @@
 
   // ---- keeping the controls, the URL and the filters in step
 
+  // The topic filter the bar was last opened for: the bar opens for a ticked topic on
+  // a wrapped row, but a filter change elsewhere must not undo "Less".
+  let shownTopics = null;
+
   function syncBar() {
     const saved = myFilters();
     $("#favn").textContent = Object.keys(favourites).length || "";
@@ -455,11 +459,14 @@
     setPressed($("#b-mine"), usingMyFilters());
     $("#delmine").hidden = saved === null;
 
+    const topicFilter = filters.topic ? [...filters.topic].sort().join() : "";
+    const topicsChanged = topicFilter !== shownTopics;
+    shownTopics = topicFilter;
     for (const button of topicButtons) {
       const id = button.dataset.topic;
       const pressed = id ? Boolean(filters.topic?.has(id)) : !filters.topic;
       setPressed(button, pressed);
-      if (pressed && button.offsetTop > 0) showAllTopics(true);
+      if (topicsChanged && pressed && button.offsetTop > 0) showAllTopics(true);
     }
 
     const facetsInUse = FACETS.filter((facet) => filters[facet.field]).length;
