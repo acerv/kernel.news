@@ -1157,14 +1157,18 @@ def select_stories(store: dict, now: int) -> list[dict]:
         if not classify(story, major) or expired(story, now):
             del archive[story_key]
             continue
+        stories.append(story)
+    stories.sort(key=lambda story: (-story["published"], story["id"]))
+    stories = merge_release_coverage(stories, major)
+    # After the merge: the points line of a submission that announced a release
+    # must not take the place of the summary of the release.
+    for story in stories:
         if story["source"] == "hacker-news":
             story["summary"] = (
                 f"{story.get('points', 0)} points and {story.get('comments', 0)} "
                 f"comments on Hacker News when last collected."
             )
-        stories.append(story)
-    stories.sort(key=lambda story: (-story["published"], story["id"]))
-    return merge_release_coverage(stories, major)
+    return stories
 
 
 def page_data(stories: list[dict], store: dict, now: int, updated: int) -> dict:

@@ -260,6 +260,36 @@ class Releases(unittest.TestCase):
         self.assertIn(press["refs"][0], release["refs"])
         self.assertEqual(release["summary"], "Seen by the press.")
 
+    def test_hn_points_do_not_replace_the_release_summary(self) -> None:
+        """
+        A Hacker News submission of a release brings its link, not its vote count.
+        """
+        [release], status = build.stories_from_releases(
+            {
+                "releases": [
+                    {
+                        "moniker": "mainline",
+                        "version": "7.4-rc7",
+                        "released": {"timestamp": NOW},
+                    }
+                ]
+            }
+        )
+        summary = release["summary"]
+        release["added"] = NOW
+        submit = make_story(
+            "Linux 7.4-rc7 released", "hacker-news", points=500, comments=90
+        )
+        store = {
+            "stories": {release["id"]: release, submit["id"]: submit},
+            "status": status,
+        }
+
+        [shown] = build.select_stories(store, NOW)
+        self.assertEqual(shown["id"], release["id"])
+        self.assertEqual(shown["summary"], summary)
+        self.assertIn(submit["refs"][0], shown["refs"])
+
     def test_development_cycle(self) -> None:
         """
         The expected dates follow from the last mainline release.
