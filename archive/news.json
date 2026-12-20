@@ -1,8 +1,8 @@
 {
  "cache": {
   "9to5linux": {
-   "etag": "W/\"7a83c8940466ebb027e343223a30cfdb-gzip\"",
-   "modified": "Sat, 19 Dec 2026 11:30:42 GMT",
+   "etag": "W/\"6b8bcb9f62f77de471c58d1eda60669f-gzip\"",
+   "modified": "Sun, 20 Dec 2026 12:07:35 GMT",
    "url": "https://9to5linux.com/feed"
   },
   "asahi": {
@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b2756fb-29957\"",
-   "modified": "Sun, 20 Dec 2026 04:18:03 GMT",
+   "etag": "\"6b27c736-29957\"",
+   "modified": "Sun, 20 Dec 2026 12:16:54 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Sun, 20 Dec 2026 06:15:17 GMT",
+   "modified": "Sun, 20 Dec 2026 13:17:33 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnpcm71z8ffq-eg5\"",
-   "modified": "Sun, 20 Dec 2026 06:33:05 GMT",
+   "etag": "\"dnplgo9s6xgq-eg5\"",
+   "modified": "Sun, 20 Dec 2026 13:29:02 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"89e4e59028fcde839d79b83390a921a532b5e474b8f8d6c60c605cc928ed406a\"",
+   "etag": "\"c8d6cfaa48205b2a54d579f8d6c64e3106610a6b4b5bd764810a84fb12f4c882\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"89a1bbeed31a99dc6a8eb2dbc2448294ea8dd797ff3c4776ef37e4e6ac72e3dc\"",
+   "etag": "\"82ba12ab05a24e70253e910636512a8c4ce811ee1922d667b60343811dd1d30f\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,26 +102,26 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Sun, 20 Dec 2026 06:32:44 GMT",
+   "modified": "Sun, 20 Dec 2026 13:29:17 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"58d8b-6630a783b5357\"",
-   "modified": "Sun, 20 Dec 2026 06:01:18 GMT",
+   "etag": "\"58d8b-66310579026d6\"",
+   "modified": "Sun, 20 Dec 2026 13:01:39 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"10623c-663099f3afa71\"",
-   "modified": "Sun, 20 Dec 2026 05:00:37 GMT",
+   "etag": "\"10623c-6630ea6bc4edb\"",
+   "modified": "Sun, 20 Dec 2026 11:00:38 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
-   "etag": "\"6b0b4c69-d1026\"",
-   "modified": "Sat, 28 Nov 2026 21:49:29 GMT",
+   "etag": "\"6b0b4c6a-d1026\"",
+   "modified": "Sat, 28 Nov 2026 21:49:30 GMT",
    "url": "https://a13xp0p0v.github.io/feed.xml"
   }
  },
- "fetched": 1797748385,
+ "fetched": 1797773398,
  "status": {
   "longterm": [
    {
@@ -796,21 +796,6 @@
    "title": "Alpine Linux 3.25.1 Brings Updated Kernels, U-Boot Fix for Radxa ROCK 5T",
    "url": "https://9to5linux.com/alpine-linux-3-25-1-brings-updated-kernels-u-boot-fix-for-radxa-rock-5t"
   },
-  "328863c0d3": {
-   "added": 1797587940,
-   "id": "328863c0d3",
-   "published": 1793872855,
-   "refs": [
-    [
-     "Bootlin",
-     "https://bootlin.com/blog/bootlin-at-capitole-du-libre-in-toulouse-november-14-15/"
-    ]
-   ],
-   "source": "bootlin",
-   "summary": "The next edition of the Capitole du Libre conference will take place in Toulouse, on November 14th to 15th. The Capitole du Libre is a major event about Free Software in Toulouse – if not the biggest one- and more generally in France, bringing together…",
-   "title": "Bootlin at Capitole du Libre in Toulouse, November 14-15",
-   "url": "https://bootlin.com/blog/bootlin-at-capitole-du-libre-in-toulouse-november-14-15/"
-  },
   "34103f671e": {
    "added": 1797635061,
    "id": "34103f671e",
@@ -1074,6 +1059,21 @@
    "summary": "The creator of Linux has added AI into his process for Linux kernel development, and it's more than just for debugging.",
    "title": "Is Linus Torvalds Vibe Coding?",
    "url": "http://www.linux-magazine.com/Online/News/Is-Linus-Torvalds-Vibe-Coding"
+  },
+  "4e621eab51": {
+   "added": 1797773398,
+   "id": "4e621eab51",
+   "published": 1797763825,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Final-drm-misc-next"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "This week saw a final batch of drm-misc-next changes submitted to DRM-Next ahead of the Linux 7.5 merge window expected to kickoff tomorrow…",
+   "title": "Nouveau Sees Last Minute Improvements/Fixes For Linux 7.5",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Final-drm-misc-next"
   },
   "4e7905a4b2": {
    "added": 1797587940,
@@ -1945,6 +1945,21 @@
    "summary": "The existing code sets interrupt moderation defaults to 0 usec and 0 completions, which may cause CQ starvation of our NIC HW, and TX time out error like: mana 7870:00:00.0 ens1: NETDEV WATCHDOG: CPU: 14: transmit queue 4 timed out 63434 ms To fix, change the…",
    "title": "CVE-2026-146207: net: mana: Set 1 usec / 1 comp as default and minimum interrupt moderation",
    "url": "https://lore.kernel.org/linux-cve-announce/2026121623-CVE-2026-146207-4f38@gregkh/"
+  },
+  "a67da8221b": {
+   "added": 1797773398,
+   "id": "a67da8221b",
+   "published": 1797765102,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-FUSE"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "The FUSE changes have been submitted for Linux 7.5 in further improving user-space file-system implementations. The main feature highlight for this next kernel is atomic open support…",
+   "title": "FUSE Bringing Atomic Open To Linux 7.5",
+   "url": "https://www.phoronix.com/news/Linux-7.5-FUSE"
   },
   "a6a2eb5851": {
    "added": 1797587940,
