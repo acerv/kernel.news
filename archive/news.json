@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b26e632-29957\"",
-   "modified": "Sat, 19 Dec 2026 20:16:50 GMT",
+   "etag": "\"6b2756fb-29957\"",
+   "modified": "Sun, 20 Dec 2026 04:18:03 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Sat, 19 Dec 2026 22:13:04 GMT",
+   "modified": "Sun, 20 Dec 2026 06:15:17 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnp21o7s47zi-eg5\"",
-   "modified": "Sat, 19 Dec 2026 22:16:06 GMT",
+   "etag": "\"dnpcm71z8ffq-eg5\"",
+   "modified": "Sun, 20 Dec 2026 06:33:05 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"b01c3e9ea697e991ade4614116a7c63353a438fe2c4b36966162df655235be53\"",
+   "etag": "\"89e4e59028fcde839d79b83390a921a532b5e474b8f8d6c60c605cc928ed406a\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"a909cea69d3a3d54482f2e915704592b755f9e41b1585cc19f4b88ee65421d01\"",
+   "etag": "\"89a1bbeed31a99dc6a8eb2dbc2448294ea8dd797ff3c4776ef37e4e6ac72e3dc\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,26 +102,26 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Sat, 19 Dec 2026 22:16:04 GMT",
+   "modified": "Sun, 20 Dec 2026 06:32:44 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"58d8b-66303c3a5054b\"",
-   "modified": "Sat, 19 Dec 2026 22:01:18 GMT",
+   "etag": "\"58d8b-6630a783b5357\"",
+   "modified": "Sun, 20 Dec 2026 06:01:18 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"10623c-66302141de59d\"",
-   "modified": "Sat, 19 Dec 2026 20:00:38 GMT",
+   "etag": "\"10623c-663099f3afa71\"",
+   "modified": "Sun, 20 Dec 2026 05:00:37 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
-   "etag": "\"6b0b4c6a-d1026\"",
-   "modified": "Sat, 28 Nov 2026 21:49:30 GMT",
+   "etag": "\"6b0b4c69-d1026\"",
+   "modified": "Sat, 28 Nov 2026 21:49:29 GMT",
    "url": "https://a13xp0p0v.github.io/feed.xml"
   }
  },
- "fetched": 1797718608,
+ "fetched": 1797748385,
  "status": {
   "longterm": [
    {
@@ -547,6 +547,21 @@
    "summary": "Greg Kroah-Hartman has announced the release of the 7.3.9, 6.18.68, 6.12.122, 6.6.165, and 6.1.195 stable kernels. Each contains a large set of important fixes; users are encouraged to upgrade.",
    "title": "Five stable kernels for Monday",
    "url": "https://lwn.net/Articles/1113853/"
+  },
+  "25b182d592": {
+   "added": 1797748385,
+   "id": "25b182d592",
+   "published": 1797730667,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-Dropping-BIOS-Mem-Check"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "The upcoming Linux 7.5 kernel is set to remove its built-in BIOS memory corruption checker. This feature has been broken since mid-2021 without anyone noticing until now and its usefulness in the modern world is very limited to impractical…",
+   "title": "Linux 7.5 To Drop Its BIOS Memory Corruption Checker - It's Been Broken 5+ Years",
+   "url": "https://www.phoronix.com/news/Linux-Dropping-BIOS-Mem-Check"
   },
   "2822ffbb41": {
    "added": 1797587940,
