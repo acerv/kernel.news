@@ -1,8 +1,8 @@
 {
  "cache": {
   "9to5linux": {
-   "etag": "W/\"585ab1fef2ac150c9fe79e8a893dca58-gzip\"",
-   "modified": "Mon, 21 Dec 2026 02:40:56 GMT",
+   "etag": "W/\"e4e6398bc1706916c98d1c1864839a3d-gzip\"",
+   "modified": "Mon, 21 Dec 2026 19:07:20 GMT",
    "url": "https://9to5linux.com/feed"
   },
   "asahi": {
@@ -16,8 +16,8 @@
    "url": "https://www.brendangregg.com/blog/rss.xml"
   },
   "bootlin": {
-   "etag": "\"3377b9c0473745e8cafac94c693eba9c\"",
-   "modified": "Mon, 21 Dec 2026 09:51:37 GMT",
+   "etag": "\"0e65148b33d38963f4058409a6c2a779\"",
+   "modified": "Mon, 21 Dec 2026 14:07:33 GMT",
    "url": "https://bootlin.com/feed/"
   },
   "collabora": {
@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b28e0b1-29957\"",
-   "modified": "Mon, 21 Dec 2026 08:17:53 GMT",
+   "etag": "\"6b295956-29957\"",
+   "modified": "Mon, 21 Dec 2026 16:52:38 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -62,22 +62,22 @@
   },
   "kernelorg": {
    "etag": null,
-   "modified": "Mon, 21 Dec 2026 06:35:16 GMT",
+   "modified": "Mon, 21 Dec 2026 17:15:27 GMT",
    "url": "https://www.kernel.org/releases.json"
   },
   "linaro": {
-   "etag": "\"dc521b8535c4d84c26cdc2e6906384df\"",
-   "modified": "Fri, 11 Dec 2026 14:41:26 GMT",
+   "etag": "\"8e22f94c924e709fb6801ae6c0b1a1b7\"",
+   "modified": "Mon, 21 Dec 2026 13:55:42 GMT",
    "url": "https://www.linaro.org/feed.xml"
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Mon, 21 Dec 2026 10:42:14 GMT",
+   "modified": "Mon, 21 Dec 2026 20:04:29 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnqcl6aaenj6-eg4\"",
-   "modified": "Mon, 21 Dec 2026 10:44:25 GMT",
+   "etag": "\"dnqopu3kzkhx-cqh\"",
+   "modified": "Mon, 21 Dec 2026 20:14:44 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"d124413d9d9a1cb377507584a384a4e519fc529d7efbed878fa08d05ef40c61e\"",
+   "etag": "\"f290b08ecfbf43749a0876d16887cb1a7384162e2f213859b497684ac112a878\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"add37d70c320a1e39997cfacfcede2f31d5db02a9541366d26882899d0e4e366\"",
+   "etag": "\"c27cd61d0b9c49cd55049e69be56243b667b53cbc69dacda1ee094942a3b42c0\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,17 +102,17 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Mon, 21 Dec 2026 10:44:04 GMT",
+   "modified": "Mon, 21 Dec 2026 20:17:43 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"58d8b-66321f1194cda\"",
-   "modified": "Mon, 21 Dec 2026 10:01:30 GMT",
+   "etag": "\"58d8b-6632a51d143e4\"",
+   "modified": "Mon, 21 Dec 2026 20:01:12 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"10b876-6632040be9688\"",
-   "modified": "Mon, 21 Dec 2026 08:00:36 GMT",
+   "etag": "\"10f016-6632a5787a14e\"",
+   "modified": "Mon, 21 Dec 2026 20:02:48 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
@@ -124,7 +124,7 @@
  "cves": {
   "7.4": 3147
  },
- "fetched": 1797849875,
+ "fetched": 1797884275,
  "status": {
   "longterm": [
    {
@@ -166,9 +166,9 @@
    "version": "7.4"
   },
   "next": {
-   "released": 1797613286,
-   "url": "https://git.kernel.org/next/linux-next/h/next-20261218",
-   "version": "next-20261218"
+   "released": 1797872530,
+   "url": "https://git.kernel.org/next/linux-next/h/next-20261221",
+   "version": "next-20261221"
   },
   "stable": [
    {
@@ -251,6 +251,21 @@
    "summary": "When updating a guest FPU's XFD, ensure the guest FPU state is resident in hardware. Failure to do so means updating XFD may effectively clobber XFD, and in the worst case scenario can lead to an #NM due to failing to update XFD.",
    "title": "CVE-2026-146229: x86/fpu: Ensure guest FPU is resident in hardware when updating actual XFD MSR",
    "url": "https://lore.kernel.org/linux-cve-announce/2026121627-CVE-2026-146229-7a99@gregkh/"
+  },
+  "057ffe3a91": {
+   "added": 1797884275,
+   "id": "057ffe3a91",
+   "published": 1797873471,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/DisplayLink-Vino-UK-IPO-Opinion"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Debuting earlier this year was the open-source Vino driver as an AI-assisted, reverse-engineered driver for modern DisplayLink hardware. DisplayLink owner Synapyics then used legal threats to block this open-source driver on alleged patent infringement.",
+   "title": "UK IPO Opinions Sought In DisplayLink Patent Dispute With Open-Source Vino Driver",
+   "url": "https://www.phoronix.com/news/DisplayLink-Vino-UK-IPO-Opinion"
   },
   "05c3f70d73": {
    "added": 1797587940,
@@ -402,7 +417,7 @@
     ]
    ],
    "source": "phoronix",
-   "summary": "Among the earlu pull requests that Linus Torvalds has already begun merging for the Linux 7.5 kernel are the many Virtual File-System (VFS) updates.",
+   "summary": "Among the early pull requests that Linus Torvalds has already begun merging for the Linux 7.5 kernel are the many Virtual File-System (VFS) updates.",
    "title": "Linux 7.5 Makes It 8~21% Faster Listing Big Directories",
    "url": "https://www.phoronix.com/news/Linux-7.5-Listing-Big-Directory"
   },
@@ -610,6 +625,21 @@
    "summary": "NOTABLE CHANGES New CVE regression tests ghostlock aka CVE-2026-43499 3bfdc63936dd (\"rtmutex: Use waiter::task instead of current in remove_waiter()\") sctphantom aka CVE-2026-64564 9b2854f86f0b (\"sctp: don't free the ASCONF's own transport in DEL-IP…",
    "title": "LTP 20260930",
    "url": "https://github.com/linux-test-project/ltp/releases/tag/20260930"
+  },
+  "2836a65664": {
+   "added": 1797884275,
+   "id": "2836a65664",
+   "published": 1797851661,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122156-REJECTED-64bd@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "CVE-2026-145910 has now been rejected and is no longer a valid CVE.",
+   "title": "REJECTED: CVE-2026-145910: ext4: don't track metadata buffers on an inode during fast commit replay",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122156-REJECTED-64bd@gregkh/"
   },
   "28d8f037ea": {
    "added": 1797587940,
@@ -938,6 +968,21 @@
    "title": "Gravity Linux Now has Alpha Support for M4 Mac",
    "url": "http://www.linux-magazine.com/Online/News/Gravity-Linux-Now-has-Alpha-Support-for-M4-Mac"
   },
+  "3ba4e0c643": {
+   "added": 1797884275,
+   "id": "3ba4e0c643",
+   "published": 1797868239,
+   "refs": [
+    [
+     "9to5Linux",
+     "https://9to5linux.com/juno-tab-4-wi-fi-linux-tablet-is-now-officially-available-for-purchase"
+    ]
+   ],
+   "source": "9to5linux",
+   "summary": "Juno Computers announced that the Juno Tab 4 Wi-Fi Linux-powered tablet is now officially available for purchase with the keyboard and stylus pen included in the box.",
+   "title": "Juno Tab 4 Wi-Fi Linux Tablet Is Now Officially Available for Purchase",
+   "url": "https://9to5linux.com/juno-tab-4-wi-fi-linux-tablet-is-now-officially-available-for-purchase"
+  },
   "3ce036c504": {
    "added": 1797587940,
    "id": "3ce036c504",
@@ -967,6 +1012,21 @@
    "summary": "Is RCU limited to only one updater running concurrently with multiple readers? Those who claim that the answer is “yes” might refer you to the 2008 Linux Weekly News (LWN) article What is RCU, Fundamentally?, which says “RCU supports concurrency between a…",
    "title": "Stupid RCU Tricks: RCU Single-Updater Limitation, Fact or Fiction?",
    "url": "https://people.kernel.org/paulmck/stupid-rcu-tricks-rcu-single-updater-limitation-fact-or-fiction"
+  },
+  "3fa3f11e81": {
+   "added": 1797884275,
+   "id": "3fa3f11e81",
+   "published": 1797859677,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Create-Open-Directory"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "While the Linux kernel has supported the notion of creating a file and returning its file descriptor, for directories on Linux until now it has relied on first creating a directory and then opening it.",
+   "title": "Linux 7.5 Introducing The Ability To Create + Open Directory In One Go",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Create-Open-Directory"
   },
   "40876e9a8f": {
    "added": 1797587940,
@@ -1138,6 +1198,21 @@
    "title": "CVE-2026-146235: RISC-V: KVM: Flush TLBs *before* dropping mmu_lock, e.g. when yielding",
    "url": "https://lore.kernel.org/linux-cve-announce/2026121628-CVE-2026-146235-3db0@gregkh/"
   },
+  "5320ea4809": {
+   "added": 1797884275,
+   "id": "5320ea4809",
+   "published": 1797881722,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Drops-OMFS"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Linux 7.5 has gotten rid of the Optimized MPEG File-System \"OMFS\" as a file-system for consumer multimedia hardware from more than twenty years ago…",
+   "title": "Linux 7.5 Gets Rid Of The Long Obsolete OMFS File-System",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Drops-OMFS"
+  },
   "53cd1cebd6": {
    "added": 1797587940,
    "id": "53cd1cebd6",
@@ -1222,6 +1297,21 @@
    "title": "CVE-2026-146216: phonet: fix use-after-free in can_respond()",
    "url": "https://lore.kernel.org/linux-cve-announce/2026121624-CVE-2026-146216-c6ab@gregkh/"
   },
+  "57f5b4e7cc": {
+   "added": 1797884275,
+   "id": "57f5b4e7cc",
+   "published": 1797874793,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Faster-4K-Direct-Read"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "In addition to the 8~21% faster listing of big directories under Linux 7.5, another VFS change merged for this new kernel is providing faster 4K reads when using direct I/O…",
+   "title": "Faster 4K Direct I/O Reads With Linux 7.5",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Faster-4K-Direct-Read"
+  },
   "58259dfc95": {
    "added": 1797619529,
    "id": "58259dfc95",
@@ -1297,6 +1387,21 @@
    "title": "Updated OpenWrt support for STM32 platforms, ST BSP v7.0",
    "url": "https://bootlin.com/blog/updated-openwrt-support-for-stm32-platforms-st-bsp-v7-0/"
   },
+  "5fe0065dd5": {
+   "added": 1797884275,
+   "id": "5fe0065dd5",
+   "published": 1797850241,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Intel-oneDNN-3.15"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Intel and the UXL Foundation today released a new version of oneDNN, their open-source library for deep learning operations focused on Intel CPUs and GPUs while also continuing to diversify the spectrum of non-Intel hardware supported too.",
+   "title": "Intel oneDNN 3.15 Promotes RISC-V From Experimental To Production",
+   "url": "https://www.phoronix.com/news/Intel-oneDNN-3.15"
+  },
   "60348087c6": {
    "added": 1797587940,
    "id": "60348087c6",
@@ -1342,6 +1447,21 @@
    "title": "Dave Airlie: nouveau on nvidia spark GB10 - it's alive!",
    "url": "https://airlied.blogspot.com/2026/09/nouveau-on-nvidia-spark-gb10-its-alive.html"
   },
+  "63a816ce34": {
+   "added": 1797884275,
+   "id": "63a816ce34",
+   "published": 1797851563,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122114-REJECTED-95f6@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "CVE-2026-143469 has now been rejected and is no longer a valid CVE.",
+   "title": "REJECTED: CVE-2026-143469: mm/shmem: don't drop a folio whose swap write failed",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122114-REJECTED-95f6@gregkh/"
+  },
   "65e087b86d": {
    "added": 1797635061,
    "id": "65e087b86d",
@@ -1372,6 +1492,21 @@
    "title": "Scaling Linux Kernel Testing Without Expanding Your Hardware Labs",
    "url": "https://www.linaro.org/blog/scaling-linux-kernel-testing-without-expanding-your-hardware-labs/"
   },
+  "66de643351": {
+   "added": 1797884275,
+   "id": "66de643351",
+   "published": 1797851061,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/20261221110417.2228348-1-lee@kernel.org/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "It is currently possible for a malicious or misconfigured USB device to cause an out-of-bounds (OOB) read when submitting reports using DOUBLE_REPORT_ID by specifying a large report length and providing a smaller one.",
+   "title": "CVE-2026-99998: HID: magicmouse: Prevent out-of-bounds (OOB) read during DOUBLE_REPORT_ID",
+   "url": "https://lore.kernel.org/linux-cve-announce/20261221110417.2228348-1-lee@kernel.org/"
+  },
   "6764e078f3": {
    "added": 1797587940,
    "id": "6764e078f3",
@@ -1401,6 +1536,22 @@
    "summary": "When flushing/unmapping stage-2 mappings in response to a memslot updates (including the \"flush everything\" when a VM is being destroyed), flush TLBs *before* dropping mmu_lock, as KVM relies on the stage-2 mappings being completely unreachable prior to…",
    "title": "CVE-2026-146234: LoongArch: KVM: Flush TLBs *before* dropping mmu_lock",
    "url": "https://lore.kernel.org/linux-cve-announce/2026121628-CVE-2026-146234-2bbe@gregkh/"
+  },
+  "6d08e39e83": {
+   "added": 1797884275,
+   "id": "6d08e39e83",
+   "paywalled": 1,
+   "published": 1797866370,
+   "refs": [
+    [
+     "LWN.net",
+     "https://lwn.net/Articles/1114209/"
+    ]
+   ],
+   "source": "lwn-net",
+   "summary": "The 7.4 kernel was released on December 20, as expected. This was by far the busiest development cycle in the kernel project's long history; by the time it concluded, 23,816 non-merge changesets has been pulled into the mainline, adding a net 755,000 lines of…",
+   "title": "Some 7.4 kernel development statistics",
+   "url": "https://lwn.net/Articles/1114209/"
   },
   "6d765ab908": {
    "added": 1797849875,
@@ -1467,6 +1618,36 @@
    "summary": "We’re pleased to announce Linux Plumbers Conference registration is now open. Please see our attend page for details.",
    "title": "Linux Plumbers Conference Registration is now Open",
    "url": "https://lpc.events/blog/current/index.php/2026/07/24/linux-plumbers-conference-registration-is-now-open/"
+  },
+  "6efd15d68c": {
+   "added": 1797884275,
+   "id": "6efd15d68c",
+   "published": 1797851962,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122158-CVE-2026-146241-dedb@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "Without this bounds check, this might otherwise overwrite index -1. Triggering this condition requires action both from the USB device and from userspace, which reduces the scenarios in which it can be exploited.",
+   "title": "CVE-2026-146241: HID: logitech-hidpp: Check bounds when deleting force-feedback effects",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122158-CVE-2026-146241-dedb@gregkh/"
+  },
+  "70dbbb139f": {
+   "added": 1797884275,
+   "id": "70dbbb139f",
+   "published": 1797864000,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/review/nvdriver-benchmarks"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Appearing last month was NVDRIVER as an AI generated, reverse-engineered open-source driver for NVIDIA GPUs on Linux. While there is already the upstream Nouveau open-source kernel driver reverse engineered for about the past two decades, the in-development…",
+   "title": "Benchmarking The AI+Rust Created NVDRIVER Against Nouveau vs. NVIDIA R620 Linux GPU Drivers",
+   "url": "https://www.phoronix.com/review/nvdriver-benchmarks"
   },
   "752941e764": {
    "added": 1797587940,
@@ -1555,6 +1736,21 @@
    "title": "Linux 7.4 released",
    "url": "https://git.kernel.org/torvalds/h/v7.4",
    "version": "7.4"
+  },
+  "79dae43fcf": {
+   "added": 1797884275,
+   "id": "79dae43fcf",
+   "published": 1797883591,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-Faster-Writes-Cheap-Flash"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "For those using cheap USB 3.0 flash drives with the common FAT32 file-system default, writing to them can be much faster when moving to the Linux 7.5 kernel thanks to a now-merged optimization…",
+   "title": "Linux Now 2~3x Faster For Writing To Cheap USB Flash Drives With FAT32",
+   "url": "https://www.phoronix.com/news/Linux-Faster-Writes-Cheap-Flash"
   },
   "7a00efd0cf": {
    "added": 1797587940,
@@ -1662,6 +1858,21 @@
    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.68",
    "version": "6.18.68"
   },
+  "7ba6ef6d52": {
+   "added": 1797884275,
+   "id": "7ba6ef6d52",
+   "published": 1797879218,
+   "refs": [
+    [
+     "Collabora",
+     "https://www.collabora.com/news-and-blog/news-and-events/linux-74-hdmi-20-scrambling-mali-gpu-improvements-rockchip-usbc.html"
+    ]
+   ],
+   "source": "collabora",
+   "summary": "Just in time for Christmas, Linux kernel 7.4 brings 171 patches from 14 Collabora engineers, advancing graphics and display drivers, MediaTek and Rockchip hardware support, Rust-based GPU development, and more.",
+   "title": "Linux 7.4: HDMI 2.0 scrambling, Mali GPU improvements, Rockchip USB-C & more",
+   "url": "https://www.collabora.com/news-and-blog/news-and-events/linux-74-hdmi-20-scrambling-mali-gpu-improvements-rockchip-usbc.html"
+  },
   "7cbc78a600": {
    "added": 1797587940,
    "id": "7cbc78a600",
@@ -1677,6 +1888,21 @@
    "title": "A safety net for eBPF: adding KASAN support to JITed programs",
    "url": "https://bootlin.com/blog/a-safety-net-for-ebpf-adding-kasan-support-to-jited-programs/"
   },
+  "812f674638": {
+   "added": 1797884275,
+   "id": "812f674638",
+   "published": 1797851630,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122126-REJECTED-b695@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "CVE-2026-142883 has now been rejected and is no longer a valid CVE.",
+   "title": "REJECTED: CVE-2026-142883: io_uring/sqpoll: don't set IO_SQ_THREAD_SHOULD_STOP on thread exit",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122126-REJECTED-b695@gregkh/"
+  },
   "825f72cff9": {
    "added": 1797587940,
    "id": "825f72cff9",
@@ -1691,6 +1917,21 @@
    "summary": "For those with an HP OmniBook 5 laptop powered by the Qualcomm Snapdragon X2 series, improved Linux support is on the way thanks to the development of a new embedded controller (EC) driver…",
    "title": "Snapdragon X2 Powered HP OmniBook 5 16 Seeing EC Linux Driver",
    "url": "https://www.phoronix.com/news/HP-OmniBook-5-EC-Driver"
+  },
+  "82c1e4ac90": {
+   "added": 1797884275,
+   "id": "82c1e4ac90",
+   "published": 1797858300,
+   "refs": [
+    [
+     "Linaro",
+     "https://www.linaro.org/blog/the-e850-96-now-runs-kernelci-jobs-from-a-linaro-automation-appliance/"
+    ]
+   ],
+   "source": "linaro",
+   "summary": "Running KernelCI on the e850-96 with no inbound lab access: a Linaro Automation Appliance polls Maestro, runs the jobs and sends results back to KernelCI. Read the full post to see how we connect the board.",
+   "title": "The e850-96 now runs KernelCI jobs from a Linaro Automation Appliance",
+   "url": "https://www.linaro.org/blog/the-e850-96-now-runs-kernelci-jobs-from-a-linaro-automation-appliance/"
   },
   "84a6b9ab60": {
    "added": 1797791592,
@@ -1911,6 +2152,36 @@
    "summary": "Google engineer Eric Biggers continues relentlessly optimizing the Linux kernel's cryptographic code for better performance on modern Intel and AMD processors.",
    "title": "Linux 7.5's Crypto Library To See Better AES-GCM Performance With AES-NI, AVX2, AVX-512",
    "url": "https://www.phoronix.com/news/Linux-7.5-AVX2-AVX512-Crypto"
+  },
+  "967c6a9aa1": {
+   "added": 1797884275,
+   "id": "967c6a9aa1",
+   "published": 1797860131,
+   "refs": [
+    [
+     "9to5Linux",
+     "https://9to5linux.com/sparkylinux-8-5-released-with-linux-kernel-7-4-support-and-debian-13-8-base"
+    ]
+   ],
+   "source": "9to5linux",
+   "summary": "SparkyLinux 8.5 distribution is now available for download with support for Linux kernel 7.4, the latest updates from Debian 13.8 “Trixie”, and more.",
+   "title": "SparkyLinux 8.5 Released with Linux Kernel 7.4 Support and Debian 13.8 Base",
+   "url": "https://9to5linux.com/sparkylinux-8-5-released-with-linux-kernel-7-4-support-and-debian-13-8-base"
+  },
+  "974c1808c1": {
+   "added": 1797884275,
+   "id": "974c1808c1",
+   "published": 1797852665,
+   "refs": [
+    [
+     "9to5Linux",
+     "https://9to5linux.com/slackware-based-porteux-3-0-is-out-with-its-own-xfce-wayland-compositor-linux-7-4"
+    ]
+   ],
+   "source": "9to5linux",
+   "summary": "PorteuX 3.0 Linux distribution based on Slackware is now available for download with Linux kernel 7.4, Xfce Wayland compositor, new installer, and many other changes.",
+   "title": "Slackware-Based PorteuX 3.0 Is Out with Its Own Xfce Wayland Compositor, Linux 7.4",
+   "url": "https://9to5linux.com/slackware-based-porteux-3-0-is-out-with-its-own-xfce-wayland-compositor-linux-7-4"
   },
   "97705354f1": {
    "added": 1797587940,
@@ -2388,6 +2659,21 @@
    "title": "Intel Contributes Linear Address Space Separation \"LASS\" Support To KVM",
    "url": "https://www.phoronix.com/news/Intel-LASS-KVM-Virtualization"
   },
+  "c1ff7821d9": {
+   "added": 1797884275,
+   "id": "c1ff7821d9",
+   "published": 1797851602,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122157-REJECTED-5c92@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "CVE-2026-139086 has now been rejected and is no longer a valid CVE.",
+   "title": "REJECTED: CVE-2026-139086: nvmet-auth: reject incomplete DHCHAP messages",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122157-REJECTED-5c92@gregkh/"
+  },
   "c3ca67d9e7": {
    "added": 1797587940,
    "id": "c3ca67d9e7",
@@ -2727,6 +3013,21 @@
    "summary": "One of the pleasant surprises this year out of AMD was when launching their Ryzen AI Halo systems they ended up crafting their own in-house Linux distribution rather than just shipping Ubuntu or similar.",
    "title": "AMD Moves Their In-House Open-Source OS To Running On Linux 7.3, Other Improvements",
    "url": "https://www.phoronix.com/news/Ryzen-AI-Dev-Platform-Linux-7.3"
+  },
+  "e60aab656f": {
+   "added": 1797884275,
+   "id": "e60aab656f",
+   "published": 1797851240,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Landlock-18x"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "In addition to directory listings being 8~21% faster with already-merged VFS code for Linux 7.5, another one of the Virtual File-System pulls brought another heavy hitting optimization for those making use of the Landlock Linux Security Module (LSM)…",
+   "title": "Linux 7.5 Merges Optimization Yielding 18x Time Reduction For Landlock Operation",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Landlock-18x"
   },
   "e7b9eb4fc1": {
    "added": 1797635349,
