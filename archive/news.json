@@ -1,8 +1,8 @@
 {
  "cache": {
   "9to5linux": {
-   "etag": "W/\"5012542dcdf940ba4b155b01e18fe484-gzip\"",
-   "modified": "Mon, 21 Dec 2026 01:55:40 GMT",
+   "etag": "W/\"585ab1fef2ac150c9fe79e8a893dca58-gzip\"",
+   "modified": "Mon, 21 Dec 2026 02:40:56 GMT",
    "url": "https://9to5linux.com/feed"
   },
   "asahi": {
@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b286fe8-29957\"",
-   "modified": "Mon, 21 Dec 2026 00:16:40 GMT",
+   "etag": "\"6b28a876-29957\"",
+   "modified": "Mon, 21 Dec 2026 04:17:58 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -62,7 +62,7 @@
   },
   "kernelorg": {
    "etag": null,
-   "modified": "Sun, 20 Dec 2026 21:05:20 GMT",
+   "modified": "Mon, 21 Dec 2026 06:35:16 GMT",
    "url": "https://www.kernel.org/releases.json"
   },
   "linaro": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Mon, 21 Dec 2026 02:00:06 GMT",
+   "modified": "Mon, 21 Dec 2026 08:01:28 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnq1ry31et27-eg4\"",
-   "modified": "Mon, 21 Dec 2026 02:16:04 GMT",
+   "etag": "\"dnq99zqg28m5-eg4\"",
+   "modified": "Mon, 21 Dec 2026 08:08:45 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"12208dca34dfa1b72ba4a3d11b1f9b4e02f907e1b3db96154aa135ec0f1dd2c2\"",
+   "etag": "\"37f2490f99d7e56a5309aaf2948ce9f2d052878226674d712224cbc3203ab108\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"d0f623d3cb29dfd89a3c28fef3e37b39f412c3ca477ab42bb4e00c26dde56080\"",
+   "etag": "\"add37d70c320a1e39997cfacfcede2f31d5db02a9541366d26882899d0e4e366\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,26 +102,26 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Mon, 21 Dec 2026 02:17:16 GMT",
+   "modified": "Mon, 21 Dec 2026 08:09:44 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"58d8b-6631b3d0e32ec\"",
-   "modified": "Mon, 21 Dec 2026 02:01:39 GMT",
+   "etag": "\"58d8b-6632043296f24\"",
+   "modified": "Mon, 21 Dec 2026 08:01:17 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"10b876-6631b39550111\"",
-   "modified": "Mon, 21 Dec 2026 02:00:37 GMT",
+   "etag": "\"10b876-6632040be9688\"",
+   "modified": "Mon, 21 Dec 2026 08:00:36 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
-   "etag": "\"6b0b4c69-d1026\"",
-   "modified": "Sat, 28 Nov 2026 21:49:29 GMT",
+   "etag": "\"6b0b4c6a-d1026\"",
+   "modified": "Sat, 28 Nov 2026 21:49:30 GMT",
    "url": "https://a13xp0p0v.github.io/feed.xml"
   }
  },
- "fetched": 1797819466,
+ "fetched": 1797840627,
  "status": {
   "longterm": [
    {
@@ -158,9 +158,9 @@
    }
   ],
   "mainline": {
-   "released": 1797199326,
-   "url": "https://git.kernel.org/torvalds/h/v7.4-rc7",
-   "version": "7.4-rc7"
+   "released": 1797799096,
+   "url": "https://git.kernel.org/torvalds/h/v7.4",
+   "version": "7.4"
   },
   "next": {
    "released": 1797613286,
@@ -1503,6 +1503,26 @@
    "title": "Linux 7.4 Is A Wonderful Christmas Gift For AMD Users With HDMI 2.1, PerfOpt & More",
    "url": "https://www.phoronix.com/news/Linux-7.4-Feature-Reminder"
   },
+  "799e834be6": {
+   "added": 1797840627,
+   "id": "799e834be6",
+   "published": 1797799096,
+   "refs": [
+    [
+     "kernel.org",
+     "https://git.kernel.org/torvalds/h/v7.4"
+    ],
+    [
+     "Announcement",
+     "https://lore.kernel.org/lkml/?q=s%3A%22Linux%207.4%22"
+    ]
+   ],
+   "source": "kernel-org",
+   "summary": "A new mainline kernel is out. The merge window for the next release opens now, and 7.4.y stable updates will follow.",
+   "title": "Linux 7.4 released",
+   "url": "https://git.kernel.org/torvalds/h/v7.4",
+   "version": "7.4"
+  },
   "7a00efd0cf": {
    "added": 1797587940,
    "id": "7a00efd0cf",
@@ -1779,6 +1799,21 @@
    "summary": "Linux 7.2 has been released! That was fast. Let’s dive in to yet another Asahi Linux progress report. We’ve got a lot of interesting developments for you today, so make yourself a cuppa and enjoy.",
    "title": "Progress Report: Linux 7.2",
    "url": "https://asahilinux.org/2026/08/progress-report-7-2/"
+  },
+  "90e0077837": {
+   "added": 1797840627,
+   "id": "90e0077837",
+   "published": 1797820452,
+   "refs": [
+    [
+     "9to5Linux",
+     "https://9to5linux.com/gnu-linux-libre-7-4-kernel-is-now-available-for-software-freedom-lovers"
+    ]
+   ],
+   "source": "9to5linux",
+   "summary": "GNU Linux-libre 7.4 kernel is now available for download for those who want to build a 100% free computer and seek 100% freedom for their PCs, based on Linux kernel 7.4.",
+   "title": "GNU Linux-Libre 7.4 Kernel Is Now Available for Software Freedom Lovers",
+   "url": "https://9to5linux.com/gnu-linux-libre-7-4-kernel-is-now-available-for-software-freedom-lovers"
   },
   "91ca0dd820": {
    "added": 1797635349,
