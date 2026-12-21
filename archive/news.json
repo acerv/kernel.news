@@ -16,8 +16,8 @@
    "url": "https://www.brendangregg.com/blog/rss.xml"
   },
   "bootlin": {
-   "etag": "\"203668193cba54223caaceac0aa39af4\"",
-   "modified": "Fri, 18 Dec 2026 13:30:49 GMT",
+   "etag": "\"3377b9c0473745e8cafac94c693eba9c\"",
+   "modified": "Mon, 21 Dec 2026 09:51:37 GMT",
    "url": "https://bootlin.com/feed/"
   },
   "collabora": {
@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b28a876-29957\"",
-   "modified": "Mon, 21 Dec 2026 04:17:58 GMT",
+   "etag": "\"6b28e0b1-29957\"",
+   "modified": "Mon, 21 Dec 2026 08:17:53 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Mon, 21 Dec 2026 08:01:28 GMT",
+   "modified": "Mon, 21 Dec 2026 10:42:14 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnq99zqg28m5-eg4\"",
-   "modified": "Mon, 21 Dec 2026 08:08:45 GMT",
+   "etag": "\"dnqcl6aaenj6-eg4\"",
+   "modified": "Mon, 21 Dec 2026 10:44:25 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,7 +86,7 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"37f2490f99d7e56a5309aaf2948ce9f2d052878226674d712224cbc3203ab108\"",
+   "etag": "\"d124413d9d9a1cb377507584a384a4e519fc529d7efbed878fa08d05ef40c61e\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
@@ -102,12 +102,12 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Mon, 21 Dec 2026 08:09:44 GMT",
+   "modified": "Mon, 21 Dec 2026 10:44:04 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"58d8b-6632043296f24\"",
-   "modified": "Mon, 21 Dec 2026 08:01:17 GMT",
+   "etag": "\"58d8b-66321f1194cda\"",
+   "modified": "Mon, 21 Dec 2026 10:01:30 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
@@ -121,7 +121,10 @@
    "url": "https://a13xp0p0v.github.io/feed.xml"
   }
  },
- "fetched": 1797840627,
+ "cves": {
+  "7.4": 3147
+ },
+ "fetched": 1797849875,
  "status": {
   "longterm": [
    {
@@ -387,6 +390,21 @@
    "summary": "",
    "title": "Uncovering Hidden TCP Throttling in the Linux Kernel",
    "url": "https://www.cdn77.com/blog/debugging-nginx-linux-contribution"
+  },
+  "0ec93111df": {
+   "added": 1797849875,
+   "id": "0ec93111df",
+   "published": 1797849625,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Listing-Big-Directory"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Among the earlu pull requests that Linus Torvalds has already begun merging for the Linux 7.5 kernel are the many Virtual File-System (VFS) updates.",
+   "title": "Linux 7.5 Makes It 8~21% Faster Listing Big Directories",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Listing-Big-Directory"
   },
   "17b6121d61": {
    "added": 1797587940,
@@ -1383,6 +1401,21 @@
    "summary": "When flushing/unmapping stage-2 mappings in response to a memslot updates (including the \"flush everything\" when a VM is being destroyed), flush TLBs *before* dropping mmu_lock, as KVM relies on the stage-2 mappings being completely unreachable prior to…",
    "title": "CVE-2026-146234: LoongArch: KVM: Flush TLBs *before* dropping mmu_lock",
    "url": "https://lore.kernel.org/linux-cve-announce/2026121628-CVE-2026-146234-2bbe@gregkh/"
+  },
+  "6d765ab908": {
+   "added": 1797849875,
+   "id": "6d765ab908",
+   "published": 1797846697,
+   "refs": [
+    [
+     "Bootlin",
+     "https://bootlin.com/blog/linux-7-4-released-bootlin-contributions/"
+    ]
+   ],
+   "source": "bootlin",
+   "summary": "Linux 7.4 was released yesterday and it’s already everywhere in the news that it’s a record-breaking release, with over 24000 commits from almost 3500 contributors.",
+   "title": "Linux 7.4 released, Bootlin contributions",
+   "url": "https://bootlin.com/blog/linux-7-4-released-bootlin-contributions/"
   },
   "6dbe1b9214": {
    "added": 1797587940,
