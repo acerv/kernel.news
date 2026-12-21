@@ -1,8 +1,8 @@
 {
  "cache": {
   "9to5linux": {
-   "etag": "W/\"6b8bcb9f62f77de471c58d1eda60669f-gzip\"",
-   "modified": "Sun, 20 Dec 2026 12:07:35 GMT",
+   "etag": "W/\"5012542dcdf940ba4b155b01e18fe484-gzip\"",
+   "modified": "Mon, 21 Dec 2026 01:55:40 GMT",
    "url": "https://9to5linux.com/feed"
   },
   "asahi": {
@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b27ff78-29957\"",
-   "modified": "Sun, 20 Dec 2026 16:16:56 GMT",
+   "etag": "\"6b286fe8-29957\"",
+   "modified": "Mon, 21 Dec 2026 00:16:40 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -62,7 +62,7 @@
   },
   "kernelorg": {
    "etag": null,
-   "modified": "Sun, 20 Dec 2026 16:40:16 GMT",
+   "modified": "Sun, 20 Dec 2026 21:05:20 GMT",
    "url": "https://www.kernel.org/releases.json"
   },
   "linaro": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Sun, 20 Dec 2026 18:18:28 GMT",
+   "modified": "Mon, 21 Dec 2026 02:00:06 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnprvadim094-eg4\"",
-   "modified": "Sun, 20 Dec 2026 18:30:14 GMT",
+   "etag": "\"dnq1ry31et27-eg4\"",
+   "modified": "Mon, 21 Dec 2026 02:16:04 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,7 +86,7 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"0a1d0846635e031128e46c30091ddd9968843dbb239c2cb30a1725e1ea5b6c93\"",
+   "etag": "\"12208dca34dfa1b72ba4a3d11b1f9b4e02f907e1b3db96154aa135ec0f1dd2c2\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
@@ -102,17 +102,17 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Sun, 20 Dec 2026 18:32:42 GMT",
+   "modified": "Mon, 21 Dec 2026 02:17:16 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"58d8b-66314895e372a\"",
-   "modified": "Sun, 20 Dec 2026 18:01:55 GMT",
+   "etag": "\"58d8b-6631b3d0e32ec\"",
+   "modified": "Mon, 21 Dec 2026 02:01:39 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"10623c-66313ae491e52\"",
-   "modified": "Sun, 20 Dec 2026 17:00:39 GMT",
+   "etag": "\"10b876-6631b39550111\"",
+   "modified": "Mon, 21 Dec 2026 02:00:37 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
@@ -121,7 +121,7 @@
    "url": "https://a13xp0p0v.github.io/feed.xml"
   }
  },
- "fetched": 1797791592,
+ "fetched": 1797819466,
  "status": {
   "longterm": [
    {
@@ -403,6 +403,21 @@
    "title": "Hardening system-call dispatch",
    "url": "https://lwn.net/Articles/1110591/"
   },
+  "1a448d2520": {
+   "added": 1797819466,
+   "id": "1a448d2520",
+   "published": 1797800015,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.4-Released"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "As anticipated, the Linux 7.4 stable kernel is out today as the final kernel release of 2026. The 2026 LTS kernel version has yet to be officially declared as what is typically the last major kernel release of the calendar year, but Greg KH previously…",
+   "title": "Linux 7.4 Released With Greater Performance, AMD HDMI 2.1 By Default & New Hardware",
+   "url": "https://www.phoronix.com/news/Linux-7.4-Released"
+  },
   "1af6ae6d23": {
    "added": 1797587940,
    "id": "1af6ae6d23",
@@ -641,21 +656,6 @@
    "summary": "",
    "title": "Patching the Linux kernel for 99% faster build cache initialization",
    "url": "https://vercel.com/blog/patching-the-linux-kernel-for-99-faster-build-cache-initialization"
-  },
-  "2cf602cda7": {
-   "added": 1797587940,
-   "id": "2cf602cda7",
-   "published": 1793910497,
-   "refs": [
-    [
-     "Collabora",
-     "https://www.collabora.com/news-and-blog/news-and-events/real-time-ai-video-analytics-on-renesas-at-electronica-2026.html"
-    ]
-   ],
-   "source": "collabora",
-   "summary": "Next week we'll be at electronica in Munich! In partnership with Renesas, Collabora will showcase real-time, low-latency ML video analytics on Renesas RZ/G2L and RZ/V2H platforms, using GStreamer for integrated video processing and on-device AI inference.",
-   "title": "Real-time AI video analytics on Renesas at electronica 2026",
-   "url": "https://www.collabora.com/news-and-blog/news-and-events/real-time-ai-video-analytics-on-renesas-at-electronica-2026.html"
   },
   "2d97cc2754": {
    "added": 1797635349,
@@ -1882,6 +1882,21 @@
    "title": "USB-C DisplayPort Alt Mode on Rockchip RK3588 and RK3576, starting with the Flipper One",
    "url": "https://www.collabora.com/news-and-blog/news-and-events/usb-c-displayport-alt-mode-on-rockchip-rk3588-and-rk3576-starting-with-the-flipper-one.html"
   },
+  "9813ffb68f": {
+   "added": 1797819466,
+   "id": "9813ffb68f",
+   "published": 1797799712,
+   "refs": [
+    [
+     "9to5Linux",
+     "https://9to5linux.com/linux-kernel-7-4-officially-released-this-is-whats-new"
+    ]
+   ],
+   "source": "9to5linux",
+   "summary": "Linux kernel 7.4 is now available for download with new features, new and updated drivers for better hardware support, improvements to filesystems, networking, and security, and more.",
+   "title": "Linux Kernel 7.4 Officially Released, This Is What’s New",
+   "url": "https://9to5linux.com/linux-kernel-7-4-officially-released-this-is-whats-new"
+  },
   "9be4df463d": {
    "added": 1797587940,
    "id": "9be4df463d",
@@ -2097,6 +2112,21 @@
    "title": "Bcachefs 1.40 Benchmarks Show Faster Random Reads But Slower Elsewhere",
    "url": "https://www.phoronix.com/review/bcachefs-140"
   },
+  "b3c9b67815": {
+   "added": 1797819466,
+   "id": "b3c9b67815",
+   "published": 1797792957,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-KSMBD"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "For those making use of Linux's KSMBD as the in-kernel SMB/CIFS server implementation, in the new year with Linux 7.5 are some rather nice performance optimizations…",
+   "title": "KSMBD Brings Some Very Nice Performance Improvements For Linux 7.5",
+   "url": "https://www.phoronix.com/news/Linux-7.5-KSMBD"
+  },
   "b64168534d": {
    "added": 1797587940,
    "id": "b64168534d",
@@ -2206,6 +2236,21 @@
    "summary": "The empty-secret path in nvmet_auth_set_key() modifies and frees host authentication secrets without holding nvmet_config_sem. nvmet_setup_auth() accesses these fields under the read lock, allowing concurrent secret removal to cause a use-after-free.",
    "title": "CVE-2026-146239: nvmet: synchronize DH-CHAP secret removal",
    "url": "https://lore.kernel.org/linux-cve-announce/2026121629-CVE-2026-146239-2642@gregkh/"
+  },
+  "bcf5df4f35": {
+   "added": 1797819466,
+   "id": "bcf5df4f35",
+   "published": 1797796934,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/CXL-3.0-Back-Invalidate-Linux"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "The Compute Express Link (CXL) subsystem updates have been submitted ahead of the Linux 7.5 merge window with the most notable addition being CXL 3.0 Back-Invalidate support…",
+   "title": "CXL 3.0's Back-Invalidate \"BI\" & HDM-DB Features Ready For Linux 7.5",
+   "url": "https://www.phoronix.com/news/CXL-3.0-Back-Invalidate-Linux"
   },
   "bdf9957f96": {
    "added": 1797587940,
@@ -2395,6 +2440,21 @@
    "title": "Linux 7.5 Introducing Razer PWM Fan Controller Driver",
    "url": "https://www.phoronix.com/news/Razer-PWM-Fan-Linux-Driver"
   },
+  "d11d4d032d": {
+   "added": 1797819466,
+   "id": "d11d4d032d",
+   "published": 1797815847,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/GNU-Linux-Libre-7.4-gnu"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Following today's Linux 7.4 stable kernel release, the GNU Linux-libre 7.4-gnu downstream kernel is now out for that kernel flavor that strips out non-free-software microcode/firmware elements, other blob-like data in the C code, and stripping out the ability…",
+   "title": "GNU Linux-Libre 7.4 Released, \"Free The Firmware\" Call To Reverse Engineer More Firmware",
+   "url": "https://www.phoronix.com/news/GNU-Linux-Libre-7.4-gnu"
+  },
   "d26157a1dc": {
    "added": 1797619529,
    "id": "d26157a1dc",
@@ -2443,6 +2503,21 @@
    "summary": "\"So we're getting closer to a final 7.4 release, and the release candidates are slowly - oh so slowly - starting to shrink. Of course, \"starting to shrink\" is still way above the historical sizes: this is not a small rc6 release by any means.",
    "title": "Linux 7.4-rc6 is out",
    "url": "https://lore.kernel.org/lkml/gmail-patch-mxcgq4lc.y6dfpf5e8nx5@linux-foundation.org/"
+  },
+  "d458c21b2b": {
+   "added": 1797819466,
+   "id": "d458c21b2b",
+   "published": 1797801409,
+   "refs": [
+    [
+     "LWN.net",
+     "https://lwn.net/Articles/1115143/"
+    ]
+   ],
+   "source": "lwn-net",
+   "summary": "Linus has released the 7.4 kernel. \"Ok, a pretty big final week to cap off a big release\". This release was a record breaker on many fronts; it brought in nearly 24,000 non-merge changesets from nearly 3,500 contributors, over 1,000 of whom were first-time…",
+   "title": "The 7.4 kernel has been released",
+   "url": "https://lwn.net/Articles/1115143/"
   },
   "d4eecc0c4a": {
    "added": 1797791592,
@@ -2863,6 +2938,21 @@
    "summary": "It has become a trend for us now. Linux Plumbers Conference 2026 that is to be held in Prague on October 5th through to the 7th is now sold out. But do not fret, you may still be able to attend, but to do so, you will need to add yourself to the wait-list.",
    "title": "Linux Plumbers Conference 2026 is now SOLD OUT!",
    "url": "https://lpc.events/blog/current/index.php/2026/08/15/linux-plumbers-conference-2026-is-now-sold-out/"
+  },
+  "fff2f2d566": {
+   "added": 1797819466,
+   "id": "fff2f2d566",
+   "published": 1797818138,
+   "refs": [
+    [
+     "9to5Linux",
+     "https://9to5linux.com/mx-linux-25-4-infinity-is-out-with-linux-kernel-7-3-based-on-debian-13-8"
+    ]
+   ],
+   "source": "9to5linux",
+   "summary": "MX Linux 25.4 distribution is now available for download with Debian 13.8 base, Linux kernel 7.3 and Mesa 26.1.4 on the AHS builds from Debian Sid, and various improvements.",
+   "title": "MX Linux 25.4 “Infinity” Is Out with Linux Kernel 7.3, Based on Debian 13.8",
+   "url": "https://9to5linux.com/mx-linux-25-4-infinity-is-out-with-linux-kernel-7-3-based-on-debian-13-8"
   }
  }
 }
