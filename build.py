@@ -21,6 +21,7 @@ import functools
 import hashlib
 import html
 import http.server
+import itertools
 import json
 import os
 import re
@@ -30,6 +31,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from email.message import Message
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -44,6 +46,8 @@ ARCHIVE = ROOT / "archive" / "news.json"
 DAY = 24 * 60 * 60
 MAX_FEED_BYTES = 8 << 20
 ATOM = "{http://www.w3.org/2005/Atom}"
+CVE_PAGE = 200  # entries in a page of lore's search results
+LAST_RC = 10  # the last release candidate a CVE search looks for
 
 FILTERED, SELECTED, DONT_MISS = 0, 1, 2
 
@@ -390,19 +394,32 @@ def fetch(source: dict, cache: dict, full: bool) -> tuple[bytes | None, dict]:
         if cached.get("modified"):
             request.add_header("If-Modified-Since", cached["modified"])
     try:
-        with urllib.request.urlopen(request, timeout=config.TIMEOUT) as response:
-            body = response.read(MAX_FEED_BYTES + 1)
-            if len(body) > MAX_FEED_BYTES:
-                raise ValueError(f"response larger than {MAX_FEED_BYTES >> 20} MiB")
-            return body, {
-                "url": source["url"],
-                "etag": response.headers.get("ETag"),
-                "modified": response.headers.get("Last-Modified"),
-            }
+        body, headers = download(request)
     except urllib.error.HTTPError as error:
         if error.code == 304:
             return None, cached
         raise
+    return body, {
+        "url": source["url"],
+        "etag": headers.get("ETag"),
+        "modified": headers.get("Last-Modified"),
+    }
+
+
+def download(request: urllib.request.Request) -> tuple[bytes, Message]:
+    """
+    Download what a request asks for.
+
+    :param request: the request
+    :return: the body and the headers of the response
+    :raises urllib.error.URLError: when the server cannot be reached or refuses
+    :raises ValueError: when the response is larger than MAX_FEED_BYTES
+    """
+    with urllib.request.urlopen(request, timeout=config.TIMEOUT) as response:
+        body = response.read(MAX_FEED_BYTES + 1)
+        if len(body) > MAX_FEED_BYTES:
+            raise ValueError(f"response larger than {MAX_FEED_BYTES >> 20} MiB")
+        return body, response.headers
 
 
 def _tag_name(tag: object) -> str:
@@ -640,6 +657,16 @@ def _read_cve_announcement(entry: dict, story: dict) -> None:
     story["summary"] = shorten(re.split(boilerplate, text)[0])
 
 
+def kernel_series(version: str) -> str:
+    """
+    Give the series a kernel version belongs to.
+
+    :param version: the version, such as "7.4-rc7" or "6.18.70"
+    :return: its major and minor numbers, such as "7.4"
+    """
+    return ".".join(version.split("-")[0].split(".")[:2])
+
+
 def stories_from_releases(releases: dict) -> tuple[list[dict], dict]:
     """
     Turn kernel.org's releases.json into stories and the status box data.
@@ -672,7 +699,7 @@ def stories_from_releases(releases: dict) -> tuple[list[dict], dict]:
         else:
             continue
 
-        series = ".".join(version.split("-")[0].split(".")[:2])
+        series = kernel_series(version)
         candidate = re.search(r"-rc(\d+)$", version)
         if candidate:
             title = f"Linux {version}"
@@ -759,6 +786,97 @@ def development_cycle(status: dict, now: int) -> dict | None:
 
 
 # --- Rating and sorting stories (the rules are explained in config.py)
+def cve_cycles(status: dict) -> list[str]:
+    """
+    Choose the mainline cycles whose CVE fixes the status box counts.
+
+    The count of a cycle stays small for weeks after its rc1, as CVEs are
+    announced long after their fix: until the release, the count of the previous
+    cycle follows it. That cycle is the newest stable series.
+
+    :param status: the current releases, as :func:`stories_from_releases` returns them
+    :return: the current cycle, such as "7.5", then the previous one, such as
+        "7.4", while the current one is in its release candidates
+    """
+    mainline = status.get("mainline")
+    if not mainline:
+        return []
+    cycles = [kernel_series(mainline["version"])]
+    if "-rc" in mainline["version"] and status.get("stable"):
+        stable = (kernel_series(release["version"]) for release in status["stable"])
+        cycles.append(
+            max(stable, key=lambda series: [int(n) for n in series.split(".")])
+        )
+    return cycles
+
+
+def cve_search(cycle: str) -> str:
+    """
+    Search the CVE announcements whose fix is in a mainline cycle.
+
+    Each announcement names the first version that carries each fix: a release
+    candidate of the cycle, or the release for what was merged after the last one.
+
+    :param cycle: the cycle, such as "7.4"
+    :return: the address of the search on lore
+    """
+    versions = [f"{cycle}-rc{n}" for n in range(1, LAST_RC + 1)] + [cycle]
+    query = " OR ".join(f'"fixed in {version} with commit"' for version in versions)
+    home = SOURCES["linux-cve-announce"]["home"]
+    return home + "?" + urllib.parse.urlencode({"q": query})
+
+
+def count_cves(search: str) -> int:
+    """
+    Count the CVEs that a search of the CVE announcements finds.
+
+    :param search: the address of the search, as :func:`cve_search` gives it
+    :return: how many different CVEs the announcements found are about
+    :raises urllib.error.URLError: when lore cannot be reached or refuses
+    :raises ValueError: when a page of results is larger than MAX_FEED_BYTES
+    """
+    found = set()
+    for offset in itertools.count(0, CVE_PAGE):
+        request = urllib.request.Request(
+            f"{search}&x=A&o={offset}", headers={"User-Agent": USER_AGENT}
+        )
+        try:
+            body, _ = download(request)
+        except urllib.error.HTTPError as error:
+            if error.code == 404:  # lore's answer to a page without results
+                break
+            raise
+        entries = parse_feed(body)
+        for entry in entries:
+            found.update(re.findall(r"CVE-\d+-\d+", entry.get("title", "")))
+        if len(entries) < CVE_PAGE:
+            break
+    return len(found)
+
+
+def update_cve_counts(store: dict) -> None:
+    """
+    Count the CVEs fixed in the mainline cycles of the status box.
+
+    When lore cannot be read, the count of the last build stays.
+
+    :param store: the archive, changed in place
+    """
+    previous = store.get("cves") or {}
+    counts = {}
+    for cycle in cve_cycles(store.get("status") or {}):
+        label = f"  {'cves ' + cycle:<14}"
+        try:
+            counts[cycle] = count_cves(cve_search(cycle))
+        except Exception as error:  # noqa: BLE001 - a missing count must not stop the build
+            print(f"{label} FAILED: {type(error).__name__}: {error}", file=sys.stderr)
+            if cycle in previous:
+                counts[cycle] = previous[cycle]
+            continue
+        print(f"{label} {counts[cycle]:>4} CVEs fixed")
+    store["cves"] = counts
+
+
 def relevance(title: str, summary: str, major: int, deep: bool = False) -> float:
     """
     Score how much an entry is about the kernel.
@@ -1207,6 +1325,14 @@ def page_data(stories: list[dict], store: dict, now: int, updated: int) -> dict:
     status = dict(store.get("status") or {})
     if status.get("mainline"):
         status["cycle"] = development_cycle(status, now)
+        counts = store.get("cves") or {}
+        cves = [
+            {"cycle": cycle, "count": counts[cycle], "url": cve_search(cycle)}
+            for cycle in cve_cycles(status)
+            if cycle in counts
+        ]
+        if cves:
+            status["mainline"] = status["mainline"] | {"cves": cves}
 
     return {
         "updated": updated,
@@ -1454,6 +1580,7 @@ def main() -> int:
         if not collect(store, now, arguments.full):
             print("No source could be read: nothing was built.", file=sys.stderr)
             return 1
+        update_cve_counts(store)
 
     shown = render(store, out, now)
     save_store(store, ARCHIVE, out / "news.json")

@@ -77,7 +77,12 @@ kernel.org item for that version, as extra links.
 
 The status box at the top is read from `kernel.org/releases.json`. The dates it
 expects are estimates from the usual rhythm: two weeks of merge window, then
-seven weekly release candidates.
+seven weekly release candidates. Its count of CVEs is a search of the
+linux-cve-announce archive on lore for the announcements whose fix is in a
+release candidate or the release of the current mainline cycle. CVEs are
+announced days or weeks after their fix, so the count starts from zero at rc1
+and goes on growing after the release: until then, the count of the previous
+cycle is shown next to it.
 
 ## Adding a source
 

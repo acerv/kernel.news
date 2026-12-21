@@ -741,11 +741,23 @@
       return;
     }
     const attributes = linkAttributes();
+    // The CVEs fixed in the current mainline cycle, then in the previous one.
+    const cvesHTML = (cves) =>
+      cves
+        .map(
+          (cve, index) =>
+            `<a class="rel cves" href="${safeURL(cve.url)}"${attributes}` +
+            ` data-tip="CVEs announced so far with a fix in the ${escapeHTML(cve.cycle)} cycle">` +
+            `<b>${Number(cve.count)}</b>` +
+            `<small>${index ? `in ${escapeHTML(cve.cycle)}` : "CVEs fixed"}</small></a>`,
+        )
+        .join("");
     const releaseHTML = (release) =>
       `<a class="rel${release.eol ? " eol" : ""}" href="${safeURL(release.url)}"${attributes}` +
       `${release.eol ? ' data-tip="End of life"' : ""}>` +
       `<b>${escapeHTML(release.version)}</b>` +
-      `<small>${escapeHTML(shortDate.format(new Date(release.released * 1000)))}</small></a>`;
+      `<small>${escapeHTML(shortDate.format(new Date(release.released * 1000)))}</small></a>` +
+      (release.cves ? cvesHTML(release.cves) : "");
     const releasesHTML = (releases) => releases.map(releaseHTML).join("");
 
     let rows = `<dt>mainline</dt><dd class="lead">${releaseHTML(status.mainline)}</dd>`;

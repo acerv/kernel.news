@@ -9,6 +9,7 @@ Nothing is downloaded and the archive is not touched.
 import json
 import tempfile
 import unittest
+import urllib.parse
 from pathlib import Path
 
 import build
@@ -321,6 +322,34 @@ class Releases(unittest.TestCase):
                 assert cycle is not None
                 self.assertEqual(cycle["current"], current)
                 self.assertIn(note, cycle["note"])
+
+    def test_cve_search(self) -> None:
+        """
+        The CVE search looks for fixes in the release candidates and the release.
+        """
+        query = urllib.parse.unquote_plus(build.cve_search("7.4"))
+        self.assertIn('="fixed in 7.4-rc1 with commit" OR ', query)
+        self.assertTrue(query.endswith(' OR "fixed in 7.4 with commit"'))
+
+    def test_cve_counts(self) -> None:
+        """
+        The mainline release shows the CVEs fixed in its cycle, and in the
+        previous one while it is a release candidate.
+        """
+        counts = {"7.3": 3000, "7.4": 3147, "7.5": 12}
+        for mainline, stable, shown in (
+            ("7.4", ["7.3.10"], [("7.4", 3147)]),
+            ("7.5-rc1", ["7.4.1", "7.3.11"], [("7.5", 12), ("7.4", 3147)]),
+        ):
+            with self.subTest(mainline):
+                status = {
+                    "mainline": {"version": mainline, "released": NOW},
+                    "stable": [{"version": v, "released": NOW} for v in stable],
+                }
+                store = {"stories": {}, "status": status, "cves": counts}
+                data = build.page_data([], store, NOW, NOW)["status"]
+                cves = data["mainline"]["cves"]
+                self.assertEqual([(c["cycle"], c["count"]) for c in cves], shown)
 
 
 class Archive(unittest.TestCase):

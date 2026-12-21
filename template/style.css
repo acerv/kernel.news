@@ -637,8 +637,18 @@ fieldset:has(input:checked) .bulk {
   color: var(--muted);
   text-decoration: line-through;
 }
-.rels dd.lead .rel b {
+.rels dd.lead .rel:not(.cves) b {
   color: var(--hot);
+}
+/* A dot in the middle of the gap before each CVE count. Where a count starts a
+   line, the dot falls outside the row and is clipped; focus rings are not. */
+.rel.cves::before {
+  content: "·" / "";
+  margin: 0 1px 0 -11px;
+  color: var(--muted);
+}
+.rels dd.lead {
+  clip-path: inset(-4px);
 }
 .cycle {
   display: flex;
