@@ -617,6 +617,7 @@ fieldset:has(input:checked) .bulk {
   margin: 0;
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
   gap: 2px 18px;
 }
 .rel {
@@ -645,6 +646,7 @@ fieldset:has(input:checked) .bulk {
 .rel.cves::before {
   content: "·" / "";
   margin: 0 1px 0 -11px;
+  font: 13px/1.5 var(--mono);
   color: var(--muted);
 }
 .rels dd.lead {
