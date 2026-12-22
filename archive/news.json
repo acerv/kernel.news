@@ -1,8 +1,8 @@
 {
  "cache": {
   "9to5linux": {
-   "etag": "W/\"e4e6398bc1706916c98d1c1864839a3d-gzip\"",
-   "modified": "Mon, 21 Dec 2026 19:07:20 GMT",
+   "etag": "W/\"6daf8e9eedfff3ef6ed5647b144d3a8d-gzip\"",
+   "modified": "Tue, 22 Dec 2026 07:55:44 GMT",
    "url": "https://9to5linux.com/feed"
   },
   "asahi": {
@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b29c15e-29957\"",
-   "modified": "Tue, 22 Dec 2026 00:16:30 GMT",
+   "etag": "\"6b2a4818-29957\"",
+   "modified": "Tue, 22 Dec 2026 09:51:20 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Tue, 22 Dec 2026 02:26:19 GMT",
+   "modified": "Tue, 22 Dec 2026 10:09:09 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnqwxnqwepk7-cqh\"",
-   "modified": "Tue, 22 Dec 2026 02:41:06 GMT",
+   "etag": "\"dnr6sbkeje1z-cqh\"",
+   "modified": "Tue, 22 Dec 2026 10:24:18 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"66484a5fda625b575a13ce3c9a15898dbad58caa534c01d263f438d1b00a2425\"",
+   "etag": "\"b9032ac03d2efe9e5c4b1bbce04800f7d0d610c4b2681892d4f9cf948c8ed2ad\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"c27cd61d0b9c49cd55049e69be56243b667b53cbc69dacda1ee094942a3b42c0\"",
+   "etag": "\"89cfd74067dfb5439fc25c190e7a9fb1c622f131af5ae6fc8d9d173dc2f2dde5\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,29 +102,29 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Tue, 22 Dec 2026 02:42:13 GMT",
+   "modified": "Tue, 22 Dec 2026 10:25:54 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"58d8b-6632f5907bcaa\"",
-   "modified": "Tue, 22 Dec 2026 02:01:08 GMT",
+   "etag": "\"58d8b-663360d765bf4\"",
+   "modified": "Tue, 22 Dec 2026 10:01:05 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"111954-6632f5ec48808\"",
-   "modified": "Tue, 22 Dec 2026 02:02:44 GMT",
+   "etag": "\"111954-66334663bc761\"",
+   "modified": "Tue, 22 Dec 2026 08:02:44 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
-   "etag": "\"6b0b4c6a-d1026\"",
-   "modified": "Sat, 28 Nov 2026 21:49:30 GMT",
+   "etag": "\"6b0b4c69-d1026\"",
+   "modified": "Sat, 28 Nov 2026 21:49:29 GMT",
    "url": "https://a13xp0p0v.github.io/feed.xml"
   }
  },
  "cves": {
   "7.4": 3147
  },
- "fetched": 1797907385,
+ "fetched": 1797935160,
  "status": {
   "longterm": [
    {
