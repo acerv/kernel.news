@@ -1,8 +1,8 @@
 {
  "cache": {
   "9to5linux": {
-   "etag": "W/\"cd7126b68fc180710187f23b596c8cdf-gzip\"",
-   "modified": "Tue, 22 Dec 2026 16:57:51 GMT",
+   "etag": "W/\"114d332942a2457313236791a64ee886-gzip\"",
+   "modified": "Tue, 22 Dec 2026 18:59:56 GMT",
    "url": "https://9to5linux.com/feed"
   },
   "asahi": {
@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b2aa276-29957\"",
-   "modified": "Tue, 22 Dec 2026 16:16:54 GMT",
+   "etag": "\"6b2adab5-29957\"",
+   "modified": "Tue, 22 Dec 2026 20:16:53 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Tue, 22 Dec 2026 17:55:00 GMT",
+   "modified": "Tue, 22 Dec 2026 22:56:20 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "W/\"654d9f482ba275799e5839dfad98d377\"",
-   "modified": null,
+   "etag": "\"dnrn50y9d6et-cqh\"",
+   "modified": "Tue, 22 Dec 2026 23:13:12 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"fb3fde8e63fb3f5ce4180de2acc1a708b52cd78957984bcc3a7d5329bc6bf9b5\"",
+   "etag": "\"3f577ed34ca27c5c64d3037bdf708c7d94c1ef745c88d742031e69942495e8df\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"3f44a5ed38ad390d4dae18e3d9b00220ed62fa1a5e0dbb810682c8441f193080\"",
+   "etag": "\"81505db6721f727fca860df717e7acb2b29427edf863542fcb6921cc61f1a4a5\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,29 +102,29 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Tue, 22 Dec 2026 17:59:18 GMT",
+   "modified": "Tue, 22 Dec 2026 23:14:43 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"58d8b-6633bed942a2b\"",
-   "modified": "Tue, 22 Dec 2026 17:01:40 GMT",
+   "etag": "\"58d8b-66340f3795d50\"",
+   "modified": "Tue, 22 Dec 2026 23:01:14 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"111954-6633bf1a5467c\"",
-   "modified": "Tue, 22 Dec 2026 17:02:48 GMT",
+   "etag": "\"111954-66340f8f576de\"",
+   "modified": "Tue, 22 Dec 2026 23:02:46 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
-   "etag": "\"6b0b4c6a-d1026\"",
-   "modified": "Sat, 28 Nov 2026 21:49:30 GMT",
+   "etag": "\"6b0b4c69-d1026\"",
+   "modified": "Sat, 28 Nov 2026 21:49:29 GMT",
    "url": "https://a13xp0p0v.github.io/feed.xml"
   }
  },
  "cves": {
   "7.4": 3692
  },
- "fetched": 1797962397,
+ "fetched": 1797981308,
  "status": {
   "longterm": [
    {
@@ -1276,6 +1276,21 @@
    "title": "Linux 6.1.196",
    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.1.196",
    "version": "6.1.196"
+  },
+  "4b31b9abda": {
+   "added": 1797981308,
+   "id": "4b31b9abda",
+   "published": 1797975900,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Dynamic-Debug"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "For those making use of Linux's Dynamic Debug \"dyndbg\" feature for dynamically enabling/disabling certain kernel code for additional debug information at run-time, the upcoming Linux 7.5 kernel is set to provide a significant speed boost…",
+   "title": "Linux 7.5 Makes Dynamic Debug Many Times Faster",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Dynamic-Debug"
   },
   "4c157beaa1": {
    "added": 1797635061,
@@ -2874,6 +2889,21 @@
    "title": "How to bring up the Linux Kernel on a new platform",
    "url": "https://werwolv.net/posts/linux_bringup/"
   },
+  "b8d425fcfe": {
+   "added": 1797981308,
+   "id": "b8d425fcfe",
+   "published": 1797965994,
+   "refs": [
+    [
+     "9to5Linux",
+     "https://9to5linux.com/debian-based-finnix-252-linux-distro-for-sysadmins-is-out-with-linux-7-3-lts"
+    ]
+   ],
+   "source": "9to5linux",
+   "summary": "Debian-based Finnix 252 Linux distribution for system administrators is now available for download powered by Linux kernel 7.3 LTS and Debian Forky and Sid repos.",
+   "title": "Debian-Based Finnix 252 Linux Distro for Sysadmins Is Out with Linux 7.3 LTS",
+   "url": "https://9to5linux.com/debian-based-finnix-252-linux-distro-for-sysadmins-is-out-with-linux-7-3-lts"
+  },
   "b9b2110093": {
    "added": 1797587940,
    "comments": 477,
@@ -2993,6 +3023,21 @@
    "title": "Several recordings from the recent Open Source Summit Japan + Embededed Linux Conference Asia 2026 are now available",
    "url": "https://www.youtube.com/watch?v=YGoV73qx12c"
   },
+  "c135dbbb6e": {
+   "added": 1797981308,
+   "id": "c135dbbb6e",
+   "published": 1797969057,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Platform-Profile"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "For several years now the Linux kernel has exposed an ACPI Platform Profile interface on capable laptops/desktops for letting the OS/user-space switch between firmware-managed power, thermal, and fan operating modes depending upon the hardware and whether the…",
+   "title": "Platform Profile Handling Overhauled In Linux 7.5",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Platform-Profile"
+  },
   "c16782290e": {
    "added": 1797587940,
    "id": "c16782290e",
@@ -3082,6 +3127,21 @@
    "summary": "In this post, I am going to share how I organize my testing and bugfixing, what I have learned from this over the years, and how this has helped me in my work as a kernel developer and maintainer.",
    "title": "Large scale kernel build testing on a desktop",
    "url": "https://www.linaro.org/blog/large-scale-kernel-build-testing-on-a-desktop/"
+  },
+  "c917d40977": {
+   "added": 1797981308,
+   "id": "c917d40977",
+   "published": 1797971751,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Media"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "The media subsystem changes were merged today for the Linux 7.5 kernel. To the V4L2 core code they have finally added standard HDMI/DisplayPort audio controls.",
+   "title": "New Media Driver In Linux 7.5 Provides Two More Options For USB HD Video Capturing",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Media"
   },
   "c9213eb74e": {
    "added": 1797587940,
