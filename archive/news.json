@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b295956-29957\"",
-   "modified": "Mon, 21 Dec 2026 16:52:38 GMT",
+   "etag": "\"6b29c15e-29957\"",
+   "modified": "Tue, 22 Dec 2026 00:16:30 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Mon, 21 Dec 2026 20:04:29 GMT",
+   "modified": "Tue, 22 Dec 2026 02:26:19 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnqopu3kzkhx-cqh\"",
-   "modified": "Mon, 21 Dec 2026 20:14:44 GMT",
+   "etag": "\"dnqwxnqwepk7-cqh\"",
+   "modified": "Tue, 22 Dec 2026 02:41:06 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,7 +86,7 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"f290b08ecfbf43749a0876d16887cb1a7384162e2f213859b497684ac112a878\"",
+   "etag": "\"66484a5fda625b575a13ce3c9a15898dbad58caa534c01d263f438d1b00a2425\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
@@ -102,17 +102,17 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Mon, 21 Dec 2026 20:17:43 GMT",
+   "modified": "Tue, 22 Dec 2026 02:42:13 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"58d8b-6632a51d143e4\"",
-   "modified": "Mon, 21 Dec 2026 20:01:12 GMT",
+   "etag": "\"58d8b-6632f5907bcaa\"",
+   "modified": "Tue, 22 Dec 2026 02:01:08 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"10f016-6632a5787a14e\"",
-   "modified": "Mon, 21 Dec 2026 20:02:48 GMT",
+   "etag": "\"111954-6632f5ec48808\"",
+   "modified": "Tue, 22 Dec 2026 02:02:44 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
@@ -124,7 +124,7 @@
  "cves": {
   "7.4": 3147
  },
- "fetched": 1797884275,
+ "fetched": 1797907385,
  "status": {
   "longterm": [
    {
@@ -405,6 +405,21 @@
    "summary": "",
    "title": "Uncovering Hidden TCP Throttling in the Linux Kernel",
    "url": "https://www.cdn77.com/blog/debugging-nginx-linux-contribution"
+  },
+  "0e8632f76d": {
+   "added": 1797907385,
+   "id": "0e8632f76d",
+   "published": 1797904844,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Attestation-Subsystem"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "The Linux Trusted Security Module (TSM) changes merged today for the Linux 7.5 kernel have laid out the initial Attestation Subsystem…",
+   "title": "Linux 7.5 Prepares Attestation Subsystem",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Attestation-Subsystem"
   },
   "0ec93111df": {
    "added": 1797849875,
@@ -1386,6 +1401,21 @@
    "summary": "Bootlin is happy to announce a new release of our OpenWrt feed openwrt-feed-st, which provides integration of ST’s STM32MP (MP1 and MP2) platforms with the OpenWrt build system.",
    "title": "Updated OpenWrt support for STM32 platforms, ST BSP v7.0",
    "url": "https://bootlin.com/blog/updated-openwrt-support-for-stm32-platforms-st-bsp-v7-0/"
+  },
+  "5dd88fb4fb": {
+   "added": 1797907385,
+   "id": "5dd88fb4fb",
+   "published": 1797892949,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-No-Zen-6-VMScape"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Linux 7.5 landed a patch today so VMScape security mitigations are no longer unnecessarily applied to new AMD Zen 6 Ryzen and EPYC processors…",
+   "title": "Linux 7.5 Merges Change To Confirm AMD Zen 6 CPUs Not Affected By VMScape",
+   "url": "https://www.phoronix.com/news/Linux-7.5-No-Zen-6-VMScape"
   },
   "5fe0065dd5": {
    "added": 1797884275,
@@ -2748,6 +2778,21 @@
    "summary": "During ITS table restore (KVM_DEV_ARM_ITS_RESTORE_TABLES), scan_its_table() walks guest RAM to restore Device Table Entries (DTEs) and Interrupt Translation Tables (ITTs) while holding kvm->lock, all vCPU mutexes, kvm->arch.config_lock, and its->its_lock.",
    "title": "CVE-2026-146225: KVM: arm64: vgic-its: Add signal checks in scan_its_table()",
    "url": "https://lore.kernel.org/linux-cve-announce/2026121626-CVE-2026-146225-8988@gregkh/"
+  },
+  "cb65242a12": {
+   "added": 1797907385,
+   "id": "cb65242a12",
+   "published": 1797903315,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-KCSAN-Rust"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "While safe Rust code is designed to completely prevent the possibility of data races at compile-time thanks to its design with borrowing rules, traits, and enforced sync primitives, in practice for Rust code within the Linux kernel it's not completely…",
+   "title": "Linux 7.5 KCSAN To Help Detect Data Races In The Rust Kernel Code",
+   "url": "https://www.phoronix.com/news/Linux-7.5-KCSAN-Rust"
   },
   "cca0158a75": {
    "added": 1797587940,
