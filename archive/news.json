@@ -1,8 +1,8 @@
 {
  "cache": {
   "9to5linux": {
-   "etag": "W/\"6daf8e9eedfff3ef6ed5647b144d3a8d-gzip\"",
-   "modified": "Tue, 22 Dec 2026 07:55:44 GMT",
+   "etag": "W/\"cd7126b68fc180710187f23b596c8cdf-gzip\"",
+   "modified": "Tue, 22 Dec 2026 16:57:51 GMT",
    "url": "https://9to5linux.com/feed"
   },
   "asahi": {
@@ -31,7 +31,7 @@
    "url": "https://lore.kernel.org/linux-cve-announce/new.atom"
   },
   "ebpf": {
-   "etag": "W/\"79387b5d662af808e55ac3553427b560-ssl\"",
+   "etag": "W/\"3c2b293ceb0f843bb8bcc9549c5b64c5-ssl\"",
    "modified": null,
    "url": "https://ebpf.io/blog/rss.xml"
   },
@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b2a4818-29957\"",
-   "modified": "Tue, 22 Dec 2026 09:51:20 GMT",
+   "etag": "\"6b2aa276-29957\"",
+   "modified": "Tue, 22 Dec 2026 16:16:54 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -56,13 +56,13 @@
    "url": "https://kernelci.org/feed/"
   },
   "kernellogger": {
-   "etag": "W/\"21921e896a1a58fa1fc30da407ba7370\"",
+   "etag": "W/\"9f88c98c21a78ba20765e2e22adf8c4b\"",
    "modified": null,
    "url": "https://hachyderm.io/@kernellogger.rss"
   },
   "kernelorg": {
    "etag": null,
-   "modified": "Mon, 21 Dec 2026 17:15:27 GMT",
+   "modified": "Tue, 22 Dec 2026 14:18:50 GMT",
    "url": "https://www.kernel.org/releases.json"
   },
   "linaro": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Tue, 22 Dec 2026 10:09:09 GMT",
+   "modified": "Tue, 22 Dec 2026 17:55:00 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnr6sbkeje1z-cqh\"",
-   "modified": "Tue, 22 Dec 2026 10:24:18 GMT",
+   "etag": "W/\"654d9f482ba275799e5839dfad98d377\"",
+   "modified": null,
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"b9032ac03d2efe9e5c4b1bbce04800f7d0d610c4b2681892d4f9cf948c8ed2ad\"",
+   "etag": "\"fb3fde8e63fb3f5ce4180de2acc1a708b52cd78957984bcc3a7d5329bc6bf9b5\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"89cfd74067dfb5439fc25c190e7a9fb1c622f131af5ae6fc8d9d173dc2f2dde5\"",
+   "etag": "\"3f44a5ed38ad390d4dae18e3d9b00220ed62fa1a5e0dbb810682c8441f193080\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,29 +102,29 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Tue, 22 Dec 2026 10:25:54 GMT",
+   "modified": "Tue, 22 Dec 2026 17:59:18 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"58d8b-663360d765bf4\"",
-   "modified": "Tue, 22 Dec 2026 10:01:05 GMT",
+   "etag": "\"58d8b-6633bed942a2b\"",
+   "modified": "Tue, 22 Dec 2026 17:01:40 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"111954-66334663bc761\"",
-   "modified": "Tue, 22 Dec 2026 08:02:44 GMT",
+   "etag": "\"111954-6633bf1a5467c\"",
+   "modified": "Tue, 22 Dec 2026 17:02:48 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
-   "etag": "\"6b0b4c69-d1026\"",
-   "modified": "Sat, 28 Nov 2026 21:49:29 GMT",
+   "etag": "\"6b0b4c6a-d1026\"",
+   "modified": "Sat, 28 Nov 2026 21:49:30 GMT",
    "url": "https://a13xp0p0v.github.io/feed.xml"
   }
  },
  "cves": {
-  "7.4": 3147
+  "7.4": 3692
  },
- "fetched": 1797935160,
+ "fetched": 1797962397,
  "status": {
   "longterm": [
    {
@@ -436,6 +436,21 @@
    "title": "Linux 7.5 Makes It 8~21% Faster Listing Big Directories",
    "url": "https://www.phoronix.com/news/Linux-7.5-Listing-Big-Directory"
   },
+  "159d14b065": {
+   "added": 1797962397,
+   "id": "159d14b065",
+   "published": 1797948840,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122204-CVE-2026-157641-02fc@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "On PCI surprise removal, remove_one() drains the health work before tearing the device down, so the fatal health work never puts the dead device in error state.",
+   "title": "CVE-2026-157641: net/mlx5: Enter error state on surprise removal",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122204-CVE-2026-157641-02fc@gregkh/"
+  },
   "17b6121d61": {
    "added": 1797587940,
    "id": "17b6121d61",
@@ -560,6 +575,25 @@
    "title": "Linux 7.4 is \"Much Healthier\" Thanks to AI",
    "url": "http://www.linux-magazine.com/Online/News/Linux-7.4-is-Much-Healthier-Thanks-to-AI"
   },
+  "2277740d96": {
+   "added": 1797962397,
+   "id": "2277740d96",
+   "published": 1797952665,
+   "refs": [
+    [
+     "git.kernel.org",
+     "https://git.kernel.org/pub/scm/docs/kernel/website.git/commit/?id=5e27fae6ccecb8d85221c87e600e028eec755dcb"
+    ],
+    [
+     "Kernel Logger",
+     "https://hachyderm.io/@kernellogger/117830625903955767"
+    ]
+   ],
+   "source": "kernel-logger",
+   "summary": "Linux 7.3.y is now officially a Longterm kernel (aka LTS), as can be seen from this kernel.org website update by @gregkh: Projected EOL: Oct, 2028 Greg writes: \"Yes, it's only for 2 years, that's what always happens at the start when it is first announced.",
+   "title": "Linux 7.3.y is now officially a Longterm kernel (aka LTS), as can be seen from this kernel.org website update by…",
+   "url": "https://git.kernel.org/pub/scm/docs/kernel/website.git/commit/?id=5e27fae6ccecb8d85221c87e600e028eec755dcb"
+  },
   "228bfc225d": {
    "added": 1797588238,
    "id": "228bfc225d",
@@ -596,6 +630,21 @@
    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.69",
    "version": "6.18.69"
   },
+  "2390ae771c": {
+   "added": 1797962397,
+   "id": "2390ae771c",
+   "published": 1797948865,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122205-CVE-2026-157644-7501@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "The DesignWare HDMI regmap declares 0x10000 as its inclusive maximum register. A regmap traversal can consequently read one byte past the directly mapped G12A 64 KiB resource. It also treats the Meson TOP window from offset 0x8000 as DWC registers.",
+   "title": "CVE-2026-157644: drm/meson: constrain the DW-HDMI regmap range",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122205-CVE-2026-157644-7501@gregkh/"
+  },
   "2593ff7172": {
    "added": 1797587940,
    "id": "2593ff7172",
@@ -625,6 +674,21 @@
    "summary": "The upcoming Linux 7.5 kernel is set to remove its built-in BIOS memory corruption checker. This feature has been broken since mid-2021 without anyone noticing until now and its usefulness in the modern world is very limited to impractical…",
    "title": "Linux 7.5 To Drop Its BIOS Memory Corruption Checker - It's Been Broken 5+ Years",
    "url": "https://www.phoronix.com/news/Linux-Dropping-BIOS-Mem-Check"
+  },
+  "281a4bc8ca": {
+   "added": 1797962397,
+   "id": "281a4bc8ca",
+   "published": 1797948888,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122213-CVE-2026-157690-c617@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "drain_workqueue() flushes the workqueue, then checks each pwq under its pool's lock and returns once a pass finds every pwq empty. Only chained queueing is allowed meanwhile, and a chained work item can land on a pwq other than the one the queueing work item…",
+   "title": "CVE-2026-157690: workqueue: Fix drain_workqueue() missing work items chained across pwqs",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122213-CVE-2026-157690-c617@gregkh/"
   },
   "2822ffbb41": {
    "added": 1797587940,
@@ -685,6 +749,21 @@
    "summary": "Last week Linus Torvalds added new helpers to the Linux kernel for helping to avoid control CPU speculation issues. It turns out his kernel helpers weren't quite as hardened as envisioned in part due to \"incompetent compilers doing truly stupid things\" and…",
    "title": "Torvalds Adjusts His Speculative Helpers: \"Pointing Fingers At Incompetent Compilers\"",
    "url": "https://www.phoronix.com/news/Torvalds-Fixes-Speculative-Help"
+  },
+  "2b15e5d477": {
+   "added": 1797962397,
+   "id": "2b15e5d477",
+   "published": 1797937740,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Kbuild-Perf"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "The Kbuild/Kconfig updates were merged yesterday for the holiday Linux 7.5 merge window. Notable this cycle is continuing to land more of the Kbuild optimization patches for further speeding up kernel build times on modern systems…",
+   "title": "Linux 7.5 Kernel Will Be Compiling Faster With Latest Kbuild Optimizations",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Kbuild-Perf"
   },
   "2c4e4806d1": {
    "added": 1797587940,
@@ -858,6 +937,21 @@
    "summary": "Alpine Linux 3.25.1 distribution is now available for download with Linux 7.3.9 and Linux 6.18.68 LTS kernels, cloud-init 26.2.1, mdev-conf 4.11.1, and more.",
    "title": "Alpine Linux 3.25.1 Brings Updated Kernels, U-Boot Fix for Radxa ROCK 5T",
    "url": "https://9to5linux.com/alpine-linux-3-25-1-brings-updated-kernels-u-boot-fix-for-radxa-rock-5t"
+  },
+  "3385cc6e61": {
+   "added": 1797962397,
+   "id": "3385cc6e61",
+   "published": 1797948843,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122211-CVE-2026-157677-47ef@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "tcmu_open() stores the character device inode in udev->inode, but tcmu_release() does not clear it. If tcmu-runner exits while the LIO configuration remains, delayed global data-block reclaim can later dereference the stale inode in unmap_mapping_range()…",
+   "title": "CVE-2026-157677: scsi: target: tcmu: Fix inode use-after-free in global data block pool",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122211-CVE-2026-157677-47ef@gregkh/"
   },
   "34103f671e": {
    "added": 1797635061,
@@ -1058,6 +1152,21 @@
    "title": "Generic \"gpu_type\" Proposed For Linux DRM Drivers For Differentiating iGPU vs. dGPU",
    "url": "https://www.phoronix.com/news/Linux-GPU-Type-Proposal"
   },
+  "438f03acc0": {
+   "added": 1797962397,
+   "id": "438f03acc0",
+   "published": 1797948878,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122213-CVE-2026-157686-e009@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "Stopping a remote processor clears its cached resource table pointer but leaves the size set. On restart, qcom_pas_tee_get_rsc_table() copies from NULL when the firmware has no resource table: pc : __pi_memcpy_generic+0x110/0x22c lr…",
+   "title": "CVE-2026-157686: firmware: qcom: pas_tee: handle a NULL resource table",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122213-CVE-2026-157686-e009@gregkh/"
+  },
   "44a3e67d0d": {
    "added": 1797635061,
    "id": "44a3e67d0d",
@@ -1073,6 +1182,21 @@
    "title": "Changwoo Min: sched_ext: a sketch of the scx_lavd scheduler (Part 3)",
    "url": "https://blogs.igalia.com/changwoo/sched-ext-a-sketch-of-the-scx-lavd-scheduler-part-3/"
   },
+  "4515027f66": {
+   "added": 1797962397,
+   "id": "4515027f66",
+   "published": 1797948880,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122213-CVE-2026-157687-e50c@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "The ADSP remote heap is declared as a reusable CMA pool. The ADSP has no IOMMU, so fastrpc hands the whole region to the DSP with qcom_scm_assign_mem() when it probes, while CMA keeps lending the pool's pages to movable allocations.",
+   "title": "CVE-2026-157687: arm64: dts: qcom: agatti: Make the ADSP remote heap no-map",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122213-CVE-2026-157687-e50c@gregkh/"
+  },
   "453d27ae30": {
    "added": 1797587940,
    "id": "453d27ae30",
@@ -1087,6 +1211,21 @@
    "summary": "Collabora authored 111 patches for Linux 7.3, spanning DRM core, Rust, MediaTek, Rockchip, and more. Highlights include a new color format property, per-connector hotplug events, sparse mappings in Panthor, and continued progress on Tyr.",
    "title": "Linux 7.3: Color format control, Tyr progress, and more",
    "url": "https://www.collabora.com/news-and-blog/news-and-events/linux-73-color-format-control-tyr-progress-and-more.html"
+  },
+  "4787a7a78f": {
+   "added": 1797962397,
+   "id": "4787a7a78f",
+   "published": 1797948890,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122214-CVE-2026-157691-bea0@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "Reload the MMU (which is a nop if the MMU doesn't need to be reloaded) on every attempt to pre-fault a guest page, i.e. when the page fault path signals that the caller should retry.",
+   "title": "CVE-2026-157691: KVM: x86/mmu: Reload MMU on *every* page pre-fault attempt/iteration",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122214-CVE-2026-157691-bea0@gregkh/"
   },
   "492f09b7c3": {
    "added": 1797587940,
@@ -1152,6 +1291,36 @@
    "summary": "The creator of Linux has added AI into his process for Linux kernel development, and it's more than just for debugging.",
    "title": "Is Linus Torvalds Vibe Coding?",
    "url": "http://www.linux-magazine.com/Online/News/Is-Linus-Torvalds-Vibe-Coding"
+  },
+  "4cebc1d0d6": {
+   "added": 1797962397,
+   "id": "4cebc1d0d6",
+   "published": 1797958670,
+   "refs": [
+    [
+     "9to5Linux",
+     "https://9to5linux.com/its-official-linux-kernel-7-3-will-be-lts-supported-until-october-2028"
+    ]
+   ],
+   "source": "9to5linux",
+   "summary": "Linux kernel 7.3 is now officially marked as LTS (Long-Term Support), the first one in the Linux 7 series, and it will be supported for two years, until October 2028.",
+   "title": "It’s Official: Linux Kernel 7.3 Will Be LTS, Supported Until October 2028",
+   "url": "https://9to5linux.com/its-official-linux-kernel-7-3-will-be-lts-supported-until-october-2028"
+  },
+  "4d7d323de1": {
+   "added": 1797962397,
+   "id": "4d7d323de1",
+   "published": 1797935899,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-More-AMD-EILVT"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "The x86 APIC changes were merged on Monday for the Linux 7.5 merge window. With that merge the kernel is now ready for \"future AMD CPUs\" with a larger number of EILVT registers…",
+   "title": "Linux 7.5 Ready For New AMD CPUs With More EILVT Registers",
+   "url": "https://www.phoronix.com/news/Linux-7.5-More-AMD-EILVT"
   },
   "4e621eab51": {
    "added": 1797773398,
@@ -1273,6 +1442,21 @@
    "summary": "The final installment of our Tyr series explores GPU synchronization through DMA fences, DRM sync objects, and Rust’s new JobQueue, highlighting progress toward a fully upstream Rust GPU driver.",
    "title": "Building Tyr in Rust, part 4: Synchronization and scheduling",
    "url": "https://www.collabora.com/news-and-blog/blog/2026/12/17/building-tyr-in-rust-part-4-synchronization-and-scheduling/"
+  },
+  "54f4d24c5f": {
+   "added": 1797962397,
+   "id": "54f4d24c5f",
+   "published": 1797950642,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.3-LTS-Confirmed"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "While Linux 7.4 made it out ahead of the end of year, Linux 7.3 is now officially declared as the 2026 Long Term Support \"LTS\" kernel version…",
+   "title": "Linux 7.3 Confirmed As This Year's LTS Kernel",
+   "url": "https://www.phoronix.com/news/Linux-7.3-LTS-Confirmed"
   },
   "560ac17446": {
    "added": 1797587940,
@@ -1552,6 +1736,21 @@
    "title": "What is virtio-msg? A message-based Virtio Transport for Heterogeneous Systems",
    "url": "https://www.linaro.org/blog/what-is-virtio-msg-a-message-based-virtio-transport-for-heterogeneous-systems/"
   },
+  "6a6753fa8f": {
+   "added": 1797962397,
+   "id": "6a6753fa8f",
+   "published": 1797948863,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122204-CVE-2026-157643-2f33@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "NETLINK_URELEASE unlinks an NFQUEUE instance and schedules its destruction through queue_rcu_work(). The RCU callback queues instance_destroy_work() on nfq_cleanup_wq.",
+   "title": "CVE-2026-157643: netfilter: nfnetlink_queue: drain cleanup work on netns exit",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122204-CVE-2026-157643-2f33@gregkh/"
+  },
   "6cc3be9b4d": {
    "added": 1797587940,
    "id": "6cc3be9b4d",
@@ -1747,6 +1946,21 @@
    "title": "Linux 7.4 Is A Wonderful Christmas Gift For AMD Users With HDMI 2.1, PerfOpt & More",
    "url": "https://www.phoronix.com/news/Linux-7.4-Feature-Reminder"
   },
+  "7774a0e6d7": {
+   "added": 1797962397,
+   "id": "7774a0e6d7",
+   "published": 1797936846,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/CachyOS-More-LInux-7.4-Perf"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "CachyOS is now shipping its newest distribution kernel built atop this weekend's stable release of Linux 7.4…",
+   "title": "CachyOS Squeezing More Performance Out Of Its Linux 7.4 Kernel",
+   "url": "https://www.phoronix.com/news/CachyOS-More-LInux-7.4-Perf"
+  },
   "799e834be6": {
    "added": 1797840627,
    "id": "799e834be6",
@@ -1917,6 +2131,51 @@
    "summary": "The eBPF technology implemented in the Linux kernel keeps on gaining traction in various areas: infrastructure, observability, security, debugging, and many more.",
    "title": "A safety net for eBPF: adding KASAN support to JITed programs",
    "url": "https://bootlin.com/blog/a-safety-net-for-ebpf-adding-kasan-support-to-jited-programs/"
+  },
+  "7de43056ea": {
+   "added": 1797962397,
+   "id": "7de43056ea",
+   "published": 1797948853,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122212-CVE-2026-157681-2497@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "When the associated BSS moves to a new channel, cfg80211_update_assoc_bss_entry() gives the IEs of a matching entry on that channel (new) to the associated BSS and unlinks new.",
+   "title": "CVE-2026-157681: wifi: cfg80211: unlink hidden SSID members of the merged BSS on CSA",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122212-CVE-2026-157681-2497@gregkh/"
+  },
+  "7f4557bdbc": {
+   "added": 1797962397,
+   "id": "7f4557bdbc",
+   "published": 1797948855,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122212-CVE-2026-157682-cd9b@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "When removing a link of a WDS MLO station associated through an AP_VLAN interface, drv_change_sta_links() receives the AP_VLAN sdata. AP_VLAN interfaces are virtual interfaces and are not added to the driver.",
+   "title": "CVE-2026-157682: wifi: mac80211: Handle AP_VLAN in station link changes",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122212-CVE-2026-157682-cd9b@gregkh/"
+  },
+  "7faf8b89cd": {
+   "added": 1797962397,
+   "id": "7faf8b89cd",
+   "published": 1797948875,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122213-CVE-2026-157685-75cc@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "AP VLAN interfaces are not added to the driver, so their station TXQs must wake the queue through the owning AP interface. Keep the AP VLAN interface in skb control data for key selection, but associate its station TXQ with the driver-facing AP vif.",
+   "title": "CVE-2026-157685: wifi: mac80211: use owner vif for AP VLAN station TXQs",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122213-CVE-2026-157685-75cc@gregkh/"
   },
   "812f674638": {
    "added": 1797884275,
@@ -2315,6 +2574,21 @@
    "title": "Thadeu Lima de Souza Cascardo: Restricting device memory usage on Linux 7.3",
    "url": "https://cascardo.eti.br/blog/dmem_cgroup_7.3/"
   },
+  "9d9b4d63b5": {
+   "added": 1797962397,
+   "id": "9d9b4d63b5",
+   "published": 1797948845,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122211-CVE-2026-157678-1fa3@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "xhci_resume() may halt and reset xHC. It then frees all virt devices without holding xhci->lock, before the host is reinitialized and started again.",
+   "title": "CVE-2026-157678: xhci: check for halted host before accessing virt devices in xhci_check_args()",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122211-CVE-2026-157678-1fa3@gregkh/"
+  },
   "9f36b822f8": {
    "added": 1797587940,
    "id": "9f36b822f8",
@@ -2329,6 +2603,21 @@
    "summary": "The BPF verifier has historically worked by tracing every possible path of execution through a program, checking, at each instruction, that various safety properties hold.",
    "title": "Added indirection allows for larger BPF programs",
    "url": "https://lwn.net/Articles/1106537/"
+  },
+  "a1a7516ab6": {
+   "added": 1797962397,
+   "id": "a1a7516ab6",
+   "published": 1797948860,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122204-CVE-2026-157642-a4aa@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "nf_ct_frag6_reasm() resets the transport header to the fragment header, this is confusing the stack in case an IPv6 extension header precedes the fragment header.",
+   "title": "CVE-2026-157642: netfilter: nf_conntrack_reasm: do not set transport header to fragment header",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122204-CVE-2026-157642-a4aa@gregkh/"
   },
   "a31e4fe575": {
    "added": 1797587940,
@@ -2451,6 +2740,21 @@
    "title": "Nftables, named sets, and counting things (some notes)",
    "url": "https://utcc.utoronto.ca/~cks/space/blog/linux/NftablesNamedSetsAndCounters"
   },
+  "adcca428f2": {
+   "added": 1797962397,
+   "id": "adcca428f2",
+   "published": 1797948850,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122212-CVE-2026-157680-ee8f@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "ieee80211_start_ap() applies the MBSSID configuration with ieee80211_set_ap_mbssid_options() before it takes the channel. If ieee80211_link_use_channel() or a later step fails, the error paths restore the beacon interval and the SSID length but leave…",
+   "title": "CVE-2026-157680: wifi: mac80211: clear the MBSSID options when starting an AP fails",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122212-CVE-2026-157680-ee8f@gregkh/"
+  },
   "add1ba4495": {
    "added": 1797587940,
    "id": "add1ba4495",
@@ -2495,6 +2799,21 @@
    "summary": "For those making use of Linux's KSMBD as the in-kernel SMB/CIFS server implementation, in the new year with Linux 7.5 are some rather nice performance optimizations…",
    "title": "KSMBD Brings Some Very Nice Performance Improvements For Linux 7.5",
    "url": "https://www.phoronix.com/news/Linux-7.5-KSMBD"
+  },
+  "b4bc8797cf": {
+   "added": 1797962397,
+   "id": "b4bc8797cf",
+   "published": 1797948885,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122213-CVE-2026-157689-1a43@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "hci_uart_unregister_device() frees the HCI device (hci_free_dev) before cancelling write_work via cancel_work_sync(). If write_work is executing concurrently on another CPU, it can access hu->hdev and write to hdev->stat after the memory has been freed.",
+   "title": "CVE-2026-157689: Bluetooth: hci_serdev: Fix use-after-free in hci_uart_unregister_device()",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122213-CVE-2026-157689-1a43@gregkh/"
   },
   "b64168534d": {
    "added": 1797587940,
@@ -2779,6 +3098,51 @@
    "title": "CVE-2026-146225: KVM: arm64: vgic-its: Add signal checks in scan_its_table()",
    "url": "https://lore.kernel.org/linux-cve-announce/2026121626-CVE-2026-146225-8988@gregkh/"
   },
+  "ca4e99a13e": {
+   "added": 1797962397,
+   "id": "ca4e99a13e",
+   "published": 1797948858,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122212-CVE-2026-157683-80a9@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "With NO_VIRTUAL_MONITOR, ieee80211_set_monitor_channel() applies the channel to the interface of the request. While a monitor is running, nl80211_set_wiphy() can send a request without an interface, and sdata is then invalid.",
+   "title": "CVE-2026-157683: wifi: mac80211: reject a monitor channel without a running interface",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122212-CVE-2026-157683-80a9@gregkh/"
+  },
+  "ca6c8ffb0d": {
+   "added": 1797962397,
+   "id": "ca6c8ffb0d",
+   "published": 1797948848,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122211-CVE-2026-157679-ff37@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "The inode_share and domain_id constraint is validated when a superblock is initialized, but remount replaces the live mount options with a newly parsed option set without rechecking it.",
+   "title": "CVE-2026-157679: erofs: reject turning inode_share on during remount",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122211-CVE-2026-157679-ff37@gregkh/"
+  },
+  "ca8c183645": {
+   "added": 1797962397,
+   "id": "ca8c183645",
+   "published": 1797948838,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122211-CVE-2026-157676-84d9@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "slim_msg_response() releases ctrl->txn_lock right after idr_find() and then uses txn. If the request times out in the meantime, it returns, and txn is no longer valid.",
+   "title": "CVE-2026-157676: slimbus: messaging: hold lock until transaction is completed",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122211-CVE-2026-157676-84d9@gregkh/"
+  },
   "cb65242a12": {
    "added": 1797907385,
    "id": "cb65242a12",
@@ -2824,6 +3188,36 @@
    "title": "Cisco and OpenAI introduce Shirudo",
    "url": "https://isovalent.com/blog/post/cisco-openai-shirudo/"
   },
+  "ce23663d38": {
+   "added": 1797962397,
+   "id": "ce23663d38",
+   "published": 1797948895,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122217-CVE-2026-157693-6f61@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "Commit 9ba31d002f5ff411bc6cb167c319bebd63f6c1fd upstream. RCU Tasks only takes a voluntary context switch, the idle loop, or running in userspace as a quiescent state. An SQPOLL thread that always finds work does none of them.",
+   "title": "CVE-2026-157693: io_uring/sqpoll: report an RCU Tasks quiescent state from the SQPOLL loop",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122217-CVE-2026-157693-6f61@gregkh/"
+  },
+  "ce30b15476": {
+   "added": 1797962397,
+   "id": "ce30b15476",
+   "published": 1797948873,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122203-CVE-2026-157637-bfb4@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "When SYN processing races with shutdown() for a listener transitioning to TCP_CLOSE followed by listen(), skb could be put into the backlog and processed later.",
+   "title": "CVE-2026-157637: tcp: Don't queue skb to listener's backlog.",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122203-CVE-2026-157637-bfb4@gregkh/"
+  },
   "cf5e091199": {
    "added": 1797587940,
    "id": "cf5e091199",
@@ -2838,6 +3232,21 @@
    "summary": "The upcoming Linux 7.5 kernel is set to introduce a Razer PWM PC Fan Controller driver to allow this desktop PC fan controller to be managed under Linux with the typical hardware monitoring (HWMON) Interfaces…",
    "title": "Linux 7.5 Introducing Razer PWM Fan Controller Driver",
    "url": "https://www.phoronix.com/news/Razer-PWM-Fan-Linux-Driver"
+  },
+  "cf79b67fbb": {
+   "added": 1797962397,
+   "id": "cf79b67fbb",
+   "published": 1797948868,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122205-CVE-2026-157645-3e9e@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "As atomic_update hooks of both planes would utilize atomic_disable functions to disable the plane when it's set to invisible (even when technically enabled), the atomic_disable functions need to check whether the plane is really enabled before.",
+   "title": "CVE-2026-157645: drm/verisilicon: check old state CRTC in plane atomic_disable",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122205-CVE-2026-157645-3e9e@gregkh/"
   },
   "d11d4d032d": {
    "added": 1797819466,
@@ -2983,6 +3392,36 @@
    "summary": "In this article, Alex Bennee provides a summary of the history of VirtIO and the areas Linaro is working on for the future. Read the blog to find out more.",
    "title": "Working on VirtIO",
    "url": "https://www.linaro.org/blog/working-on-virtio/"
+  },
+  "dadeb50776": {
+   "added": 1797962397,
+   "id": "dadeb50776",
+   "published": 1797948898,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122217-CVE-2026-157692-6336@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "Commit b24e8943f90105a06677ab3c187ee8f93a4f2183 upstream. When a registered buffer is backed by huge pages, the pages of each folio are coalesced into a single bvec, with the offset into the first folio and the length of each folio stored in bv_offset and…",
+   "title": "CVE-2026-157692: io_uring/rsrc: don't coalesce folios that don't fit in a bvec",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122217-CVE-2026-157692-6336@gregkh/"
+  },
+  "dbd2401fdf": {
+   "added": 1797962397,
+   "id": "dbd2401fdf",
+   "published": 1797945895,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Power-Management"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "The many power management related updates have been merged for the in-development Linux 7.5 kernel with new hardware support, ACPI CPPC driver seeing the boost most enabled by default, support for the OSPM Nominal Performance Register of the ACPI 6.6 spec…",
+   "title": "Linux 7.5 Power Management Enables CPPC Boost By Default, OSPM Nominal Perf Reg",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Power-Management"
   },
   "de14386269": {
    "added": 1797587940,
@@ -3159,6 +3598,21 @@
    "title": "Unkernel: Real Linux kernel, compiled to WebAssembly",
    "url": "https://unkernel.dev/"
   },
+  "eb76449001": {
+   "added": 1797962397,
+   "id": "eb76449001",
+   "published": 1797948883,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122213-CVE-2026-157688-71a4@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "The qcomtee_cb_params_to_args() walks the argument array QTEE asked for and indexes the parameter array the supplicant supplied, but it never looks at num_params.",
+   "title": "CVE-2026-157688: tee: qcomtee: user: check the parameter count from the supplicant",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122213-CVE-2026-157688-71a4@gregkh/"
+  },
   "edccdb2647": {
    "added": 1797587940,
    "id": "edccdb2647",
@@ -3173,6 +3627,21 @@
    "summary": "Do not blindly trust the vINTID field coming from KVM, and reject anything that is out of the boundaries that the hardware ITS is configured to support. These LPIs can still be injected as purely virtual interrupt.",
    "title": "CVE-2026-146226: irqchip/gic-v4: Contain VMAPTI vINTID to the expected boundaries",
    "url": "https://lore.kernel.org/linux-cve-announce/2026121626-CVE-2026-146226-35e2@gregkh/"
+  },
+  "ee3bb3c687": {
+   "added": 1797962397,
+   "id": "ee3bb3c687",
+   "published": 1797948870,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122205-CVE-2026-157646-e449@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "vs_primary_plane_atomic_disable() calls regmap_set_bits() on VSDC_FB_CONFIG_EX_FB_EN instead of regmap_clear_bits(), so disabling the primary plane on DC8200-family hardware actually leaves the framebuffer enable bit instead of clearing it.",
+   "title": "CVE-2026-157646: drm/verisilicon: fix DC8200 primary plane disable clearing FB_EN",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122205-CVE-2026-157646-e449@gregkh/"
   },
   "f1ebca3be7": {
    "added": 1797587940,
@@ -3322,6 +3791,21 @@
    "summary": "$ cargo install sashiko $ sashiko init set the LLM key $ cd linux && sashiko review HEAD^5..HEAD\" That's the quote from Linus later in the thread said: \"Right now you need to *know* to do this.",
    "title": "Want to review your Linux kernel patches with a local LLM and sashiko? That's \"really easy now",
    "url": "https://lore.kernel.org/all/7ia47bjg141n.fsf@castle.c.googlers.com/"
+  },
+  "fe4a947ef4": {
+   "added": 1797962397,
+   "id": "fe4a947ef4",
+   "published": 1797948893,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122212-CVE-2026-157684-55ba@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "With NO_VIRTUAL_MONITOR, ieee80211_reconfig() adds running monitors to the driver on resume, but __ieee80211_suspend() does not remove them. Each resume without WoWLAN thus adds an interface that the driver already has.",
+   "title": "CVE-2026-157684: wifi: mac80211: remove real monitors from the driver on suspend",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122212-CVE-2026-157684-55ba@gregkh/"
   },
   "fe9b729627": {
    "added": 1797587940,
