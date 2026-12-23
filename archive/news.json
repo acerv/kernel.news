@@ -1,8 +1,8 @@
 {
  "cache": {
   "9to5linux": {
-   "etag": "W/\"114d332942a2457313236791a64ee886-gzip\"",
-   "modified": "Tue, 22 Dec 2026 18:59:56 GMT",
+   "etag": "W/\"a7fd2801724f649c9c62d2017ef10a7b-gzip\"",
+   "modified": "Wed, 23 Dec 2026 16:41:48 GMT",
    "url": "https://9to5linux.com/feed"
   },
   "asahi": {
@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b2b4b81-29957\"",
-   "modified": "Wed, 23 Dec 2026 04:18:09 GMT",
+   "etag": "\"6b2bf3dd-29957\"",
+   "modified": "Wed, 23 Dec 2026 16:16:29 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -62,7 +62,7 @@
   },
   "kernelorg": {
    "etag": null,
-   "modified": "Tue, 22 Dec 2026 14:18:50 GMT",
+   "modified": "Wed, 23 Dec 2026 10:10:17 GMT",
    "url": "https://www.kernel.org/releases.json"
   },
   "linaro": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Wed, 23 Dec 2026 07:39:44 GMT",
+   "modified": "Wed, 23 Dec 2026 19:01:58 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnry45itxqtc-cqh\"",
-   "modified": "Wed, 23 Dec 2026 07:49:16 GMT",
+   "etag": "\"dnscfa0nqavt-cqh\"",
+   "modified": "Wed, 23 Dec 2026 19:02:03 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"de6429aac87d288a21c26364829579e4d75ddef3e6d5a2e04bf6476b6376361b\"",
+   "etag": "\"40ad77eb698aaad91b9dc38a3a09202edd9dbd9990f0360fbfbfd83eae7e7022\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"2eee3d7c9eed4e9dd31e1b88b1489762a74c37775fca95bfd115aace136e6dfa\"",
+   "etag": "\"1adc186dcbe68d7a44918fddfa309347e3bcded36696fafacf04bbd438fadcaa\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,35 +102,35 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Wed, 23 Dec 2026 07:49:25 GMT",
+   "modified": "Wed, 23 Dec 2026 19:05:20 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"58d8b-66347a992df95\"",
-   "modified": "Wed, 23 Dec 2026 07:01:39 GMT",
+   "etag": "\"58d8b-66351b8409978\"",
+   "modified": "Wed, 23 Dec 2026 19:01:35 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"111954-663460047c9ea\"",
-   "modified": "Wed, 23 Dec 2026 05:02:43 GMT",
+   "etag": "\"111954-663500f2d9275\"",
+   "modified": "Wed, 23 Dec 2026 17:02:43 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
-   "etag": "\"6b0b4c69-d1026\"",
-   "modified": "Sat, 28 Nov 2026 21:49:29 GMT",
+   "etag": "\"6b0b4c6a-d1026\"",
+   "modified": "Sat, 28 Nov 2026 21:49:30 GMT",
    "url": "https://a13xp0p0v.github.io/feed.xml"
   }
  },
  "cves": {
-  "7.4": 3695
+  "7.4": 3696
  },
- "fetched": 1798012198,
+ "fetched": 1798052738,
  "status": {
   "longterm": [
    {
-    "released": 1797783739,
-    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.70",
-    "version": "6.18.70"
+    "released": 1798019023,
+    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.71",
+    "version": "6.18.71"
    },
    {
     "released": 1797684376,
@@ -172,9 +172,9 @@
   },
   "stable": [
    {
-    "released": 1797684724,
-    "url": "https://cdn.kernel.org/pub/linux/kernel/v7.x/ChangeLog-7.3.10",
-    "version": "7.3.10"
+    "released": 1798019153,
+    "url": "https://cdn.kernel.org/pub/linux/kernel/v7.x/ChangeLog-7.3.11",
+    "version": "7.3.11"
    }
   ]
  },
@@ -574,6 +574,21 @@
    "summary": "At nearly 42 million lines, Linux 7.4 is the largest merge in the kernel’s history.",
    "title": "Linux 7.4 is \"Much Healthier\" Thanks to AI",
    "url": "http://www.linux-magazine.com/Online/News/Linux-7.4-is-Much-Healthier-Thanks-to-AI"
+  },
+  "20e3006a3b": {
+   "added": 1798052738,
+   "id": "20e3006a3b",
+   "published": 1798020016,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122347-CVE-2026-157697-cf07@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "A missing permission check for system.* xattrs can let a task copy up files that it doesn't own, and change xattrs that the upper fs reserves for the owner.",
+   "title": "CVE-2026-157697: ovl: check ownership before changing system.* xattrs",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122347-CVE-2026-157697-cf07@gregkh/"
   },
   "2277740d96": {
    "added": 1797962397,
@@ -1412,6 +1427,21 @@
    "title": "CVE-2026-146235: RISC-V: KVM: Flush TLBs *before* dropping mmu_lock, e.g. when yielding",
    "url": "https://lore.kernel.org/linux-cve-announce/2026121628-CVE-2026-146235-3db0@gregkh/"
   },
+  "523024acdf": {
+   "added": 1798052738,
+   "id": "523024acdf",
+   "published": 1798046655,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Networking"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "There are many exciting wired and wireless networking improvements that have been merged for the in-development Linux 7.5 kernel…",
+   "title": "Linux 7.5 Networking Merges Initial Infrastructure For QUIC, More WiFi 8",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Networking"
+  },
   "5320ea4809": {
    "added": 1797884275,
    "id": "5320ea4809",
@@ -2021,6 +2051,21 @@
    "title": "CachyOS Squeezing More Performance Out Of Its Linux 7.4 Kernel",
    "url": "https://www.phoronix.com/news/CachyOS-More-LInux-7.4-Perf"
   },
+  "78725483a4": {
+   "added": 1798052738,
+   "id": "78725483a4",
+   "published": 1798041315,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-MGLRU-FG"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Adding to the assortment of exciting performance optimizations to be found in the Linux 7.5 kernel is the latest work around MGLRU... Multi-Gen LRU Frequency Guided Promotion: MGLRU-FG.",
+   "title": "MGLRU-FG Makes It Into Linux 7.5 For Some Very Nice Performance Gains",
+   "url": "https://www.phoronix.com/news/Linux-7.5-MGLRU-FG"
+  },
   "799e834be6": {
    "added": 1797840627,
    "id": "799e834be6",
@@ -2282,6 +2327,21 @@
    "title": "The e850-96 now runs KernelCI jobs from a Linaro Automation Appliance",
    "url": "https://www.linaro.org/blog/the-e850-96-now-runs-kernelci-jobs-from-a-linaro-automation-appliance/"
   },
+  "8429af5e78": {
+   "added": 1798052738,
+   "id": "8429af5e78",
+   "published": 1798029742,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-IOMMU"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Standing out among the assortment of different IOMMU driver changes for Linux 7.5 is a core IOMMU patch to address an NVMe throughput drop observed in non-strict mode that is present since Linux 7.3.",
+   "title": "Linux 7.5 IOMMU Fixes A Big NVMe Throughput Regression Since Linux 7.3",
+   "url": "https://www.phoronix.com/news/Linux-7.5-IOMMU"
+  },
   "84a6b9ab60": {
    "added": 1797791592,
    "id": "84a6b9ab60",
@@ -2472,6 +2532,21 @@
    "title": "CVE-2026-146240: drm/amdgpu: clear the entire mapping when partially unmapping",
    "url": "https://lore.kernel.org/linux-cve-announce/2026121629-CVE-2026-146240-0181@gregkh/"
   },
+  "956dc1af42": {
+   "added": 1798052738,
+   "id": "956dc1af42",
+   "published": 1798023300,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Rust"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "The core Rust changes have been merged for the Linux 7.5 kernel that include the introduction of a new \"RXArray\" module…",
+   "title": "Linux 7.5 Introduces RXArray Module As Part Of New Rust Code",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Rust"
+  },
   "957d538d9c": {
    "added": 1797587940,
    "id": "957d538d9c",
@@ -2649,6 +2724,26 @@
    "title": "CVE-2026-157678: xhci: check for halted host before accessing virt devices in xhci_check_args()",
    "url": "https://lore.kernel.org/linux-cve-announce/2026122211-CVE-2026-157678-1fa3@gregkh/"
   },
+  "9e04e1301e": {
+   "added": 1798052738,
+   "id": "9e04e1301e",
+   "published": 1798019023,
+   "refs": [
+    [
+     "kernel.org",
+     "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.71"
+    ],
+    [
+     "Announcement",
+     "https://lore.kernel.org/lkml/?q=s%3A%22Linux%206.18.71%22"
+    ]
+   ],
+   "source": "kernel-org",
+   "summary": "Longterm maintenance update for the 6.18 series.",
+   "title": "Linux 6.18.71",
+   "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.71",
+   "version": "6.18.71"
+  },
   "9f36b822f8": {
    "added": 1797587940,
    "id": "9f36b822f8",
@@ -2780,6 +2875,21 @@
    "topic": "releases",
    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.12.122",
    "version": "6.12.122"
+  },
+  "ad174d29b0": {
+   "added": 1798052738,
+   "id": "ad174d29b0",
+   "published": 1798024118,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-LUO"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "The Kernel HandOver \"KHO\" and Live Update Orchestrator \"LUO\" improvements have been merged for the Linux 7.5 kernel for that Google-led approach to live kernel updating with Kexec and avoiding the need to reboot the system.",
+   "title": "Linux Live Update Orchestrator Now Supports Preserving PCI Devices Across Kernel Updates",
+   "url": "https://www.phoronix.com/news/Linux-7.5-LUO"
   },
   "ad24c3a2a3": {
    "added": 1797635061,
@@ -3098,6 +3208,21 @@
    "title": "Intel Contributes Linear Address Space Separation \"LASS\" Support To KVM",
    "url": "https://www.phoronix.com/news/Intel-LASS-KVM-Virtualization"
   },
+  "c199fc8600": {
+   "added": 1798052738,
+   "id": "c199fc8600",
+   "published": 1798022502,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-HWMON"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "The hardware monitoring \"HWMON\" subsystem changes were merged this week for the in-development Linux 7.5 kernel. There are new drivers and expanded hardware sensor support coming with this 2027 kernel…",
+   "title": "MSI Mystic Light Driver, Razer Fan Driver & Other New Sensor Support In Linux 7.5",
+   "url": "https://www.phoronix.com/news/Linux-7.5-HWMON"
+  },
   "c1ff7821d9": {
    "added": 1797884275,
    "id": "c1ff7821d9",
@@ -3262,6 +3387,21 @@
    "summary": "While safe Rust code is designed to completely prevent the possibility of data races at compile-time thanks to its design with borrowing rules, traits, and enforced sync primitives, in practice for Rust code within the Linux kernel it's not completely…",
    "title": "Linux 7.5 KCSAN To Help Detect Data Races In The Rust Kernel Code",
    "url": "https://www.phoronix.com/news/Linux-7.5-KCSAN-Rust"
+  },
+  "cc825a684e": {
+   "added": 1798052738,
+   "id": "cc825a684e",
+   "published": 1798034513,
+   "refs": [
+    [
+     "LWN.net",
+     "https://lwn.net/Articles/1115828/"
+    ]
+   ],
+   "source": "lwn-net",
+   "summary": "Greg Kroah-Hartman has announced the release of the 7.3.11 and 6.18.71 stable kernels. Each contains a number of important fixes throughout the tree. Users are encouraged to upgrade.",
+   "title": "Two stable kernels to spread holiday cheer",
+   "url": "https://lwn.net/Articles/1115828/"
   },
   "cca0158a75": {
    "added": 1797587940,
@@ -3512,6 +3652,26 @@
    "summary": "Commit b24e8943f90105a06677ab3c187ee8f93a4f2183 upstream. When a registered buffer is backed by huge pages, the pages of each folio are coalesced into a single bvec, with the offset into the first folio and the length of each folio stored in bv_offset and…",
    "title": "CVE-2026-157692: io_uring/rsrc: don't coalesce folios that don't fit in a bvec",
    "url": "https://lore.kernel.org/linux-cve-announce/2026122217-CVE-2026-157692-6336@gregkh/"
+  },
+  "db9e12108b": {
+   "added": 1798052738,
+   "id": "db9e12108b",
+   "published": 1798019153,
+   "refs": [
+    [
+     "kernel.org",
+     "https://cdn.kernel.org/pub/linux/kernel/v7.x/ChangeLog-7.3.11"
+    ],
+    [
+     "Announcement",
+     "https://lore.kernel.org/lkml/?q=s%3A%22Linux%207.3.11%22"
+    ]
+   ],
+   "source": "kernel-org",
+   "summary": "Stable maintenance update for the 7.3 series.",
+   "title": "Linux 7.3.11",
+   "url": "https://cdn.kernel.org/pub/linux/kernel/v7.x/ChangeLog-7.3.11",
+   "version": "7.3.11"
   },
   "dbd2401fdf": {
    "added": 1797962397,
@@ -3813,6 +3973,21 @@
    "summary": "",
    "title": "Several Linux kernel vulnerabilities accidentally posted to public mailing list",
    "url": "https://www.phoronix.com/news/LKML-New-Trend-Vulnerabilities"
+  },
+  "f551e3809f": {
+   "added": 1798052738,
+   "id": "f551e3809f",
+   "published": 1798032628,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/HDMI-2.1-FRL-Rockchip"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "After years of the HDMI Forum rejecting HDMI 2.1 open-source driver implementations, earlier this year was the big surprise of HDMI 2.1 FRL patches for the AMDGPU driver. Now with the recently released Linux 7.4 kernel AMDGPU HDMI 2.1 is on by default.",
+   "title": "HDMI 2.1 FRL Open-Source Patches Posted For Rockchip RK3576 and RK3588 SoCs",
+   "url": "https://www.phoronix.com/news/HDMI-2.1-FRL-Rockchip"
   },
   "f560224cfb": {
    "added": 1797587940,
