@@ -752,15 +752,19 @@
             `<small>${index ? `in ${escapeHTML(cve.cycle)}` : "CVEs fixed"}</small></a>`,
         )
         .join("");
-    const releaseHTML = (release) =>
+    const releaseHTML = (release, note = "") =>
       `<a class="rel${release.eol ? " eol" : ""}" href="${safeURL(release.url)}"${attributes}` +
       `${release.eol ? ' data-tip="End of life"' : ""}>` +
       `<b>${escapeHTML(release.version)}</b>` +
-      `<small>${escapeHTML(shortDate.format(new Date(release.released * 1000)))}</small></a>` +
+      `<small>${escapeHTML(shortDate.format(new Date(release.released * 1000)))}` +
+      `${note ? ` · ${escapeHTML(note)}` : ""}</small></a>` +
       (release.cves ? cvesHTML(release.cves) : "");
-    const releasesHTML = (releases) => releases.map(releaseHTML).join("");
+    const releasesHTML = (releases) => releases.map((release) => releaseHTML(release)).join("");
 
-    let rows = `<dt>mainline</dt><dd class="lead">${releaseHTML(status.mainline)}</dd>`;
+    // A final release stays the mainline version until the next rc1 is tagged.
+    const mergeWindow = /^\d+\.\d+$/.test(status.mainline.version);
+    const mainlineHTML = releaseHTML(status.mainline, mergeWindow ? "merge window open" : "");
+    let rows = `<dt>mainline</dt><dd class="lead">${mainlineHTML}</dd>`;
     if ((status.stable || []).length)
       rows += `<dt>stable</dt><dd>${releasesHTML(status.stable)}</dd>`;
     if ((status.longterm || []).length)
