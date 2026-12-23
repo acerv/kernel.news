@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b2adab5-29957\"",
-   "modified": "Tue, 22 Dec 2026 20:16:53 GMT",
+   "etag": "\"6b2b4b81-29957\"",
+   "modified": "Wed, 23 Dec 2026 04:18:09 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Tue, 22 Dec 2026 22:56:20 GMT",
+   "modified": "Wed, 23 Dec 2026 07:39:44 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnrn50y9d6et-cqh\"",
-   "modified": "Tue, 22 Dec 2026 23:13:12 GMT",
+   "etag": "\"dnry45itxqtc-cqh\"",
+   "modified": "Wed, 23 Dec 2026 07:49:16 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"3f577ed34ca27c5c64d3037bdf708c7d94c1ef745c88d742031e69942495e8df\"",
+   "etag": "\"de6429aac87d288a21c26364829579e4d75ddef3e6d5a2e04bf6476b6376361b\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"81505db6721f727fca860df717e7acb2b29427edf863542fcb6921cc61f1a4a5\"",
+   "etag": "\"2eee3d7c9eed4e9dd31e1b88b1489762a74c37775fca95bfd115aace136e6dfa\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,17 +102,17 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Tue, 22 Dec 2026 23:14:43 GMT",
+   "modified": "Wed, 23 Dec 2026 07:49:25 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"58d8b-66340f3795d50\"",
-   "modified": "Tue, 22 Dec 2026 23:01:14 GMT",
+   "etag": "\"58d8b-66347a992df95\"",
+   "modified": "Wed, 23 Dec 2026 07:01:39 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"111954-66340f8f576de\"",
-   "modified": "Tue, 22 Dec 2026 23:02:46 GMT",
+   "etag": "\"111954-663460047c9ea\"",
+   "modified": "Wed, 23 Dec 2026 05:02:43 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
@@ -122,9 +122,9 @@
   }
  },
  "cves": {
-  "7.4": 3692
+  "7.4": 3695
  },
- "fetched": 1797981308,
+ "fetched": 1798012198,
  "status": {
   "longterm": [
    {
@@ -923,6 +923,21 @@
    "url": "https://cdn.kernel.org/pub/linux/kernel/v5.x/ChangeLog-5.15.227",
    "version": "5.15.227"
   },
+  "31a4c311d0": {
+   "added": 1798012198,
+   "id": "31a4c311d0",
+   "published": 1798005366,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122357-CVE-2026-157694-9108@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "Once get_old_pud() is fixed to accept PUD leaves, unmap_mapping_range() can clear a leaf between the lookup and the move. Holding mmap_lock in write mode does not prevent this.",
+   "title": "CVE-2026-157694: mm/mremap: recheck PUDs under the page table lock",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122357-CVE-2026-157694-9108@gregkh/"
+  },
   "31dd8edaf3": {
    "added": 1797587940,
    "id": "31dd8edaf3",
@@ -1541,6 +1556,21 @@
    "title": "Snapdragon X2 Linux Seeing Significant Performance Gains With Upcoming Kernel Patches",
    "url": "https://www.phoronix.com/review/snapdragon-x2-linux-next"
   },
+  "58359c487f": {
+   "added": 1798012198,
+   "id": "58359c487f",
+   "published": 1798005363,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122300-CVE-2026-157696-bdb6@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "move_huge_pud() reads the old PUD and clears it in separate operations. Hardware accessed or dirty updates between those operations can be lost when the saved entry is installed at the new address.",
+   "title": "CVE-2026-157696: mm/mremap: use pudp_huge_get_and_clear() when moving huge PUDs",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122300-CVE-2026-157696-bdb6@gregkh/"
+  },
   "58dcb193be": {
    "added": 1797587940,
    "id": "58dcb193be",
@@ -1690,6 +1720,21 @@
    "summary": "CVE-2026-143469 has now been rejected and is no longer a valid CVE.",
    "title": "REJECTED: CVE-2026-143469: mm/shmem: don't drop a folio whose swap write failed",
    "url": "https://lore.kernel.org/linux-cve-announce/2026122114-REJECTED-95f6@gregkh/"
+  },
+  "65403201f5": {
+   "added": 1798012198,
+   "id": "65403201f5",
+   "published": 1797989578,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Scheduler-Win"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "The Linux scheduler updates were merged already for the Linux 7.5 holiday merge window. For those deploying at least AMD EPYC servers and making use of Cache Aware Scheduling, this next kernel version has the potential of delivering some additional…",
+   "title": "AMD EPYC Squeezing More Performance With Linux 7.5 Scheduler Update",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Scheduler-Win"
   },
   "65e087b86d": {
    "added": 1797635061,
@@ -3512,6 +3557,21 @@
    "summary": "With CONFIG_NVME_TARGET and CONFIG_NVME_TARGET_TCP enabled and a listening TCP target port configured by an administrator via configfs, nvmet_tcp_alloc_queue() calls nvmet_tcp_alloc_cmd(queue, &queue->connect) on accept before any socket read.",
    "title": "CVE-2026-146213: nvmet-tcp: reserve connect header digest and align PDUs",
    "url": "https://lore.kernel.org/linux-cve-announce/2026121624-CVE-2026-146213-b14d@gregkh/"
+  },
+  "e35b63b393": {
+   "added": 1798012198,
+   "id": "e35b63b393",
+   "published": 1798005361,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122300-CVE-2026-157695-6854@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "pud_none_or_clear_bad() only really works on page tables. PUD leaves confuse the check and make us clear the page table entry and print a warning.",
+   "title": "CVE-2026-157695: mm/mremap: fix moving PUD leaves",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122300-CVE-2026-157695-6854@gregkh/"
   },
   "e390c80c65": {
    "added": 1797587940,
