@@ -1,8 +1,8 @@
 {
  "cache": {
   "9to5linux": {
-   "etag": "W/\"a7fd2801724f649c9c62d2017ef10a7b-gzip\"",
-   "modified": "Wed, 23 Dec 2026 16:41:48 GMT",
+   "etag": "W/\"5dd611d9bfce9cf020af6020a018ceaf-gzip\"",
+   "modified": "Thu, 24 Dec 2026 20:37:50 GMT",
    "url": "https://9to5linux.com/feed"
   },
   "asahi": {
@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b2d0d71-29957\"",
-   "modified": "Thu, 24 Dec 2026 12:17:53 GMT",
+   "etag": "\"6b2d7da1-29957\"",
+   "modified": "Thu, 24 Dec 2026 20:16:33 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Thu, 24 Dec 2026 14:47:15 GMT",
+   "modified": "Thu, 24 Dec 2026 20:28:39 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnt1psp40lpg-crp\"",
-   "modified": "Thu, 24 Dec 2026 14:51:15 GMT",
+   "etag": "\"dnt95l3pfzvk-crp\"",
+   "modified": "Thu, 24 Dec 2026 20:41:00 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"ea7c892345679f39b225e3210a3b3b9beeedc6e98a2387f4adc70ba192b6fa85\"",
+   "etag": "\"3dab3ee0f0c0db8962d4733f709cfa6ce1637163ae62dadeaaa9edbe0413a09c\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"d3fedd10042b9bff137a0c982b0bace5d14ba7815e34c4e780f4ffb8a3d48ae5\"",
+   "etag": "\"a52986f36ad4640ffc95f7b1859c317bfda3f75f19001687fe203fbf9cb06093\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,17 +102,17 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Thu, 24 Dec 2026 14:53:54 GMT",
+   "modified": "Thu, 24 Dec 2026 20:41:21 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"58d8b-66361a527f8c6\"",
-   "modified": "Thu, 24 Dec 2026 14:01:34 GMT",
+   "etag": "\"58d8b-66366ab664d6f\"",
+   "modified": "Thu, 24 Dec 2026 20:01:13 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"10d0c5-66361a946e660\"",
-   "modified": "Thu, 24 Dec 2026 14:02:43 GMT",
+   "etag": "\"10d0c5-66366b0c5fe0c\"",
+   "modified": "Thu, 24 Dec 2026 20:02:43 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
@@ -122,14 +122,14 @@
   },
   "thehackernews": {
    "etag": null,
-   "modified": "Thu, 24 Dec 2026 14:27:34 GMT",
+   "modified": "Thu, 24 Dec 2026 20:33:53 GMT",
    "url": "https://feeds.feedburner.com/TheHackersNews"
   }
  },
  "cves": {
   "7.4": 3696
  },
- "fetched": 1798124049,
+ "fetched": 1798144908,
  "status": {
   "longterm": [
    {
@@ -1950,6 +1950,21 @@
    "title": "Some 7.4 kernel development statistics",
    "url": "https://lwn.net/Articles/1114209/"
   },
+  "6d2578cc8d": {
+   "added": 1798144908,
+   "id": "6d2578cc8d",
+   "published": 1798139531,
+   "refs": [
+    [
+     "9to5Linux",
+     "https://9to5linux.com/kali-linux-2026-4-is-out-with-linux-kernel-7-2-gnome-51-and-new-tools"
+    ]
+   ],
+   "source": "9to5linux",
+   "summary": "Kali Linux 2026.4 ethical hacking and penetration testing distribution is now available for download with Linux kernel 7.2, new tools, Kali NetHunter updates, and more.",
+   "title": "Kali Linux 2026.4 Is Out with Linux Kernel 7.2, GNOME 51, and New Tools",
+   "url": "https://9to5linux.com/kali-linux-2026-4-is-out-with-linux-kernel-7-2-gnome-51-and-new-tools"
+  },
   "6d765ab908": {
    "added": 1797849875,
    "id": "6d765ab908",
@@ -2783,6 +2798,21 @@
    "title": "Linux Kernel 7.4 Officially Released, This Is What’s New",
    "url": "https://9to5linux.com/linux-kernel-7-4-officially-released-this-is-whats-new"
   },
+  "9ad34a3735": {
+   "added": 1798144908,
+   "id": "9ad34a3735",
+   "published": 1798137679,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-CRC"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "The CRC updates merged for Linux 7.5 bring some new ARM and ARM64 performance optimizations…",
+   "title": "New ARM/ARM64 CRC Optimizations Merged For Linux 7.5",
+   "url": "https://www.phoronix.com/news/Linux-7.5-CRC"
+  },
   "9be4df463d": {
    "added": 1797587940,
    "id": "9be4df463d",
@@ -3217,6 +3247,21 @@
    "summary": "In this blog we talk about the challenges of abstracting Virtio. Read the blog to find out more.",
    "title": "The Challenges of Abstracting Virtio",
    "url": "https://www.linaro.org/blog/the-challenges-of-abstracting-virtio/"
+  },
+  "bc998f0589": {
+   "added": 1798144908,
+   "id": "bc998f0589",
+   "published": 1798125495,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/review/cachyos-december-2026"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Arch Linux based CachyOS this week rolled out its new Linux 7.4 based kernel that in addition to re-basing against the newest upstream kernel version now has a new AutoFDO profile, added in the MGLRU-FG patches, EEVDF optimizations, and other improvements to…",
+   "title": "CachyOS Ending 2026 With Some Performance Improvements, Some Regressions",
+   "url": "https://www.phoronix.com/review/cachyos-december-2026"
   },
   "bc9ef95749": {
    "added": 1797587940,
