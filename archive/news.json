@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b2bf3dd-29957\"",
-   "modified": "Wed, 23 Dec 2026 16:16:29 GMT",
+   "etag": "\"6b2c9d07-29957\"",
+   "modified": "Thu, 24 Dec 2026 04:18:15 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Wed, 23 Dec 2026 19:01:58 GMT",
+   "modified": "Thu, 24 Dec 2026 06:04:38 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnscfa0nqavt-cqh\"",
-   "modified": "Wed, 23 Dec 2026 19:02:03 GMT",
+   "etag": "\"dnsqtrwz5x4y-crp\"",
+   "modified": "Thu, 24 Dec 2026 06:19:15 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"40ad77eb698aaad91b9dc38a3a09202edd9dbd9990f0360fbfbfd83eae7e7022\"",
+   "etag": "\"77235997a4e51ba05dcc53a3f384eae732dc46695160fc99bee06bb26c033d99\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"1adc186dcbe68d7a44918fddfa309347e3bcded36696fafacf04bbd438fadcaa\"",
+   "etag": "\"eed8a5bd5c59e86c99d541051e10dbe597caa216a9742883ff98baf644fb858c\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,17 +102,17 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Wed, 23 Dec 2026 19:05:20 GMT",
+   "modified": "Thu, 24 Dec 2026 06:19:13 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"58d8b-66351b8409978\"",
-   "modified": "Wed, 23 Dec 2026 19:01:35 GMT",
+   "etag": "\"58d8b-6635aef45da66\"",
+   "modified": "Thu, 24 Dec 2026 06:01:12 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"111954-663500f2d9275\"",
-   "modified": "Wed, 23 Dec 2026 17:02:43 GMT",
+   "etag": "\"111954-6635a1e30cdcd\"",
+   "modified": "Thu, 24 Dec 2026 05:02:44 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
@@ -124,7 +124,7 @@
  "cves": {
   "7.4": 3696
  },
- "fetched": 1798052738,
+ "fetched": 1798093165,
  "status": {
   "longterm": [
    {
@@ -612,7 +612,6 @@
   "228bfc225d": {
    "added": 1797588238,
    "id": "228bfc225d",
-   "paywalled": 1,
    "published": 1797001475,
    "refs": [
     [
@@ -836,7 +835,6 @@
   "2db04f5fd8": {
    "added": 1797587940,
    "id": "2db04f5fd8",
-   "paywalled": 1,
    "published": 1796915825,
    "refs": [
     [
@@ -1475,7 +1473,6 @@
   "542d272ee5": {
    "added": 1797587940,
    "id": "542d272ee5",
-   "paywalled": 1,
    "published": 1797346244,
    "refs": [
     [
@@ -3253,6 +3250,21 @@
    "title": "Dave Airlie: not waking up the GPU - nouveau",
    "url": "https://airlied.blogspot.com/2026/12/not-waking-up-gpu-nouveau.html"
   },
+  "c3d053c9ef": {
+   "added": 1798093165,
+   "id": "c3d053c9ef",
+   "published": 1798076602,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-SoC"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Merged to Linux 7.5 Git was a very large update to the SoC tree -- including the many ARM and RISC-V Device Trees. This Linux 7.5 merge was about 50% larger than what hit the SoC tree just for the Linux 7.4 cycle! Plus 54k lines removed of old ARM code...",
+   "title": "Linux 7.5 Drops Most ARM32 Board Files, Adds Apple M4 Pro/Max + M5 & Qualcomm Maili",
+   "url": "https://www.phoronix.com/news/Linux-7.5-SoC"
+  },
   "c5af3b6cba": {
    "added": 1797587940,
    "id": "c5af3b6cba",
@@ -3653,6 +3665,25 @@
    "title": "CVE-2026-157692: io_uring/rsrc: don't coalesce folios that don't fit in a bvec",
    "url": "https://lore.kernel.org/linux-cve-announce/2026122217-CVE-2026-157692-6336@gregkh/"
   },
+  "db7b71b0e6": {
+   "added": 1798093165,
+   "id": "db7b71b0e6",
+   "published": 1798062656,
+   "refs": [
+    [
+     "arstechnica.com",
+     "https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/"
+    ],
+    [
+     "Lobsters",
+     "https://lobste.rs/s/v6qqea/8_year_old_linux_kernel_flaw_gives"
+    ]
+   ],
+   "source": "lobsters",
+   "summary": "",
+   "title": "An 8-year-old Linux kernel flaw gives attackers root access",
+   "url": "https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/"
+  },
   "db9e12108b": {
    "added": 1798052738,
    "id": "db9e12108b",
@@ -3938,21 +3969,6 @@
    "title": "CVE-2026-146238: KVM: x86/mmu: Flush TLBs if child SPTE is zapped when splitting a huge SPTE",
    "url": "https://lore.kernel.org/linux-cve-announce/2026121629-CVE-2026-146238-8ff8@gregkh/"
   },
-  "f249bd3834": {
-   "added": 1797635061,
-   "id": "f249bd3834",
-   "published": 1794182400,
-   "refs": [
-    [
-     "Planet Igalia",
-     "https://mfo.dev.br/posts/2026-11-09-page_owner-part-3-filtering-and-optimizing-output/"
-    ]
-   ],
-   "source": "planet-igalia",
-   "summary": "This blog post is part of a series about the page_owner debug feature in the Linux memory management subsystem, related to the talk Linux page_owner: memory profiling at page granularity with stack traces presented at FOSForums 2026.",
-   "title": "Mauricio Faria de Oliveira: page_owner Part 3: filtering (and optimizing!) output",
-   "url": "https://mfo.dev.br/posts/2026-11-09-page_owner-part-3-filtering-and-optimizing-output/"
-  },
   "f390391ca4": {
    "added": 1797587940,
    "comments": 90,
@@ -3973,6 +3989,21 @@
    "summary": "",
    "title": "Several Linux kernel vulnerabilities accidentally posted to public mailing list",
    "url": "https://www.phoronix.com/news/LKML-New-Trend-Vulnerabilities"
+  },
+  "f3b4c8200f": {
+   "added": 1798093165,
+   "id": "f3b4c8200f",
+   "published": 1798063368,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Non-MM"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "The non-MM changes were merged this week for the Linux 7.5 kernel and it brought a new CONFIG_KALLSYMS_LINEINFO option for making kernel stack traces more straight-away useful with being able to easily include the source file and line number in them, in a low…",
+   "title": "Linux 7.5 Makes Kernel Stack Traces More Straight-Away Useful With New Option",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Non-MM"
   },
   "f551e3809f": {
    "added": 1798052738,
