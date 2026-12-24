@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b2c9d07-29957\"",
-   "modified": "Thu, 24 Dec 2026 04:18:15 GMT",
+   "etag": "\"6b2cd4ec-29957\"",
+   "modified": "Thu, 24 Dec 2026 08:16:44 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Thu, 24 Dec 2026 06:04:38 GMT",
+   "modified": "Thu, 24 Dec 2026 08:25:09 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnsqtrwz5x4y-crp\"",
-   "modified": "Thu, 24 Dec 2026 06:19:15 GMT",
+   "etag": "W/\"e54bb5fc57fe43945b7526a63fb11e19\"",
+   "modified": null,
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -102,29 +102,34 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Thu, 24 Dec 2026 06:19:13 GMT",
+   "modified": "Thu, 24 Dec 2026 08:25:30 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"58d8b-6635aef45da66\"",
-   "modified": "Thu, 24 Dec 2026 06:01:12 GMT",
+   "etag": "\"58d8b-6635c9e36f320\"",
+   "modified": "Thu, 24 Dec 2026 08:01:42 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"111954-6635a1e30cdcd\"",
-   "modified": "Thu, 24 Dec 2026 05:02:44 GMT",
+   "etag": "\"111954-6635ca1dc82f9\"",
+   "modified": "Thu, 24 Dec 2026 08:02:43 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
-   "etag": "\"6b0b4c6a-d1026\"",
-   "modified": "Sat, 28 Nov 2026 21:49:30 GMT",
+   "etag": "\"6b0b4c69-d1026\"",
+   "modified": "Sat, 28 Nov 2026 21:49:29 GMT",
    "url": "https://a13xp0p0v.github.io/feed.xml"
+  },
+  "thehackernews": {
+   "etag": null,
+   "modified": "Thu, 24 Dec 2026 07:53:02 GMT",
+   "url": "https://feeds.feedburner.com/TheHackersNews"
   }
  },
  "cves": {
   "7.4": 3696
  },
- "fetched": 1798093165,
+ "fetched": 1798100772,
  "status": {
   "longterm": [
    {
@@ -1254,6 +1259,21 @@
    "summary": "Reload the MMU (which is a nop if the MMU doesn't need to be reloaded) on every attempt to pre-fault a guest page, i.e. when the page fault path signals that the caller should retry.",
    "title": "CVE-2026-157691: KVM: x86/mmu: Reload MMU on *every* page pre-fault attempt/iteration",
    "url": "https://lore.kernel.org/linux-cve-announce/2026122214-CVE-2026-157691-bea0@gregkh/"
+  },
+  "48f3d41ad1": {
+   "added": 1798100772,
+   "id": "48f3d41ad1",
+   "published": 1797665034,
+   "refs": [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html"
+    ]
+   ],
+   "source": "the-hacker-news",
+   "summary": "A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project Zero researcher Jann Horn published yesterday.",
+   "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
+   "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html"
   },
   "492f09b7c3": {
    "added": 1797587940,
@@ -2443,6 +2463,21 @@
    "summary": "",
    "title": "21-year-old Linux kernel flaw enables firewall bypass via crafted IPv6 packets",
    "url": "https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/"
+  },
+  "8f660e3970": {
+   "added": 1798100772,
+   "id": "8f660e3970",
+   "published": 1798028208,
+   "refs": [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html"
+    ]
+   ],
+   "source": "the-hacker-news",
+   "summary": "The Linux kernel project announced 548 CVEs in a single day yesterday, 71% more than in the previous two weeks combined. Among them is a 14-year-old flaw in the TUN network driver that allows an unprivileged local user to read kernel memory on systems that…",
+   "title": "548 Linux Kernel CVEs Land in One Day, Led by 14-Year-Old Local Kernel Memory Read Vulnerability",
+   "url": "https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html"
   },
   "8f93bd8cb1": {
    "added": 1797587940,
