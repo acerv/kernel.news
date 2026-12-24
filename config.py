@@ -31,6 +31,7 @@ TYPES = [
 #   nomatch: what to do with an entry that scores zero: "drop" (default) or "filtered"
 #   topic:   topic to fall back to when no topic keyword matches
 #   drop:    title patterns that are never wanted from this source
+#   require: pattern that the title or summary must match to be considered
 #   deep:    the summaries are good enough to select a story on their own (otherwise the
 #            title has to say something about the kernel too)
 # --------------------------------------------------------------------------
@@ -82,6 +83,15 @@ SOURCES = [
         "home": "https://www.linux-magazine.com/",
         "url": "https://www.linux-magazine.com/rss/feed/lmi_news",
         "type": "press",
+    },
+    {
+        "id": "thehackernews",
+        "name": "The Hacker News",
+        "home": "https://thehackernews.com/",
+        "url": "https://feeds.feedburner.com/TheHackersNews",
+        "type": "press",
+        "topic": "security",
+        "require": r"\bLinux\b",
     },
     {
         "id": "gregkh",

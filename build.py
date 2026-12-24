@@ -970,6 +970,11 @@ def rate(story: dict, source: dict, major: int) -> int | None:
     :param major: the major version of the current mainline kernel
     :return: DONT_MISS, SELECTED or FILTERED; None when the story is not wanted
     """
+    require = source.get("require")
+    if require and not re.search(
+        require, f"{story['title']} {story.get('summary', '')}", re.IGNORECASE
+    ):
+        return None
     mode = source.get("rate", "keywords")
     if mode == "selected":
         rating = SELECTED

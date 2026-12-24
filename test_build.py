@@ -219,6 +219,23 @@ class Sorting(unittest.TestCase):
             with self.subTest(title):
                 self.assertIsNone(classified(title))
 
+    def test_source_require(self) -> None:
+        """
+        A general security source keeps Linux kernel stories and drops other platforms.
+        """
+        story = classified(
+            "Google Finds New Way to Trigger Critical Linux Kernel Flaw",
+            "the-hacker-news",
+        )
+        assert story is not None
+        self.assertEqual(story["rating"], build.DONT_MISS)
+        for title in (
+            "Apple Patches iPhone Zero-Day Vulnerability",
+            "Microsoft Patches Windows Kernel Zero-Day",
+        ):
+            with self.subTest(title):
+                self.assertIsNone(classified(title, "the-hacker-news"))
+
     def test_votes(self) -> None:
         """
         Many votes on Hacker News make a kernel story one not to miss.
