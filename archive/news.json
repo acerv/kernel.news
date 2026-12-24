@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b2cd4ec-29957\"",
-   "modified": "Thu, 24 Dec 2026 08:16:44 GMT",
+   "etag": "\"6b2d0d71-29957\"",
+   "modified": "Thu, 24 Dec 2026 12:17:53 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Thu, 24 Dec 2026 08:25:09 GMT",
+   "modified": "Thu, 24 Dec 2026 14:47:15 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "W/\"e54bb5fc57fe43945b7526a63fb11e19\"",
-   "modified": null,
+   "etag": "\"dnt1psp40lpg-crp\"",
+   "modified": "Thu, 24 Dec 2026 14:51:15 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"77235997a4e51ba05dcc53a3f384eae732dc46695160fc99bee06bb26c033d99\"",
+   "etag": "\"ea7c892345679f39b225e3210a3b3b9beeedc6e98a2387f4adc70ba192b6fa85\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"eed8a5bd5c59e86c99d541051e10dbe597caa216a9742883ff98baf644fb858c\"",
+   "etag": "\"d3fedd10042b9bff137a0c982b0bace5d14ba7815e34c4e780f4ffb8a3d48ae5\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,17 +102,17 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Thu, 24 Dec 2026 08:25:30 GMT",
+   "modified": "Thu, 24 Dec 2026 14:53:54 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"58d8b-6635c9e36f320\"",
-   "modified": "Thu, 24 Dec 2026 08:01:42 GMT",
+   "etag": "\"58d8b-66361a527f8c6\"",
+   "modified": "Thu, 24 Dec 2026 14:01:34 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"111954-6635ca1dc82f9\"",
-   "modified": "Thu, 24 Dec 2026 08:02:43 GMT",
+   "etag": "\"10d0c5-66361a946e660\"",
+   "modified": "Thu, 24 Dec 2026 14:02:43 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
@@ -122,14 +122,14 @@
   },
   "thehackernews": {
    "etag": null,
-   "modified": "Thu, 24 Dec 2026 07:53:02 GMT",
+   "modified": "Thu, 24 Dec 2026 14:27:34 GMT",
    "url": "https://feeds.feedburner.com/TheHackersNews"
   }
  },
  "cves": {
   "7.4": 3696
  },
- "fetched": 1798100772,
+ "fetched": 1798124049,
  "status": {
   "longterm": [
    {
@@ -286,6 +286,21 @@
    "summary": "Verify the target pCPU is valid before sending an IPI to trigger CPU=>CPU posted IRQ processing, as TDX invalidates vcpu->cpu when disassociating a pCPU from a vCPU.",
    "title": "CVE-2026-146228: KVM: VMX: Ensure pCPU is valid before sending IPI to deliver posted IRQ",
    "url": "https://lore.kernel.org/linux-cve-announce/2026121627-CVE-2026-146228-61de@gregkh/"
+  },
+  "05eb4d3afc": {
+   "added": 1798124049,
+   "id": "05eb4d3afc",
+   "published": 1798120236,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-File-Dedupe"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Merged earlier this week as part of the VFS improvements for Linux 7.5 is a new flag for the FIDEDUPERANGE ioctl used by user-space file deduplication tools…",
+   "title": "Linux 7.5 Lands Improvement For File Deduplication Tools",
+   "url": "https://www.phoronix.com/news/Linux-7.5-File-Dedupe"
   },
   "0611e3977c": {
    "added": 1797587940,
@@ -545,6 +560,22 @@
    "summary": "Santa Torvalds has given the gift of rest to the Linux kernel developers by telling them to send in their pull requests and close up shop.",
    "title": "Linus Torvalds Informs Kernel Devs to Stop Coding Over Christmas",
    "url": "http://www.linux-magazine.com/Online/News/Linus-Torvalds-Informs-Kernel-Devs-to-Stop-Coding-Over-Christmas"
+  },
+  "1f4cd13fae": {
+   "added": 1798124049,
+   "id": "1f4cd13fae",
+   "paywalled": 1,
+   "published": 1798122362,
+   "refs": [
+    [
+     "LWN.net",
+     "https://lwn.net/Articles/1115624/"
+    ]
+   ],
+   "source": "lwn-net",
+   "summary": "In the 7.4 kernel release announcement, Linus Torvalds said, with regard to the next development cycle: \"I've got about a hundred pull requests already pending in my mailbox, but I'll be merging them randomly\".",
+   "title": "The beginning of the 7.5 merge window",
+   "url": "https://lwn.net/Articles/1115624/"
   },
   "1f5b9293b2": {
    "added": 1797635349,
@@ -1355,6 +1386,21 @@
    "title": "Is Linus Torvalds Vibe Coding?",
    "url": "http://www.linux-magazine.com/Online/News/Is-Linus-Torvalds-Vibe-Coding"
   },
+  "4ca055fcfa": {
+   "added": 1798124049,
+   "id": "4ca055fcfa",
+   "published": 1798109461,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-Power-Liquid-Detection"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "It turns out there are USB-C battery chargers available that have the ability to detect liquid or moisture on the USB-C port. The Linux kernel hasn't had a standardized way of dealing with liquid detection reporting for power supplies but that has now changed…",
+   "title": "Linux 7.5 Power Supply Code Introduces Liquid Detection",
+   "url": "https://www.phoronix.com/news/Linux-Power-Liquid-Detection"
+  },
   "4cebc1d0d6": {
    "added": 1797962397,
    "id": "4cebc1d0d6",
@@ -1632,6 +1678,21 @@
    "summary": "The fifth instalment chronicling Cloudflare’s journey with eBPF, looking at the deployment mechanics and operational safeguards required to run eBPF safely in production.",
    "title": "Cloudflare’s eBPF Replatforming Part 5: Tips for Operating eBPF at Scale",
    "url": "https://ebpf.io/blog/cloudflare-replatforming-5"
+  },
+  "5addf8265b": {
+   "added": 1798124049,
+   "id": "5addf8265b",
+   "published": 1798110777,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-SPI"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "In addition to making Dynamic Debug faster and an option to make kernel stack traces always more useful, the in-development Linux 7.5 kernel is adding another debugging improvement in now supporting dumping data to SPI memory during kernel panics…",
+   "title": "Linux 7.5 Adds Ability To Dump Data To SPI Memory During Kernel Panic",
+   "url": "https://www.phoronix.com/news/Linux-7.5-SPI"
   },
   "5c51b13871": {
    "added": 1797587940,
@@ -1984,6 +2045,21 @@
    "summary": "Appearing last month was NVDRIVER as an AI generated, reverse-engineered open-source driver for NVIDIA GPUs on Linux. While there is already the upstream Nouveau open-source kernel driver reverse engineered for about the past two decades, the in-development…",
    "title": "Benchmarking The AI+Rust Created NVDRIVER Against Nouveau vs. NVIDIA R620 Linux GPU Drivers",
    "url": "https://www.phoronix.com/review/nvdriver-benchmarks"
+  },
+  "73c6331fd9": {
+   "added": 1798124049,
+   "id": "73c6331fd9",
+   "published": 1798117439,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Mediated-vGPU-Driver-No"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Sent to the mailing list this week was a request for comments on introducing a mediated vGPU driver for NVIDIA GPUs with the GPU System Processor (GSP), meaning any NVIDIA Turing or later graphics card.",
+   "title": "Mediated vGPU Driver For NVIDIA GSP-Based GPUs Rejected For The Linux Kernel",
+   "url": "https://www.phoronix.com/news/Mediated-vGPU-Driver-No"
   },
   "752941e764": {
    "added": 1797587940,
@@ -2373,6 +2449,21 @@
    "summary": "Greg Kroah-Hartman has announced the release of the 6.18.70 stable kernel update. This update reverts two commits that were found to cause problems with ping. Affected users should upgrade.",
    "title": "Stable kernel for Sunday with one fix",
    "url": "https://lwn.net/Articles/1115194/"
+  },
+  "8637c760af": {
+   "added": 1798124049,
+   "id": "8637c760af",
+   "published": 1798102045,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122457-REJECTED-e8d4@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "CVE-2026-89996 has now been rejected and is no longer a valid CVE.",
+   "title": "REJECTED: CVE-2026-89996: dma-buf: dma-heap: don't publish fd before copy_to_user() succeeds",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122457-REJECTED-e8d4@gregkh/"
   },
   "86b87978f4": {
    "added": 1797692537,
