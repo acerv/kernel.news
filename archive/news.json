@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b2e265b-29957\"",
-   "modified": "Fri, 25 Dec 2026 08:16:27 GMT",
+   "etag": "\"6b2e96e6-29957\"",
+   "modified": "Fri, 25 Dec 2026 16:16:38 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -56,7 +56,7 @@
    "url": "https://kernelci.org/feed/"
   },
   "kernellogger": {
-   "etag": "W/\"9f88c98c21a78ba20765e2e22adf8c4b\"",
+   "etag": "W/\"0b4c177026117fea23fd1d0024bf22ea\"",
    "modified": null,
    "url": "https://hachyderm.io/@kernellogger.rss"
   },
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Fri, 25 Dec 2026 08:51:43 GMT",
+   "modified": "Fri, 25 Dec 2026 16:34:07 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dntp050flbl5-cre\"",
-   "modified": "Fri, 25 Dec 2026 09:06:11 GMT",
+   "etag": "\"dntyl5ea0vzr-csd\"",
+   "modified": "Fri, 25 Dec 2026 16:36:47 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"5b3538fb17e60fe73ce9a40bcc83d09aff6907534b77ddb724c094b35139dfcc\"",
+   "etag": "\"9e2618534791fd7b2fc6d5f5e8d0aef5e932c15dfef3ff6e531dbed3431e52ee\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"f8fdb015f3daf16be4ad71a78c5928ac391531106e17cd9a6e799af9725fa974\"",
+   "etag": "\"ee64eb59bbbc15988286d43d08c6111dfc85cba93ddcd7cf940adc3f81cf96bf\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,34 +102,34 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Fri, 25 Dec 2026 09:08:17 GMT",
+   "modified": "Fri, 25 Dec 2026 16:39:56 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"5969d-663719284e5a6\"",
-   "modified": "Fri, 25 Dec 2026 09:01:40 GMT",
+   "etag": "\"5969d-66377708f9d72\"",
+   "modified": "Fri, 25 Dec 2026 16:01:40 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"10d0c5-66370bfb2215e\"",
-   "modified": "Fri, 25 Dec 2026 08:02:43 GMT",
+   "etag": "\"10d0c5-66375c72af242\"",
+   "modified": "Fri, 25 Dec 2026 14:02:44 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
-   "etag": "\"6b0b4c69-d1026\"",
-   "modified": "Sat, 28 Nov 2026 21:49:29 GMT",
+   "etag": "\"6b0b4c6a-d1026\"",
+   "modified": "Sat, 28 Nov 2026 21:49:30 GMT",
    "url": "https://a13xp0p0v.github.io/feed.xml"
   },
   "thehackernews": {
    "etag": null,
-   "modified": "Fri, 25 Dec 2026 09:04:34 GMT",
+   "modified": "Fri, 25 Dec 2026 15:39:34 GMT",
    "url": "https://feeds.feedburner.com/TheHackersNews"
   }
  },
  "cves": {
   "7.4": 3696
  },
- "fetched": 1798189729,
+ "fetched": 1798216798,
  "status": {
   "longterm": [
    {
@@ -471,6 +471,21 @@
    "title": "CVE-2026-157641: net/mlx5: Enter error state on surprise removal",
    "url": "https://lore.kernel.org/linux-cve-announce/2026122204-CVE-2026-157641-02fc@gregkh/"
   },
+  "176dc123a4": {
+   "added": 1798216798,
+   "id": "176dc123a4",
+   "published": 1798205340,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Intel-TDX"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "The software modules for Intel Trust Domain Extensions (TDX) have grown too large with more features being tacked on that the original Linux ABI for them is no longer compatible with future releases.",
+   "title": "Linux 7.5 Adapts To Intel TDX Modules Growing Too Large",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Intel-TDX"
+  },
   "17b6121d61": {
    "added": 1797587940,
    "id": "17b6121d61",
@@ -785,6 +800,21 @@
    "title": "Progress Report: Linux 7.3",
    "url": "https://asahilinux.org/2026/11/progress-report-7-3/"
   },
+  "2907c64d69": {
+   "added": 1798216798,
+   "id": "2907c64d69",
+   "published": 1798212480,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/review/bcachefs-openzfs-2026"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Following the recent Bcachefs 1.40 benchmarks of that new Bcachefs file-system version rewritten entirely in Rust compared to Bcachefs 1.39, I then tested other up-to-date Linux file-system options including fellow out-of-tree file-system OpenZFS 2.4.5.",
+   "title": "OpenZFS 2.4 vs. Bcachefs 1.40 vs. Linux 7.4's EXT4 / F2FS / Btrfs / XFS Benchmarks",
+   "url": "https://www.phoronix.com/review/bcachefs-openzfs-2026"
+  },
   "2ad6c7876e": {
    "added": 1797718608,
    "id": "2ad6c7876e",
@@ -1081,6 +1111,25 @@
    "title": "Nouveau Patches Aim To Avoid Unnecessarily Waking NVIDIA Laptop GPUs So Often",
    "url": "https://www.phoronix.com/news/Nouveau-Reduce-Multi-GPU-Wake"
   },
+  "3a341f8bd7": {
+   "added": 1798216798,
+   "id": "3a341f8bd7",
+   "published": 1798204403,
+   "refs": [
+    [
+     "lists.gnu.org",
+     "https://lists.gnu.org/archive/html/info-gnu/2026-12/msg00009.html"
+    ],
+    [
+     "Kernel Logger",
+     "https://hachyderm.io/@kernellogger/117847123794724757"
+    ]
+   ],
+   "source": "kernel-logger",
+   "summary": "Some highlights: \" Performance improvements include: cat with small files avoids large kernel allocations cut -c is 10x faster with UTF-8 tee is up to 1.6x faster throughput wc -m is 14x faster with ASCII, and 7x faster with UTF-8 Functionality changes…",
+   "title": "coreutils 9.13 is out",
+   "url": "https://lists.gnu.org/archive/html/info-gnu/2026-12/msg00009.html"
+  },
   "3a36011b7a": {
    "added": 1797692537,
    "id": "3a36011b7a",
@@ -1335,6 +1384,21 @@
    "summary": "During ITS table restore (KVM_DEV_ARM_ITS_RESTORE_TABLES), vgic_its_restore_ite() validates only that the restored interrupt ID satisfies `lpi_id >= VGIC_MIN_LPI` (8192) and fails to validate the upper bound against max_lpis_propbaser(propbaser).",
    "title": "CVE-2026-146227: KVM: arm64: vgic-its: Bound PINTID during ITE table restore",
    "url": "https://lore.kernel.org/linux-cve-announce/2026121627-CVE-2026-146227-6df1@gregkh/"
+  },
+  "4a57fae55d": {
+   "added": 1798216798,
+   "id": "4a57fae55d",
+   "published": 1798204080,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-RISC-V"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "The RISC-V changes for Linux 7.5 finally make it easy to see if your system/CPU supports the RVA23 profile or future RISC-V profiles…",
+   "title": "Linux 7.5 Finally Makes It Easy To Check RISC-V RVA23 Support",
+   "url": "https://www.phoronix.com/news/Linux-7.5-RISC-V"
   },
   "4b175b2769": {
    "added": 1797692537,
