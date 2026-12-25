@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b2e96e6-29957\"",
-   "modified": "Fri, 25 Dec 2026 16:16:38 GMT",
+   "etag": "\"6b2ecf1c-29957\"",
+   "modified": "Fri, 25 Dec 2026 20:16:28 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Fri, 25 Dec 2026 16:34:07 GMT",
+   "modified": "Fri, 25 Dec 2026 21:55:42 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dntyl5ea0vzr-csd\"",
-   "modified": "Fri, 25 Dec 2026 16:36:47 GMT",
+   "etag": "W/\"99eb10394f3cc08fa606baaf86447d22\"",
+   "modified": null,
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"9e2618534791fd7b2fc6d5f5e8d0aef5e932c15dfef3ff6e531dbed3431e52ee\"",
+   "etag": "\"7c29fbc88f70a3aeaca4abefcb883cf8782bfb24520493a3b794b8f0816a2e06\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"ee64eb59bbbc15988286d43d08c6111dfc85cba93ddcd7cf940adc3f81cf96bf\"",
+   "etag": "\"e503eba70aff19e609faf68a692a940ee9a272326f0ee06f3c43dc656784af46\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,34 +102,34 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Fri, 25 Dec 2026 16:39:56 GMT",
+   "modified": "Fri, 25 Dec 2026 21:58:20 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"5969d-66377708f9d72\"",
-   "modified": "Fri, 25 Dec 2026 16:01:40 GMT",
+   "etag": "\"5969d-6637b9faa92a2\"",
+   "modified": "Fri, 25 Dec 2026 21:01:11 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"10d0c5-66375c72af242\"",
-   "modified": "Fri, 25 Dec 2026 14:02:44 GMT",
+   "etag": "\"10d0c5-6637acea99ded\"",
+   "modified": "Fri, 25 Dec 2026 20:02:44 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
-   "etag": "\"6b0b4c6a-d1026\"",
-   "modified": "Sat, 28 Nov 2026 21:49:30 GMT",
+   "etag": "\"6b0b4c69-d1026\"",
+   "modified": "Sat, 28 Nov 2026 21:49:29 GMT",
    "url": "https://a13xp0p0v.github.io/feed.xml"
   },
   "thehackernews": {
    "etag": null,
-   "modified": "Fri, 25 Dec 2026 15:39:34 GMT",
+   "modified": "Fri, 25 Dec 2026 20:51:51 GMT",
    "url": "https://feeds.feedburner.com/TheHackersNews"
   }
  },
  "cves": {
   "7.4": 3696
  },
- "fetched": 1798216798,
+ "fetched": 1798235910,
  "status": {
   "longterm": [
    {
@@ -3983,6 +3983,21 @@
    "summary": "With CONFIG_NVME_TARGET and CONFIG_NVME_TARGET_TCP enabled and a listening TCP target port configured by an administrator via configfs, nvmet_tcp_alloc_queue() calls nvmet_tcp_alloc_cmd(queue, &queue->connect) on accept before any socket read.",
    "title": "CVE-2026-146213: nvmet-tcp: reserve connect header digest and align PDUs",
    "url": "https://lore.kernel.org/linux-cve-announce/2026121624-CVE-2026-146213-b14d@gregkh/"
+  },
+  "e12793ad43": {
+   "added": 1798235910,
+   "id": "e12793ad43",
+   "published": 1798223751,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/AMD-Guest-ESMTP-Linux-7.5"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "The past few months has seen AMD Linux engineers working on supporting Enhanced SMT Protection \"ESMTP\" for SEV-SNP running virtual machines. For Linux 7.5, the guest VM support for ESMTP is now in place…",
+   "title": "AMD Enhanced SMT Protection For Guest VMs Now Present In Linux 7.5",
+   "url": "https://www.phoronix.com/news/AMD-Guest-ESMTP-Linux-7.5"
   },
   "e35b63b393": {
    "added": 1798012198,
