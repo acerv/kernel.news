@@ -1,8 +1,8 @@
 {
  "cache": {
   "9to5linux": {
-   "etag": "W/\"5dd611d9bfce9cf020af6020a018ceaf-gzip\"",
-   "modified": "Thu, 24 Dec 2026 20:37:50 GMT",
+   "etag": "W/\"61ed09209928a6c9646c8ed5b6fe7851-gzip\"",
+   "modified": "Fri, 25 Dec 2026 07:44:56 GMT",
    "url": "https://9to5linux.com/feed"
   },
   "asahi": {
@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b2d7da1-29957\"",
-   "modified": "Thu, 24 Dec 2026 20:16:33 GMT",
+   "etag": "\"6b2e265b-29957\"",
+   "modified": "Fri, 25 Dec 2026 08:16:27 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Thu, 24 Dec 2026 20:28:39 GMT",
+   "modified": "Fri, 25 Dec 2026 08:51:43 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnt95l3pfzvk-crp\"",
-   "modified": "Thu, 24 Dec 2026 20:41:00 GMT",
+   "etag": "\"dntp050flbl5-cre\"",
+   "modified": "Fri, 25 Dec 2026 09:06:11 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"3dab3ee0f0c0db8962d4733f709cfa6ce1637163ae62dadeaaa9edbe0413a09c\"",
+   "etag": "\"5b3538fb17e60fe73ce9a40bcc83d09aff6907534b77ddb724c094b35139dfcc\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"a52986f36ad4640ffc95f7b1859c317bfda3f75f19001687fe203fbf9cb06093\"",
+   "etag": "\"f8fdb015f3daf16be4ad71a78c5928ac391531106e17cd9a6e799af9725fa974\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,17 +102,17 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Thu, 24 Dec 2026 20:41:21 GMT",
+   "modified": "Fri, 25 Dec 2026 09:08:17 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"58d8b-66366ab664d6f\"",
-   "modified": "Thu, 24 Dec 2026 20:01:13 GMT",
+   "etag": "\"5969d-663719284e5a6\"",
+   "modified": "Fri, 25 Dec 2026 09:01:40 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"10d0c5-66366b0c5fe0c\"",
-   "modified": "Thu, 24 Dec 2026 20:02:43 GMT",
+   "etag": "\"10d0c5-66370bfb2215e\"",
+   "modified": "Fri, 25 Dec 2026 08:02:43 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
@@ -122,14 +122,14 @@
   },
   "thehackernews": {
    "etag": null,
-   "modified": "Thu, 24 Dec 2026 20:33:53 GMT",
+   "modified": "Fri, 25 Dec 2026 09:04:34 GMT",
    "url": "https://feeds.feedburner.com/TheHackersNews"
   }
  },
  "cves": {
   "7.4": 3696
  },
- "fetched": 1798144908,
+ "fetched": 1798189729,
  "status": {
   "longterm": [
    {
@@ -2076,6 +2076,21 @@
    "title": "Mediated vGPU Driver For NVIDIA GSP-Based GPUs Rejected For The Linux Kernel",
    "url": "https://www.phoronix.com/news/Mediated-vGPU-Driver-No"
   },
+  "751bdd8a0b": {
+   "added": 1798189729,
+   "id": "751bdd8a0b",
+   "published": 1798151785,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-x86-mm"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "There are only a few patches from the x86/mm Git branch that were submitted for the ongoing Linux 7.5 but there is one that stands out for performance reasons…",
+   "title": "67 Lines Of Code Deleted In Linux 7.5 Helps Performance For AMD Zen 4 & Older",
+   "url": "https://www.phoronix.com/news/Linux-7.5-x86-mm"
+  },
   "752941e764": {
    "added": 1797587940,
    "id": "752941e764",
@@ -2514,21 +2529,6 @@
    "title": "Linux 7.3.10",
    "url": "https://cdn.kernel.org/pub/linux/kernel/v7.x/ChangeLog-7.3.10",
    "version": "7.3.10"
-  },
-  "8d6d30a27b": {
-   "added": 1797587940,
-   "id": "8d6d30a27b",
-   "published": 1794300858,
-   "refs": [
-    [
-     "Bootlin",
-     "https://bootlin.com/blog/sbom-cve-check-1-4-0-released/"
-    ]
-   ],
-   "source": "bootlin",
-   "summary": "sbom-cve-check is a lightweight, standalone tool that analyzes a Software Bill of Materials (SBOM) against public vulnerability databases and reports which software components are affected by known vulnerabilities.",
-   "title": "sbom-cve-check 1.4.0 released",
-   "url": "https://bootlin.com/blog/sbom-cve-check-1-4-0-released/"
   },
   "8eb4ec3b1b": {
    "added": 1797635349,
@@ -4239,6 +4239,21 @@
    "summary": "x25_make_new() creates the socket that accept() returns by copying fields from the listening socket, but it never clones the listening socket's LSM security state -- there is no security_sk_clone(osk, sk).",
    "title": "CVE-2026-146210: net/x25: inherit the listening socket's security label on accept",
    "url": "https://lore.kernel.org/linux-cve-announce/2026121623-CVE-2026-146210-e9f5@gregkh/"
+  },
+  "fb0020e822": {
+   "added": 1798189729,
+   "id": "fb0020e822",
+   "published": 1798155225,
+   "refs": [
+    [
+     "Kernel Planet",
+     "https://codon.org.uk/~mjg59/blog/p/anacron-was-backdoored-what-now/"
+    ]
+   ],
+   "source": "kernel-planet",
+   "summary": "Anacron got backdoored and nobody noticed for about a year. In this case the effective upstream for Anacron is also the Debian maintainer, but also the backdoor was embedded sufficiently weirdly that maintainer review wouldn’t obviously have flagged it.",
+   "title": "Matthew Garrett: Anacron was backdoored, what now",
+   "url": "https://codon.org.uk/~mjg59/blog/p/anacron-was-backdoored-what-now/"
   },
   "fb6d53a177": {
    "added": 1797587940,
