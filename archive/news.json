@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b2ecf1c-29957\"",
-   "modified": "Fri, 25 Dec 2026 20:16:28 GMT",
+   "etag": "\"6b2f77e2-29957\"",
+   "modified": "Sat, 26 Dec 2026 08:16:34 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Fri, 25 Dec 2026 21:55:42 GMT",
+   "modified": "Sat, 26 Dec 2026 09:59:38 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "W/\"99eb10394f3cc08fa606baaf86447d22\"",
-   "modified": null,
+   "etag": "\"dnul2co2mev6-cs2\"",
+   "modified": "Sat, 26 Dec 2026 10:13:40 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,7 +86,7 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"7c29fbc88f70a3aeaca4abefcb883cf8782bfb24520493a3b794b8f0816a2e06\"",
+   "etag": "\"c2d88fd8a08f025995f571914860f343e8d841bcde68127253074be5d48dad94\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
@@ -102,17 +102,17 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Fri, 25 Dec 2026 21:58:20 GMT",
+   "modified": "Sat, 26 Dec 2026 10:14:15 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"5969d-6637b9faa92a2\"",
-   "modified": "Fri, 25 Dec 2026 21:01:11 GMT",
+   "etag": "\"5969d-6638685219ebf\"",
+   "modified": "Sat, 26 Dec 2026 10:01:10 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"10d0c5-6637acea99ded\"",
-   "modified": "Fri, 25 Dec 2026 20:02:44 GMT",
+   "etag": "\"10d0c5-66384dd7a8160\"",
+   "modified": "Sat, 26 Dec 2026 08:02:42 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
@@ -122,14 +122,14 @@
   },
   "thehackernews": {
    "etag": null,
-   "modified": "Fri, 25 Dec 2026 20:51:51 GMT",
+   "modified": "Sat, 26 Dec 2026 09:37:19 GMT",
    "url": "https://feeds.feedburner.com/TheHackersNews"
   }
  },
  "cves": {
   "7.4": 3696
  },
- "fetched": 1798235910,
+ "fetched": 1798280057,
  "status": {
   "longterm": [
    {
@@ -3005,6 +3005,21 @@
    "summary": "The existing code sets interrupt moderation defaults to 0 usec and 0 completions, which may cause CQ starvation of our NIC HW, and TX time out error like: mana 7870:00:00.0 ens1: NETDEV WATCHDOG: CPU: 14: transmit queue 4 timed out 63434 ms To fix, change the…",
    "title": "CVE-2026-146207: net: mana: Set 1 usec / 1 comp as default and minimum interrupt moderation",
    "url": "https://lore.kernel.org/linux-cve-announce/2026121623-CVE-2026-146207-4f38@gregkh/"
+  },
+  "a416238f06": {
+   "added": 1798280057,
+   "id": "a416238f06",
+   "published": 1798249116,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Sound"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "The Linux sound subsystem changes were merged this week for the ongoing v7.5 kernel. As with recent kernel versions, the sound subsystem continues seeing a lot of code churn as a result of 2026's AI/LLM activity…",
+   "title": "Linux 7.5 Hears A Lot Of Sound Driver Activity From AI/LLMs",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Sound"
   },
   "a67da8221b": {
    "added": 1797773398,
