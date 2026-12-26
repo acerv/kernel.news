@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b2f77e2-29957\"",
-   "modified": "Sat, 26 Dec 2026 08:16:34 GMT",
+   "etag": "\"6b2fe85a-29957\"",
+   "modified": "Sat, 26 Dec 2026 16:16:26 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Sat, 26 Dec 2026 09:59:38 GMT",
+   "modified": "Sat, 26 Dec 2026 16:20:40 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnul2co2mev6-cs2\"",
-   "modified": "Sat, 26 Dec 2026 10:13:40 GMT",
+   "etag": "\"dnut0riuycyp-cq7\"",
+   "modified": "Sat, 26 Dec 2026 16:27:44 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"c2d88fd8a08f025995f571914860f343e8d841bcde68127253074be5d48dad94\"",
+   "etag": "\"f4fc2d30b895ca5c20b32550e3bead39fcdf7e03202ba0c1986df4a8addbd210\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"e503eba70aff19e609faf68a692a940ee9a272326f0ee06f3c43dc656784af46\"",
+   "etag": "\"5ef8a100a2a67fbfb126ee7092b9b8d46d51e3efc129741a005fdb78b4dfd8f4\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,17 +102,17 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Sat, 26 Dec 2026 10:14:15 GMT",
+   "modified": "Sat, 26 Dec 2026 16:28:42 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"5969d-6638685219ebf\"",
-   "modified": "Sat, 26 Dec 2026 10:01:10 GMT",
+   "etag": "\"5969d-6638b8f788b29\"",
+   "modified": "Sat, 26 Dec 2026 16:01:58 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"10d0c5-66384dd7a8160\"",
-   "modified": "Sat, 26 Dec 2026 08:02:42 GMT",
+   "etag": "\"10d0c5-66389e4fb5af9\"",
+   "modified": "Sat, 26 Dec 2026 14:02:43 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
@@ -122,14 +122,14 @@
   },
   "thehackernews": {
    "etag": null,
-   "modified": "Sat, 26 Dec 2026 09:37:19 GMT",
+   "modified": "Sat, 26 Dec 2026 15:35:42 GMT",
    "url": "https://feeds.feedburner.com/TheHackersNews"
   }
  },
  "cves": {
   "7.4": 3696
  },
- "fetched": 1798280057,
+ "fetched": 1798302560,
  "status": {
   "longterm": [
    {
@@ -332,6 +332,21 @@
    "title": "Linux 7.3 was the record holder when it comes to commits per release",
    "url": "https://hachyderm.io/@kernellogger/117529657736713865"
   },
+  "07dc7ff0cc": {
+   "added": 1798302560,
+   "id": "07dc7ff0cc",
+   "published": 1798291011,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Crypto"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "The cryptographic subsystem updates and libcrypto code bring some nice performance improvements in Linux 7.5 for modern Intel and AMD CPUs with the latest ISA capabilities…",
+   "title": "Linux 7.5 Crypto Improvements For Modern Intel & AMD CPUs",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Crypto"
+  },
   "080757efe7": {
    "added": 1797587940,
    "id": "080757efe7",
@@ -346,6 +361,21 @@
    "summary": "Immediately flush TLBs if a flush is pending after unmapping a GFN range, *before* returning to the caller, if the overall unmap operation may block, i.e. if a *future* call to kvm_unmap_gfn_range() may yield and drop mmu_lock.",
    "title": "CVE-2026-146232: KVM: x86/mmu: Flush TLBs in kvm_unmap_gfn_range() if the unmap may block/yield",
    "url": "https://lore.kernel.org/linux-cve-announce/2026121628-CVE-2026-146232-0f50@gregkh/"
+  },
+  "081fbcbca4": {
+   "added": 1798302560,
+   "id": "081fbcbca4",
+   "published": 1798282851,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Driver-Core"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Merged this week for Linux 7.5 were new restrictions on using the \"driver_override\" functionality to make it opt-in per driver following an earlier attempt of tainting the kernel when using the driver_override functionality.",
+   "title": "Linux 7.5 Merges Driver Override Restrictions, Torvalds: \"I'm Just A Monkey On Crack\"",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Driver-Core"
   },
   "0c9f65ab3b": {
    "added": 1797718608,
@@ -3514,6 +3544,21 @@
    "summary": "Merged to Linux 7.5 Git was a very large update to the SoC tree -- including the many ARM and RISC-V Device Trees. This Linux 7.5 merge was about 50% larger than what hit the SoC tree just for the Linux 7.4 cycle! Plus 54k lines removed of old ARM code...",
    "title": "Linux 7.5 Drops Most ARM32 Board Files, Adds Apple M4 Pro/Max + M5 & Qualcomm Maili",
    "url": "https://www.phoronix.com/news/Linux-7.5-SoC"
+  },
+  "c4c4c0e6e0": {
+   "added": 1798302560,
+   "id": "c4c4c0e6e0",
+   "published": 1798283755,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-HID"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "The HID subsystem changes were merged this week for Linux 7.5 and bring keyboard fixes, new drawing tablet support, and also more driver work around wireless headsets to provide for battery reporting and connection status under Linux…",
+   "title": "Linux 7.5 Introduces New Drivers For Logitech & HP HyperX Headsets",
+   "url": "https://www.phoronix.com/news/Linux-7.5-HID"
   },
   "c5af3b6cba": {
    "added": 1797587940,
