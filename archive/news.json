@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b3058d9-29957\"",
-   "modified": "Sun, 27 Dec 2026 00:16:25 GMT",
+   "etag": "\"6b30916c-29957\"",
+   "modified": "Sun, 27 Dec 2026 04:17:48 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Sun, 27 Dec 2026 00:43:14 GMT",
+   "modified": "Sun, 27 Dec 2026 07:05:11 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnv3qdggtq0f-cq7\"",
-   "modified": "Sun, 27 Dec 2026 00:51:22 GMT",
+   "etag": "\"dnvbz6kkuqvm-cq7\"",
+   "modified": "Sun, 27 Dec 2026 07:19:01 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"4147ca50ef156739ad18ed7accb8a9529a28dc931e364c83585194d0567a7d82\"",
+   "etag": "\"b7bb82e62abd8a43b7c37e6c9f9a8b05976c0807621903b2194b7b670be40a6f\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"5ef8a100a2a67fbfb126ee7092b9b8d46d51e3efc129741a005fdb78b4dfd8f4\"",
+   "etag": "\"71a6e992dec0cb49282174dd1743563007b258d56f2517a258e6bd0c4b5aba55\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,34 +102,34 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Sun, 27 Dec 2026 00:54:19 GMT",
+   "modified": "Sun, 27 Dec 2026 07:20:46 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"5969d-6639241d6ab03\"",
-   "modified": "Sun, 27 Dec 2026 00:01:21 GMT",
+   "etag": "\"5969d-663981f7bb56e\"",
+   "modified": "Sun, 27 Dec 2026 07:01:14 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"10e0d1-66391702a75f9\"",
-   "modified": "Sat, 26 Dec 2026 23:02:43 GMT",
+   "etag": "\"10e0d1-6639677b7114e\"",
+   "modified": "Sun, 27 Dec 2026 05:02:44 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
-   "etag": "\"6b0b4c6a-d1026\"",
-   "modified": "Sat, 28 Nov 2026 21:49:30 GMT",
+   "etag": "\"6b0b4c69-d1026\"",
+   "modified": "Sat, 28 Nov 2026 21:49:29 GMT",
    "url": "https://a13xp0p0v.github.io/feed.xml"
   },
   "thehackernews": {
    "etag": null,
-   "modified": "Sun, 27 Dec 2026 00:54:03 GMT",
+   "modified": "Sun, 27 Dec 2026 06:57:53 GMT",
    "url": "https://feeds.feedburner.com/TheHackersNews"
   }
  },
  "cves": {
   "7.4": 3696
  },
- "fetched": 1798332872,
+ "fetched": 1798356087,
  "status": {
   "longterm": [
    {
