@@ -1,7 +1,7 @@
 {
  "cache": {
   "9to5linux": {
-   "etag": "W/\"61ed09209928a6c9646c8ed5b6fe7851-gzip\"",
+   "etag": "\"61ed09209928a6c9646c8ed5b6fe7851\"",
    "modified": "Fri, 25 Dec 2026 07:44:56 GMT",
    "url": "https://9to5linux.com/feed"
   },
@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b2fe85a-29957\"",
-   "modified": "Sat, 26 Dec 2026 16:16:26 GMT",
+   "etag": "\"6b3058d9-29957\"",
+   "modified": "Sun, 27 Dec 2026 00:16:25 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -56,7 +56,7 @@
    "url": "https://kernelci.org/feed/"
   },
   "kernellogger": {
-   "etag": "W/\"0b4c177026117fea23fd1d0024bf22ea\"",
+   "etag": "W/\"feac2143e3dcadfe70320331808f64ee\"",
    "modified": null,
    "url": "https://hachyderm.io/@kernellogger.rss"
   },
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Sat, 26 Dec 2026 16:20:40 GMT",
+   "modified": "Sun, 27 Dec 2026 00:43:14 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnut0riuycyp-cq7\"",
-   "modified": "Sat, 26 Dec 2026 16:27:44 GMT",
+   "etag": "\"dnv3qdggtq0f-cq7\"",
+   "modified": "Sun, 27 Dec 2026 00:51:22 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,7 +86,7 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"f4fc2d30b895ca5c20b32550e3bead39fcdf7e03202ba0c1986df4a8addbd210\"",
+   "etag": "\"4147ca50ef156739ad18ed7accb8a9529a28dc931e364c83585194d0567a7d82\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
@@ -102,34 +102,34 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Sat, 26 Dec 2026 16:28:42 GMT",
+   "modified": "Sun, 27 Dec 2026 00:54:19 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"5969d-6638b8f788b29\"",
-   "modified": "Sat, 26 Dec 2026 16:01:58 GMT",
+   "etag": "\"5969d-6639241d6ab03\"",
+   "modified": "Sun, 27 Dec 2026 00:01:21 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"10d0c5-66389e4fb5af9\"",
-   "modified": "Sat, 26 Dec 2026 14:02:43 GMT",
+   "etag": "\"10e0d1-66391702a75f9\"",
+   "modified": "Sat, 26 Dec 2026 23:02:43 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
-   "etag": "\"6b0b4c69-d1026\"",
-   "modified": "Sat, 28 Nov 2026 21:49:29 GMT",
+   "etag": "\"6b0b4c6a-d1026\"",
+   "modified": "Sat, 28 Nov 2026 21:49:30 GMT",
    "url": "https://a13xp0p0v.github.io/feed.xml"
   },
   "thehackernews": {
    "etag": null,
-   "modified": "Sat, 26 Dec 2026 15:35:42 GMT",
+   "modified": "Sun, 27 Dec 2026 00:54:03 GMT",
    "url": "https://feeds.feedburner.com/TheHackersNews"
   }
  },
  "cves": {
   "7.4": 3696
  },
- "fetched": 1798302560,
+ "fetched": 1798332872,
  "status": {
   "longterm": [
    {
@@ -575,6 +575,21 @@
    "summary": "Slashing scheduling tail latency, streamlining GICv5 ACPI probe dependencies, and reducing long-term maintenance costs for modern Arm SoCs.",
    "title": "Linaro’s Contributions to Linux 7.3: Platform updates and reducing scheduling tail-latency",
    "url": "https://www.linaro.org/blog/linaros-contributions-to-linux-7-3-platform-updates-and-reducing-scheduling-tail-latency/"
+  },
+  "1d858da9e4": {
+   "added": 1798332872,
+   "id": "1d858da9e4",
+   "published": 1798314900,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-NTFS"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "The modern NTFS file-system driver for Linux picked up O_TMPFILE support with the in-development Linux 7.5 kernel while also landing a number of bug fixes…",
+   "title": "NTFS Driver Lands O_TMPFILE Support & Many Fixes For Linux 7.5",
+   "url": "https://www.phoronix.com/news/Linux-7.5-NTFS"
   },
   "1ead7fc302": {
    "added": 1797601119,
@@ -4088,6 +4103,21 @@
    "summary": "As Snagboot v3.1 was released just last week, we felt that this was a good time to give the community a quick update on what’s new since v3.0. Security and maintenance With parts of the CRA coming into enforcement at the end of this year, ensuring solid…",
    "title": "Snagboot v3.1.0 is out!",
    "url": "https://bootlin.com/blog/snagboot-v3-1-0-is-out/"
+  },
+  "e3cf185c15": {
+   "added": 1798332872,
+   "id": "e3cf185c15",
+   "published": 1798326666,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Workqueue"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Thank Microsoft for the latest micro-optimization to the Linux kernel's boot process when booting many-core servers or VMs…",
+   "title": "Microsoft Helps Optimize Linux Boot Process For Many-Core Systems",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Workqueue"
   },
   "e4d785f85e": {
    "added": 1797587940,
