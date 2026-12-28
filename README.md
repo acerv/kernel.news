@@ -16,8 +16,9 @@ source. Live at [knews.dev](https://knews.dev/).
 | `python3 build.py --full`         | Ignore HTTP caching and re-read every feed                               |
 | `python3 build.py --serve [PORT]` | Build, then serve `public/` locally                                      |
 
-Needs Python 3.11 or later. `public/` is the whole site and works on any static
-host. Feeds only list recent entries, so the build adds them to the archive in
+Needs Python 3.11 or later and uses only the standard library, with no external
+dependencies. `public/` is the whole site and works on any static host. Feeds
+only list recent entries, so the build adds them to the archive in
 `archive/news.json`, which is kept in the repository: the scheduled update
 commits what each run added. The build also publishes a copy of it as
 `public/news.json`. Delete the file to start a new archive.
