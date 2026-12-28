@@ -1,7 +1,7 @@
 # kernel.news
 
 Linux kernel news from around the world, on one page, filterable by topic and
-source.
+source. Live at [knews.dev](https://knews.dev/).
 
 ## Run it
 
