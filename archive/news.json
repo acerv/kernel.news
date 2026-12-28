@@ -1,13 +1,13 @@
 {
  "cache": {
   "9to5linux": {
-   "etag": "W/\"976d32e436f60b9fdb3b813728a98878-br\"",
-   "modified": "Sun, 27 Dec 2026 15:37:49 GMT",
+   "etag": "W/\"79ec0515a5b701bbebac3cfc725cb433-br\"",
+   "modified": "Mon, 28 Dec 2026 17:08:24 GMT",
    "url": "https://9to5linux.com/feed"
   },
   "asahi": {
-   "etag": "\"6b30d5c3-600e\"",
-   "modified": "Sun, 27 Dec 2026 09:09:23 GMT",
+   "etag": "\"6b30d5c6-600e\"",
+   "modified": "Sun, 27 Dec 2026 09:09:26 GMT",
    "url": "https://asahilinux.org/blog/index.xml"
   },
   "bgregg": {
@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b321ae7-29957\"",
-   "modified": "Mon, 28 Dec 2026 08:16:39 GMT",
+   "etag": "\"6b32c393-29957\"",
+   "modified": "Mon, 28 Dec 2026 20:16:19 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,7 +72,7 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Mon, 28 Dec 2026 08:11:54 GMT",
+   "modified": "Mon, 28 Dec 2026 20:34:28 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"b8edfa3fce6419bfa66057c312d620ad56dccd7a28da31727f06f1e6d8fb2a57\"",
+   "etag": "\"9c0ac167cbf942fc89fe5cbc02569a953d9a51ac81db74f760ebe86a7af6de41\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"5e5e453f0dbe919877ea3f9977ffcf0aad17f2a996e4a5dec741416f7aca3012\"",
+   "etag": "\"c9d36498f55c4a423a86bc82f695723ba121af2e68db7c4c289715b8c4348c46\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,17 +102,17 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Mon, 28 Dec 2026 08:21:39 GMT",
+   "modified": "Mon, 28 Dec 2026 20:52:40 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"5969d-663ad13de2615\"",
-   "modified": "Mon, 28 Dec 2026 08:01:14 GMT",
+   "etag": "\"5969d-663b72300a4b8\"",
+   "modified": "Mon, 28 Dec 2026 20:01:17 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"10e0d1-663ad192c1622\"",
-   "modified": "Mon, 28 Dec 2026 08:02:43 GMT",
+   "etag": "\"10e065-663b72854b0e7\"",
+   "modified": "Mon, 28 Dec 2026 20:02:47 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
@@ -122,14 +122,14 @@
   },
   "thehackernews": {
    "etag": null,
-   "modified": "Mon, 28 Dec 2026 06:56:41 GMT",
+   "modified": "Mon, 28 Dec 2026 20:12:20 GMT",
    "url": "https://feeds.feedburner.com/TheHackersNews"
   }
  },
  "cves": {
   "7.4": 3696
  },
- "fetched": 1798446141,
+ "fetched": 1798491174,
  "status": {
   "longterm": [
    {
@@ -377,6 +377,36 @@
    "title": "Linux 7.5 Merges Driver Override Restrictions, Torvalds: \"I'm Just A Monkey On Crack\"",
    "url": "https://www.phoronix.com/news/Linux-7.5-Driver-Core"
   },
+  "090a249a9c": {
+   "added": 1798491174,
+   "id": "090a249a9c",
+   "published": 1798477703,
+   "refs": [
+    [
+     "9to5Linux",
+     "https://9to5linux.com/slackware-based-salix-2026-12-released-with-linux-kernel-6-18-lts-xfce-4-20"
+    ]
+   ],
+   "source": "9to5linux",
+   "summary": "Salix 2026.12 distribution is now available for download as a major release that comes with Xfce 4.20, Linux kernel 6.18 LTS, GRUB bootloader, and a more streamlined installation.",
+   "title": "Slackware-Based Salix 2026.12 Released with Linux Kernel 6.18 LTS, Xfce 4.20",
+   "url": "https://9to5linux.com/slackware-based-salix-2026-12-released-with-linux-kernel-6-18-lts-xfce-4-20"
+  },
+  "0b61dab374": {
+   "added": 1798491174,
+   "id": "0b61dab374",
+   "published": 1798464280,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-DRM-Graphics"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "The Linux 7.5 DRM changes were merged last week and as usual the Direct Rendering Manager updates for the kernel graphics drivers and AI/NPU hardware are quite heavy…",
+   "title": "The Many Great Graphics Driver Additions In Linux 7.5 From RDNA5 To Crescent Island",
+   "url": "https://www.phoronix.com/news/Linux-7.5-DRM-Graphics"
+  },
   "0b7263b157": {
    "added": 1798446141,
    "id": "0b7263b157",
@@ -545,6 +575,21 @@
    "summary": "Much of the work the kernel does is in response to system calls, each of which is identified by a unique number. When the kernel receives a system-call request, it must map that number to a specific function to call within the kernel.",
    "title": "Hardening system-call dispatch",
    "url": "https://lwn.net/Articles/1110591/"
+  },
+  "17c3339727": {
+   "added": 1798491174,
+   "id": "17c3339727",
+   "published": 1798455390,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-F2FS"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "The Flash-Friendly file-System (F2FS) updates have been submitted for the Linux 7.5 kernel…",
+   "title": "F2FS Enables Sub-Page Block Size Support + Other Enhancements For Linux 7.5",
+   "url": "https://www.phoronix.com/news/Linux-7.5-F2FS"
   },
   "1a448d2520": {
    "added": 1797819466,
@@ -2684,6 +2729,21 @@
    "url": "https://cdn.kernel.org/pub/linux/kernel/v7.x/ChangeLog-7.3.10",
    "version": "7.3.10"
   },
+  "8d396c5fb9": {
+   "added": 1798491174,
+   "id": "8d396c5fb9",
+   "published": 1798463159,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-Init-SMP-Half-Microsoft"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "A few days ago I wrote about a Microsoft engineer optimizing the Linux boot process for many-core systems. That yielded some nice speed-ups for the smp_init() time for the kernel function bringing up secondary CPU cores during the system boot process.",
+   "title": "Microsoft Engineer Nearly Halves Linux's SMP Init Time With 3 Lines Of Code",
+   "url": "https://www.phoronix.com/news/Linux-Init-SMP-Half-Microsoft"
+  },
   "8eb4ec3b1b": {
    "added": 1797635349,
    "id": "8eb4ec3b1b",
@@ -3993,6 +4053,21 @@
    "title": "Tainting (or not) on manual driver binding",
    "url": "https://lwn.net/Articles/1103714/"
   },
+  "d7e13f0bde": {
+   "added": 1798491174,
+   "id": "d7e13f0bde",
+   "published": 1798456140,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-LoongArch"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "China's LoongArch CPU architecture support continues being improved upon within the mainline Linux kernel. One of my Linux hardware testing highlights this year was finally being able to try out LoongArch CPUs in the form of the Loongson 3B6000 and that…",
+   "title": "LoongArch Sees New BPF JIT Features & Other Improvements For Linux 7.5",
+   "url": "https://www.phoronix.com/news/Linux-7.5-LoongArch"
+  },
   "d91c78150f": {
    "added": 1797587940,
    "id": "d91c78150f",
@@ -4357,6 +4432,21 @@
    "summary": "vs_primary_plane_atomic_disable() calls regmap_set_bits() on VSDC_FB_CONFIG_EX_FB_EN instead of regmap_clear_bits(), so disabling the primary plane on DC8200-family hardware actually leaves the framebuffer enable bit instead of clearing it.",
    "title": "CVE-2026-157646: drm/verisilicon: fix DC8200 primary plane disable clearing FB_EN",
    "url": "https://lore.kernel.org/linux-cve-announce/2026122205-CVE-2026-157646-e449@gregkh/"
+  },
+  "f03d28987a": {
+   "added": 1798491174,
+   "id": "f03d28987a",
+   "published": 1798488906,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Staging"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "The Linux kernel's staging area with the drivers/staging/ directory has long been where drivers still being reworked and cleaned-up live until being ready to being promoted to the appropriate Linux kernel subsystem.",
+   "title": "Linux Staging Area's Future Unknown With Running Out Of Low-Hanging Fruit",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Staging"
   },
   "f1ebca3be7": {
    "added": 1797587940,
