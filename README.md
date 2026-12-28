@@ -58,6 +58,13 @@ text per day, newest day first.
 They need no network. Run them after editing the keywords in `config.py`: a new
 keyword can move stories that were sorted well before.
 
+Static analysis in `.github/workflows/static.yml` also checks formatting,
+linting and types:
+
+    ruff format --check
+    ruff check
+    pyright
+
 ## How stories are sorted
 
 There is no language model and nobody rates stories by hand. Every entry gets a
@@ -111,6 +118,12 @@ Favourites, saved filters and settings live in `localStorage` and are sent
 nowhere. Filters are mirrored in the URL, so a filtered view can be shared as a
 link. Without JavaScript the page shows a plain list of the latest selected
 stories; `feed.xml` carries the same selection as an Atom feed.
+
+## Contributing
+
+Found a story under the wrong topic, or know a source worth adding? Open an
+[issue](https://github.com/acerv/kernel.news/issues) or a pull request. Run the
+tests and static checks above before opening a pull request.
 
 ## Licence
 
