@@ -110,7 +110,9 @@ Append an entry to `SOURCES` in `config.py` with an RSS or Atom URL:
 ```
 
 `"rate": "selected"` keeps everything from a source that only writes about the
-kernel; the default scores each entry by keywords.
+kernel; the default scores each entry by keywords. Optional fields (`topic`,
+`drop`, `require`, `deep`) are documented in the comment above `SOURCES` in
+`config.py`.
 
 ## In the browser
 
