@@ -3,6 +3,8 @@
 Linux kernel news from around the world, on one page, filterable by topic and
 source. Live at [knews.dev](https://knews.dev/).
 
+![kernel.news](.github/screenshot.png)
+
 ## Run it
 
     python3 build.py --serve        # fetch, build, open http://127.0.0.1:8000
