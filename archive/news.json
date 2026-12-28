@@ -1,13 +1,13 @@
 {
  "cache": {
   "9to5linux": {
-   "etag": "\"61ed09209928a6c9646c8ed5b6fe7851\"",
-   "modified": "Fri, 25 Dec 2026 07:44:56 GMT",
+   "etag": "W/\"976d32e436f60b9fdb3b813728a98878-br\"",
+   "modified": "Sun, 27 Dec 2026 15:37:49 GMT",
    "url": "https://9to5linux.com/feed"
   },
   "asahi": {
-   "etag": "\"6afd34e4-5d14\"",
-   "modified": "Wed, 18 Nov 2026 05:17:24 GMT",
+   "etag": "\"6b30d5c3-600e\"",
+   "modified": "Sun, 27 Dec 2026 09:09:23 GMT",
    "url": "https://asahilinux.org/blog/index.xml"
   },
   "bgregg": {
@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b30916c-29957\"",
-   "modified": "Sun, 27 Dec 2026 04:17:48 GMT",
+   "etag": "\"6b321ae7-29957\"",
+   "modified": "Mon, 28 Dec 2026 08:16:39 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Sun, 27 Dec 2026 07:05:11 GMT",
+   "modified": "Mon, 28 Dec 2026 08:11:54 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnvbz6kkuqvm-cq7\"",
-   "modified": "Sun, 27 Dec 2026 07:19:01 GMT",
+   "etag": "W/\"c07b8fe5be896bff7bd6eaeeb2ed4154\"",
+   "modified": null,
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"b7bb82e62abd8a43b7c37e6c9f9a8b05976c0807621903b2194b7b670be40a6f\"",
+   "etag": "\"b8edfa3fce6419bfa66057c312d620ad56dccd7a28da31727f06f1e6d8fb2a57\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"71a6e992dec0cb49282174dd1743563007b258d56f2517a258e6bd0c4b5aba55\"",
+   "etag": "\"5e5e453f0dbe919877ea3f9977ffcf0aad17f2a996e4a5dec741416f7aca3012\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,34 +102,34 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Sun, 27 Dec 2026 07:20:46 GMT",
+   "modified": "Mon, 28 Dec 2026 08:21:39 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"5969d-663981f7bb56e\"",
-   "modified": "Sun, 27 Dec 2026 07:01:14 GMT",
+   "etag": "\"5969d-663ad13de2615\"",
+   "modified": "Mon, 28 Dec 2026 08:01:14 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"10e0d1-6639677b7114e\"",
-   "modified": "Sun, 27 Dec 2026 05:02:44 GMT",
+   "etag": "\"10e0d1-663ad192c1622\"",
+   "modified": "Mon, 28 Dec 2026 08:02:43 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
-   "etag": "\"6b0b4c69-d1026\"",
-   "modified": "Sat, 28 Nov 2026 21:49:29 GMT",
+   "etag": "\"6b0b4c6a-d1026\"",
+   "modified": "Sat, 28 Nov 2026 21:49:30 GMT",
    "url": "https://a13xp0p0v.github.io/feed.xml"
   },
   "thehackernews": {
    "etag": null,
-   "modified": "Sun, 27 Dec 2026 06:57:53 GMT",
+   "modified": "Mon, 28 Dec 2026 06:56:41 GMT",
    "url": "https://feeds.feedburner.com/TheHackersNews"
   }
  },
  "cves": {
   "7.4": 3696
  },
- "fetched": 1798356087,
+ "fetched": 1798446141,
  "status": {
   "longterm": [
    {
@@ -376,6 +376,21 @@
    "summary": "Merged this week for Linux 7.5 were new restrictions on using the \"driver_override\" functionality to make it opt-in per driver following an earlier attempt of tainting the kernel when using the driver_override functionality.",
    "title": "Linux 7.5 Merges Driver Override Restrictions, Torvalds: \"I'm Just A Monkey On Crack\"",
    "url": "https://www.phoronix.com/news/Linux-7.5-Driver-Core"
+  },
+  "0b7263b157": {
+   "added": 1798446141,
+   "id": "0b7263b157",
+   "published": 1798371461,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Early-Benchmarks"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "While the Linux 7.5 merge window is only half-way through, curiosity got the best of me over the holidays to begin some early Linux 7.5 kernel benchmarking for seeing how the performance is looking relative to the current Linux 7.4 stable series…",
+   "title": "Early Linux 7.5 Benchmarks Showing Some Nice Performance Gains On AMD Strix Halo",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Early-Benchmarks"
   },
   "0c9f65ab3b": {
    "added": 1797718608,
@@ -1325,6 +1340,21 @@
    "title": "CVE-2026-157686: firmware: qcom: pas_tee: handle a NULL resource table",
    "url": "https://lore.kernel.org/linux-cve-announce/2026122213-CVE-2026-157686-e009@gregkh/"
   },
+  "4396229423": {
+   "added": 1798446141,
+   "id": "4396229423",
+   "published": 1798369887,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Perf-Tools"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "All of the tooling updates for Linux's perf subsystem were merged this week for Linux 7.5 from new CPU reporting capabilities to lowering the per-symbol memory overhead…",
+   "title": "Linux 7.5 Perf Tools Adds AMD Zen 6 Metrics, Gets Ready For Diamond Rapids & Nova Lake",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Perf-Tools"
+  },
   "44a3e67d0d": {
    "added": 1797635061,
    "id": "44a3e67d0d",
@@ -2185,6 +2215,21 @@
    "title": "Mediated vGPU Driver For NVIDIA GSP-Based GPUs Rejected For The Linux Kernel",
    "url": "https://www.phoronix.com/news/Mediated-vGPU-Driver-No"
   },
+  "7474686637": {
+   "added": 1798446141,
+   "id": "7474686637",
+   "published": 1798369246,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Asahi-Linux-EOY2026"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Asahi Linux is marking the end of 2026 with a fresh progress report on their Apple Silicon efforts and highlighting their accomplishments of the year…",
+   "title": "Asahi Linux Ending Out 2026 With Trackpad Improvements, KVM On Apple M3",
+   "url": "https://www.phoronix.com/news/Asahi-Linux-EOY2026"
+  },
   "751bdd8a0b": {
    "added": 1798189729,
    "id": "751bdd8a0b",
@@ -2906,6 +2951,25 @@
    "summary": "Linux kernel 7.4 is now available for download with new features, new and updated drivers for better hardware support, improvements to filesystems, networking, and security, and more.",
    "title": "Linux Kernel 7.4 Officially Released, This Is What’s New",
    "url": "https://9to5linux.com/linux-kernel-7-4-officially-released-this-is-whats-new"
+  },
+  "99cdbab123": {
+   "added": 1798446141,
+   "id": "99cdbab123",
+   "published": 1798362000,
+   "refs": [
+    [
+     "Asahi Linux",
+     "https://asahilinux.org/2026/12/progress-report-7-4/"
+    ],
+    [
+     "Lobsters",
+     "https://lobste.rs/s/ms8hdi/asahi_linux_progress_report_linux_7_4"
+    ]
+   ],
+   "source": "asahi-linux",
+   "summary": "Happy holidays everyone! Linux 7.4 has finally released, and with it another progress report. More upstreaming We continued to post patches to the kernel mailing lists this cycle, with some exciting changes coming down the pipe.",
+   "title": "Progress Report: Linux 7.4",
+   "url": "https://asahilinux.org/2026/12/progress-report-7-4/"
   },
   "9ad34a3735": {
    "added": 1798144908,
