@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b3320a4-29957\"",
-   "modified": "Tue, 29 Dec 2026 02:53:24 GMT",
+   "etag": "\"6b33a4b0-29957\"",
+   "modified": "Tue, 29 Dec 2026 12:16:48 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Tue, 29 Dec 2026 03:36:35 GMT",
+   "modified": "Tue, 29 Dec 2026 12:39:19 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnwwmxou4cbg-cpf\"",
-   "modified": "Tue, 29 Dec 2026 03:43:05 GMT",
+   "etag": "\"dnx841trdaaz-cpf\"",
+   "modified": "Tue, 29 Dec 2026 12:42:38 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"22e160579a5bc5613d8193effcc38958a067322a39152b205e5901ff9272103b\"",
+   "etag": "\"c4f82699fa1ea2441c402d6306fd5aca0e938afdd09f3139b50763ae7305c74e\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"ae993eb6d7d85e0c00bd4739c27def1aa96292c1e748cca77d22acbac5d7fcc9\"",
+   "etag": "\"11085d77f35ecf7f2b3dfa8ea3149c03027848f2989c281e19c55025783299ba\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,34 +102,34 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Tue, 29 Dec 2026 03:45:09 GMT",
+   "modified": "Tue, 29 Dec 2026 12:43:54 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"5969d-663bd00935162\"",
-   "modified": "Tue, 29 Dec 2026 03:01:09 GMT",
+   "etag": "\"5969d-663c48c3185e2\"",
+   "modified": "Tue, 29 Dec 2026 12:01:17 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"10e065-663bc2f96d5c8\"",
-   "modified": "Tue, 29 Dec 2026 02:02:43 GMT",
+   "etag": "\"10bb31-663c3bacb685c\"",
+   "modified": "Tue, 29 Dec 2026 11:02:43 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
-   "etag": "\"6b0b4c69-d1026\"",
-   "modified": "Sat, 28 Nov 2026 21:49:29 GMT",
+   "etag": "\"6b0b4c6a-d1026\"",
+   "modified": "Sat, 28 Nov 2026 21:49:30 GMT",
    "url": "https://a13xp0p0v.github.io/feed.xml"
   },
   "thehackernews": {
    "etag": null,
-   "modified": "Tue, 29 Dec 2026 03:13:30 GMT",
+   "modified": "Tue, 29 Dec 2026 11:43:00 GMT",
    "url": "https://feeds.feedburner.com/TheHackersNews"
   }
  },
  "cves": {
-  "7.4": 3696
+  "7.4": 3871
  },
- "fetched": 1798515909,
+ "fetched": 1798548275,
  "status": {
   "longterm": [
    {
@@ -184,6 +184,21 @@
   ]
  },
  "stories": {
+  "02701b87bf": {
+   "added": 1798548275,
+   "id": "02701b87bf",
+   "published": 1798545632,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122920-CVE-2026-161619-e57d@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "acpi_dev_gpio_irq_wake_get_by() obtains a descriptor from __acpi_find_gpio() without holding gpio_devices_srcu or acquiring a reference to desc->gdev.",
+   "title": "CVE-2026-161619: gpiolib: acpi: Hold gpio_device reference in acpi_dev_gpio_irq_wake_get_by()",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122920-CVE-2026-161619-e57d@gregkh/"
+  },
   "02951d2398": {
    "added": 1797635349,
    "id": "02951d2398",
@@ -472,6 +487,21 @@
    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.6.166",
    "version": "6.6.166"
   },
+  "0da477f1bc": {
+   "added": 1798548275,
+   "id": "0da477f1bc",
+   "published": 1798545591,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122914-CVE-2026-157842-4696@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "__iomap_dio_read_simple() should not access iocb after calling submit_bio() on an asynchronous direct read because the simple direct I/O path holds no submitter reference on the kiocb.",
+   "title": "CVE-2026-157842: iomap: don't read iocb->ki_pos after queueing a simple direct read",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122914-CVE-2026-157842-4696@gregkh/"
+  },
   "0e1b82f27f": {
    "added": 1797587940,
    "comments": 49,
@@ -530,6 +560,36 @@
    "summary": "Among the early pull requests that Linus Torvalds has already begun merging for the Linux 7.5 kernel are the many Virtual File-System (VFS) updates.",
    "title": "Linux 7.5 Makes It 8~21% Faster Listing Big Directories",
    "url": "https://www.phoronix.com/news/Linux-7.5-Listing-Big-Directory"
+  },
+  "10ccb5fa83": {
+   "added": 1798548275,
+   "id": "10ccb5fa83",
+   "published": 1798545599,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122918-CVE-2026-161607-207e@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "Writing 0 and then 1 to cgroup.pressure hides a cgroup's pressure files and shows them again with kernfs_show(). If a PSI trigger is written to one of these files at the same time, the show can hit this warning: WARNING: fs/kernfs/dir.c:1480 at…",
+   "title": "CVE-2026-161607: kernfs: check the active count only before a node's first activation",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122918-CVE-2026-161607-207e@gregkh/"
+  },
+  "150ba25478": {
+   "added": 1798548275,
+   "id": "150ba25478",
+   "published": 1798545609,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122918-CVE-2026-161611-b306@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "Dynamic IDs are freed by remove_id_store() while holding dynids.lock, so a pointer into a dynamic ID entry is valid only while that lock is held. hv_vmbus_dynid_match() currently returns such a pointer after unlocking.",
+   "title": "CVE-2026-161611: Drivers: hv: vmbus: copy dynamic IDs before dropping the lock",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122918-CVE-2026-161611-b306@gregkh/"
   },
   "159d14b065": {
    "added": 1797962397,
@@ -605,6 +665,21 @@
    "summary": "As anticipated, the Linux 7.4 stable kernel is out today as the final kernel release of 2026. The 2026 LTS kernel version has yet to be officially declared as what is typically the last major kernel release of the calendar year, but Greg KH previously…",
    "title": "Linux 7.4 Released With Greater Performance, AMD HDMI 2.1 By Default & New Hardware",
    "url": "https://www.phoronix.com/news/Linux-7.4-Released"
+  },
+  "1ad6bd01d7": {
+   "added": 1798548275,
+   "id": "1ad6bd01d7",
+   "published": 1798545647,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122915-CVE-2026-157849-b115@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "gpiod_set_array_value_complex() passes the caller's value_bitmap directly to gpiochip_set_multiple() whenever array_size <= array_info->size. When the GPIO chip spans more unsigned long words than value_bitmap (BITS_TO_LONGS(gdev->ngpio) >…",
+   "title": "CVE-2026-157849: gpiolib: Avoid undersized array bitmap in set fastpath",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122915-CVE-2026-157849-b115@gregkh/"
   },
   "1af6ae6d23": {
    "added": 1797587940,
@@ -845,6 +920,21 @@
    "title": "Linux 7.5 To Drop Its BIOS Memory Corruption Checker - It's Been Broken 5+ Years",
    "url": "https://www.phoronix.com/news/Linux-Dropping-BIOS-Mem-Check"
   },
+  "27b5ec1c82": {
+   "added": 1798548275,
+   "id": "27b5ec1c82",
+   "published": 1798545642,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122915-CVE-2026-157847-935e@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "aspeed_create_pwm_cooling() publishes the cooling device to the thermal core with devm_thermal_of_child_cooling_device_register() before assigning cdev->priv and cdev->pwm_port.",
+   "title": "CVE-2026-157847: hwmon: (aspeed-pwm-tacho) init cooling device before publishing",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122915-CVE-2026-157847-935e@gregkh/"
+  },
   "281a4bc8ca": {
    "added": 1797962397,
    "id": "281a4bc8ca",
@@ -889,6 +979,21 @@
    "summary": "CVE-2026-145910 has now been rejected and is no longer a valid CVE.",
    "title": "REJECTED: CVE-2026-145910: ext4: don't track metadata buffers on an inode during fast commit replay",
    "url": "https://lore.kernel.org/linux-cve-announce/2026122156-REJECTED-64bd@gregkh/"
+  },
+  "28bf2fd73f": {
+   "added": 1798548275,
+   "id": "28bf2fd73f",
+   "published": 1798545594,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122917-CVE-2026-161605-07c1@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "The driver registers a platform backlight device during module init but discards the returned pointer. Consequently, the backlight device is never unregistered when the module is removed, leaving its ops callbacks pointing into the freed module text.",
+   "title": "CVE-2026-161605: platform/loongarch: laptop: Fix backlight device lifetime on unload",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122917-CVE-2026-161605-07c1@gregkh/"
   },
   "28d8f037ea": {
    "added": 1797587940,
@@ -949,6 +1054,21 @@
    "summary": "The Kbuild/Kconfig updates were merged yesterday for the holiday Linux 7.5 merge window. Notable this cycle is continuing to land more of the Kbuild optimization patches for further speeding up kernel build times on modern systems…",
    "title": "Linux 7.5 Kernel Will Be Compiling Faster With Latest Kbuild Optimizations",
    "url": "https://www.phoronix.com/news/Linux-7.5-Kbuild-Perf"
+  },
+  "2c05594adf": {
+   "added": 1798548275,
+   "id": "2c05594adf",
+   "published": 1798545596,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122917-CVE-2026-161606-1d86@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "find_active_uprobe_speculative() computes the probed file offset as: offset = (loff_t)(vma_start_pgoff(vma) << PAGE_SHIFT) + (bp_vaddr - vma->vm_start); The shift is performed in unsigned long before the cast to loff_t.",
+   "title": "CVE-2026-161606: uprobes: Fix 32-bit offset truncation in find_active_uprobe_speculative()",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122917-CVE-2026-161606-1d86@gregkh/"
   },
   "2c4e4806d1": {
    "added": 1797587940,
@@ -1084,6 +1204,21 @@
    "title": "Watching Linux live patch transitions with eBPF",
    "url": "https://kazuru.hashnode.dev/watching-linux-live-patch-transitions-with-ebpf"
   },
+  "312789de2d": {
+   "added": 1798548275,
+   "id": "312789de2d",
+   "published": 1798545630,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122920-CVE-2026-161618-9e9a@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "Various networking features take additional references to frag pages that are still referenced elsewhere when rearranging skb frags, for example software GSO segmentation, TCP receive coalescing of clones, SACK shifting and MTU probing.",
+   "title": "CVE-2026-161618: net: skbuff: limit folio refcount when rearranging skb frags",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122920-CVE-2026-161618-9e9a@gregkh/"
+  },
   "318aa99baf": {
    "added": 1797587940,
    "id": "318aa99baf",
@@ -1151,6 +1286,21 @@
    "summary": "tcmu_open() stores the character device inode in udev->inode, but tcmu_release() does not clear it. If tcmu-runner exits while the LIO configuration remains, delayed global data-block reclaim can later dereference the stale inode in unmap_mapping_range()…",
    "title": "CVE-2026-157677: scsi: target: tcmu: Fix inode use-after-free in global data block pool",
    "url": "https://lore.kernel.org/linux-cve-announce/2026122211-CVE-2026-157677-47ef@gregkh/"
+  },
+  "33f53d200e": {
+   "added": 1798548275,
+   "id": "33f53d200e",
+   "published": 1798545640,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122915-CVE-2026-157846-4f14@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "When generating sysfs attributes in hwmon_genattr(), the hwmon core unconditionally assigns both dattr->show_const and dattr->store_const regardless of the file mode returned by hwmon_is_visible().",
+   "title": "CVE-2026-157846: hwmon: (core) Only set show/store callbacks when permissions allow",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122915-CVE-2026-157846-4f14@gregkh/"
   },
   "34103f671e": {
    "added": 1797635061,
@@ -1369,6 +1519,21 @@
    "summary": "As an evolution from the earlier proposal for the AMDGPU Linux driver indicating whether a GPU is an iGPU/APU rather than discrete GPU, there is now a multi-driver patch series for introducing a \"gpu_type\" sysfs attribute for more readily indicating whether a…",
    "title": "Generic \"gpu_type\" Proposed For Linux DRM Drivers For Differentiating iGPU vs. dGPU",
    "url": "https://www.phoronix.com/news/Linux-GPU-Type-Proposal"
+  },
+  "4354313d04": {
+   "added": 1798548275,
+   "id": "4354313d04",
+   "published": 1798542662,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Zlib-Modernization-LInux-7.5"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "As covered a few weeks ago on Phoronix, patches have been floating about for updating Zlib's DEFLATE code to advance it beyond its late 1990s state.",
+   "title": "Zlib Modernization Off To A \"Good Start\" In Linux 7.5, More Coming In Linux 7.6",
+   "url": "https://www.phoronix.com/news/Zlib-Modernization-LInux-7.5"
   },
   "438f03acc0": {
    "added": 1797962397,
@@ -1735,6 +1900,21 @@
    "title": "Cancellation support in BPF",
    "url": "https://lwn.net/Articles/1112695/"
   },
+  "547249cc3a": {
+   "added": 1798548275,
+   "id": "547249cc3a",
+   "published": 1798545622,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122919-CVE-2026-161615-2cf8@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "UID updates replace only the modification rules of an existing gateway job. The job keeps its original flags and hop limit, while cgw_parse_attr() selects modification functions using the flags supplied with the update.",
+   "title": "CVE-2026-161615: can: gw: reject frame format changes in UID updates",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122919-CVE-2026-161615-2cf8@gregkh/"
+  },
   "54a7260c76": {
    "added": 1797587940,
    "id": "54a7260c76",
@@ -1862,6 +2042,21 @@
    "summary": "The fifth instalment chronicling Cloudflare’s journey with eBPF, looking at the deployment mechanics and operational safeguards required to run eBPF safely in production.",
    "title": "Cloudflare’s eBPF Replatforming Part 5: Tips for Operating eBPF at Scale",
    "url": "https://ebpf.io/blog/cloudflare-replatforming-5"
+  },
+  "5a89b465b7": {
+   "added": 1798548275,
+   "id": "5a89b465b7",
+   "published": 1798545612,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122919-CVE-2026-161612-f92d@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "Commit 07a756a49f4b (\"Drivers: hv: util: Avoid accessing a ringbuffer not initialized yet\") moved the creation of the KVP and VSS transports after vmbus_open().",
+   "title": "CVE-2026-161612: Drivers: hv: util: Fix transport teardown on util_probe() failure",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122919-CVE-2026-161612-f92d@gregkh/"
   },
   "5addf8265b": {
    "added": 1798124049,
@@ -2087,6 +2282,21 @@
    "summary": "Virtio-msg is a proposed message-based Virtio transport for heterogeneous systems where PCI and MMIO are not a natural fit. This blog explores its architecture, use cases, and ongoing standardization.",
    "title": "What is virtio-msg? A message-based Virtio Transport for Heterogeneous Systems",
    "url": "https://www.linaro.org/blog/what-is-virtio-msg-a-message-based-virtio-transport-for-heterogeneous-systems/"
+  },
+  "6815636e49": {
+   "added": 1798548275,
+   "id": "6815636e49",
+   "published": 1798541898,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/MuQSS-Linux-7.4-ck2"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "A big surprise this year was Con Kolivas returning to Linux kernel development in maintaining his various out-of-tree patches. He revived his \"-ck\" patchset and his work on the MuQSS scheduler that evolved from his former Brain F*** Scheduler initiative.",
+   "title": "Con Kolivas Posts New MuQSS Scheduler Patches For The Linux Kernel",
+   "url": "https://www.phoronix.com/news/MuQSS-Linux-7.4-ck2"
   },
   "6a6753fa8f": {
    "added": 1797962397,
@@ -2343,6 +2553,21 @@
    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.1.195",
    "version": "6.1.195"
   },
+  "76bbffbbac": {
+   "added": 1798548275,
+   "id": "76bbffbbac",
+   "published": 1798545615,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122919-CVE-2026-161613-9e92@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "zcrypt_open() keeps the device reference returned by find_zcdndev_by_devt() and stores a pointer to that device's permissions in filp->private_data. zcrypt_release() instead looks the device up again by its devt and drops two references on the result.",
+   "title": "CVE-2026-161613: s390/zcrypt: Put the opened zcdn device in zcrypt_release()",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122919-CVE-2026-161613-9e92@gregkh/"
+  },
   "76edf07f4a": {
    "added": 1797587940,
    "id": "76edf07f4a",
@@ -2357,6 +2582,21 @@
    "summary": "The Linux 7.4 kernel is expected to be released this weekend as a wonderful end-of-year holiday gift to Linux users. Here is a look at the most exciting aspects of this new kernel, which is especially beneficial for AMD Linux users…",
    "title": "Linux 7.4 Is A Wonderful Christmas Gift For AMD Users With HDMI 2.1, PerfOpt & More",
    "url": "https://www.phoronix.com/news/Linux-7.4-Feature-Reminder"
+  },
+  "7735cc97ef": {
+   "added": 1798548275,
+   "id": "7735cc97ef",
+   "published": 1798545650,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122913-CVE-2026-157840-a1f1@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "tcp_v4_err() and udp_err() look up the socket that sent the quoted packet by its IPv4 address fields, and can find an IPv6 socket that never sends IPv4.",
+   "title": "CVE-2026-157840: ipv4: ignore ICMP errors for IPv6 sockets that never send IPv4",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122913-CVE-2026-157840-a1f1@gregkh/"
   },
   "7774a0e6d7": {
    "added": 1797962397,
@@ -2694,6 +2934,21 @@
    "title": "REJECTED: CVE-2026-89996: dma-buf: dma-heap: don't publish fd before copy_to_user() succeeds",
    "url": "https://lore.kernel.org/linux-cve-announce/2026122457-REJECTED-e8d4@gregkh/"
   },
+  "866bf43cd2": {
+   "added": 1798548275,
+   "id": "866bf43cd2",
+   "published": 1798545634,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122914-CVE-2026-157844-95c0@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "The suspend and resume callbacks get their data from the driver data of the I2C client, but the driver never sets it. Registering the hwmon device only sets the driver data of the hwmon class device. Both callbacks therefore dereference a NULL pointer.",
+   "title": "CVE-2026-157844: hwmon: (max6639) Fix NULL pointer dereference in suspend/resume",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122914-CVE-2026-157844-95c0@gregkh/"
+  },
   "86b87978f4": {
    "added": 1797692537,
    "id": "86b87978f4",
@@ -2982,6 +3237,21 @@
    "url": "https://cdn.kernel.org/pub/linux/kernel/v7.x/ChangeLog-7.3.9",
    "version": "7.3.9"
   },
+  "97c1fbec1a": {
+   "added": 1798548275,
+   "id": "97c1fbec1a",
+   "published": 1798545602,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122918-CVE-2026-161608-90ee@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "FS_IOC_ENABLE_VERITY drops i_rwsem while building the Merkle tree, relying on deny_write_access() to keep the file from changing. However, that doesn't exclude operations that take i_rwsem without needing a writable fd.",
+   "title": "CVE-2026-161608: fsverity: Hold inode lock while building the Merkle tree",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122918-CVE-2026-161608-90ee@gregkh/"
+  },
   "97c9e3b357": {
    "added": 1797587940,
    "id": "97c9e3b357",
@@ -3011,6 +3281,21 @@
    "summary": "Linux kernel 7.4 is now available for download with new features, new and updated drivers for better hardware support, improvements to filesystems, networking, and security, and more.",
    "title": "Linux Kernel 7.4 Officially Released, This Is What’s New",
    "url": "https://9to5linux.com/linux-kernel-7-4-officially-released-this-is-whats-new"
+  },
+  "98bc3780d2": {
+   "added": 1798548275,
+   "id": "98bc3780d2",
+   "published": 1798545589,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122917-CVE-2026-161604-d1e0@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "Commit 31c1d19ead2c (\"writeback: use a per-sb counter to drain inode wb switches at umount\") replaced flush_workqueue(isw_wq) in cgroup_writeback_umount() with a per-sb counter drained via cgroup_writeback_unpin(sb).",
+   "title": "CVE-2026-161604: writeback: pin bdi in inode_switch_wbs_work_fn() for root wb",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122917-CVE-2026-161604-d1e0@gregkh/"
   },
   "99cdbab123": {
    "added": 1798446141,
@@ -3045,6 +3330,21 @@
    "summary": "The CRC updates merged for Linux 7.5 bring some new ARM and ARM64 performance optimizations…",
    "title": "New ARM/ARM64 CRC Optimizations Merged For Linux 7.5",
    "url": "https://www.phoronix.com/news/Linux-7.5-CRC"
+  },
+  "9b1fd531e5": {
+   "added": 1798548275,
+   "id": "9b1fd531e5",
+   "published": 1798545604,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122918-CVE-2026-161609-ba63@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "Since commit c61326967728 (\"fs/ntfs3: implement llseek SEEK_DATA/SEEK_HOLE by scanning data runs\"), ntfs_llseek() finds data and holes by scanning the runs of the unnamed $DATA attribute. This breaks WOF compressed files.",
+   "title": "CVE-2026-161609: fs/ntfs3: fix SEEK_DATA/SEEK_HOLE for WOF compressed and dedup files",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122918-CVE-2026-161609-ba63@gregkh/"
   },
   "9be4df463d": {
    "added": 1797587940,
@@ -3144,6 +3444,21 @@
    "summary": "The BPF verifier has historically worked by tracing every possible path of execution through a program, checking, at each instruction, that various safety properties hold.",
    "title": "Added indirection allows for larger BPF programs",
    "url": "https://lwn.net/Articles/1106537/"
+  },
+  "9f452a2ba3": {
+   "added": 1798548275,
+   "id": "9f452a2ba3",
+   "published": 1798545625,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122919-CVE-2026-161616-1e7e@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "When an unused optprobe aggregator is queued on unoptimizing_list and a new kprobe is registered at the same address, reuse_unused_kprobe() unconditionally clears KPROBE_FLAG_DISABLED and calls optimize_kprobe(). This causes several corner-case bugs: 1.",
+   "title": "CVE-2026-161616: kprobes: Fix reuse_unused_kprobe() and unoptimization when disarmed",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122919-CVE-2026-161616-1e7e@gregkh/"
   },
   "a1a7516ab6": {
    "added": 1797962397,
@@ -3511,6 +3826,21 @@
    "title": "The Challenges of Abstracting Virtio",
    "url": "https://www.linaro.org/blog/the-challenges-of-abstracting-virtio/"
   },
+  "bc4371e76e": {
+   "added": 1798548275,
+   "id": "bc4371e76e",
+   "published": 1798545620,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122914-CVE-2026-157843-b7c4@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "npcm7xx_pwm_fan_probe() declares a single stack buffer `char name[20]`, formats `\"NPCM7XX-FAN-MD%d\"` into it on every iteration of the fan module loop, and passes that pointer to devm_request_irq().",
+   "title": "CVE-2026-157843: hwmon: (npcm750-pwm-fan) Allocate persistent IRQ names",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122914-CVE-2026-157843-b7c4@gregkh/"
+  },
   "bc998f0589": {
    "added": 1798144908,
    "id": "bc998f0589",
@@ -3570,6 +3900,21 @@
    "summary": "The third instalment chronicling Cloudflare’s journey with eBPF, looking at technical challenges the team faced.",
    "title": "Cloudflare’s eBPF Replatforming Part 3: Technical Challenges Implementing eBPF",
    "url": "https://ebpf.io/blog/cloudflare-replatforming-3"
+  },
+  "be1b6fb5aa": {
+   "added": 1798548275,
+   "id": "be1b6fb5aa",
+   "published": 1798545637,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122914-CVE-2026-157845-acb2@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "LM93_INTERVAL_FROM_REG() indexes lm93_interval_map[], which has 10 entries, with a 4-bit field of the PROCHOT interval register. A value of 10 to 15 reads past the table, and prochot1_interval and prochot2_interval report whatever follows it in kernel memory…",
+   "title": "CVE-2026-157845: hwmon: (lm93) fix out-of-bounds read of lm93_interval_map",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122914-CVE-2026-157845-acb2@gregkh/"
   },
   "be619ad57d": {
    "added": 1797635061,
@@ -3849,6 +4194,21 @@
    "title": "Linux 7.5 KCSAN To Help Detect Data Races In The Rust Kernel Code",
    "url": "https://www.phoronix.com/news/Linux-7.5-KCSAN-Rust"
   },
+  "cba970e50a": {
+   "added": 1798548275,
+   "id": "cba970e50a",
+   "published": 1798541106,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-ioremap-vmalloc-vmap"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "In addition to the Core MM pull last week introducing MGLRU-FG for better performance, there was another interesting memory management change also benefiting performance for Linux 7.5 that I initially had overlooked…",
+   "title": "Linux 7.5 Speeding Up IOremap, vmalloc & vmap With Contiguous Memory",
+   "url": "https://www.phoronix.com/news/Linux-7.5-ioremap-vmalloc-vmap"
+  },
   "cc825a684e": {
    "added": 1798052738,
    "id": "cc825a684e",
@@ -4114,6 +4474,21 @@
    "title": "Working on VirtIO",
    "url": "https://www.linaro.org/blog/working-on-virtio/"
   },
+  "daab70b620": {
+   "added": 1798548275,
+   "id": "daab70b620",
+   "published": 1798545617,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122919-CVE-2026-161614-a785@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "syzbot is reporting \"struct j1939_ecu\" refcount leak, for j1939_ecu_get(ecu); priv->ents[ecu->addr] = ecu; in j1939_ecu_map_locked() from j1939_ecu_timer_handler() can succeed even after priv->ents[ecu->addr] = NULL; j1939_ecu_put(ecu); in…",
+   "title": "CVE-2026-161614: can: j1939: fix \"struct j1939_ecu\" refcount leak",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122919-CVE-2026-161614-a785@gregkh/"
+  },
   "dadeb50776": {
    "added": 1797962397,
    "id": "dadeb50776",
@@ -4318,6 +4693,21 @@
    "title": "Linux 7.5 Merges Optimization Yielding 18x Time Reduction For Landlock Operation",
    "url": "https://www.phoronix.com/news/Linux-7.5-Landlock-18x"
   },
+  "e680fb3989": {
+   "added": 1798548275,
+   "id": "e680fb3989",
+   "published": 1798545645,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122915-CVE-2026-157848-d756@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "fan_show() checks data->fan[attr->index] with FAN_DATA_VALID() and then reads it again in FAN_PERIOD_TO_RPM(). Since adt7462_update_device() releases data->lock before returning, a concurrent refresh can change the value in between.",
+   "title": "CVE-2026-157848: hwmon: (adt7462) Handle TOCTOU in fan_show()",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122915-CVE-2026-157848-d756@gregkh/"
+  },
   "e7b9eb4fc1": {
    "added": 1797635349,
    "id": "e7b9eb4fc1",
@@ -4447,6 +4837,21 @@
    "summary": "vs_primary_plane_atomic_disable() calls regmap_set_bits() on VSDC_FB_CONFIG_EX_FB_EN instead of regmap_clear_bits(), so disabling the primary plane on DC8200-family hardware actually leaves the framebuffer enable bit instead of clearing it.",
    "title": "CVE-2026-157646: drm/verisilicon: fix DC8200 primary plane disable clearing FB_EN",
    "url": "https://lore.kernel.org/linux-cve-announce/2026122205-CVE-2026-157646-e449@gregkh/"
+  },
+  "effda14ab3": {
+   "added": 1798548275,
+   "id": "effda14ab3",
+   "published": 1798545607,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122918-CVE-2026-161610-874d@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "On L1VH partitions where the VMM can provide overlay GPFNs, the kernel allocates the VP state and stats pages and supplies them to the hypervisor as overlay locations through hv_map_vp_state_page() and hv_map_stats_page().",
+   "title": "CVE-2026-161610: mshv: Don't free overlay pages after a failed unmap",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122918-CVE-2026-161610-874d@gregkh/"
   },
   "f03d28987a": {
    "added": 1798491174,
@@ -4641,6 +5046,21 @@
    "summary": "$ cargo install sashiko $ sashiko init set the LLM key $ cd linux && sashiko review HEAD^5..HEAD\" That's the quote from Linus later in the thread said: \"Right now you need to *know* to do this.",
    "title": "Want to review your Linux kernel patches with a local LLM and sashiko? That's \"really easy now",
    "url": "https://lore.kernel.org/all/7ia47bjg141n.fsf@castle.c.googlers.com/"
+  },
+  "fe3fed3e8a": {
+   "added": 1798548275,
+   "id": "fe3fed3e8a",
+   "published": 1798545627,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122920-CVE-2026-161617-c674@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "A cgroup.procs write can migrate a new task between cgroup_post_fork() and scx_post_fork(), while it is still in SCX_TASK_INIT. If the new cgroup belongs to another scheduler, scx_rehome_task() sets the task READY there and, on the ext class, enables it.",
+   "title": "CVE-2026-161617: sched_ext: Don't enable a task twice when it migrates during fork",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122920-CVE-2026-161617-c674@gregkh/"
   },
   "fe4a947ef4": {
    "added": 1797962397,
