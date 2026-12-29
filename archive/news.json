@@ -6,8 +6,8 @@
    "url": "https://9to5linux.com/feed"
   },
   "asahi": {
-   "etag": "\"6b30d5c6-600e\"",
-   "modified": "Sun, 27 Dec 2026 09:09:26 GMT",
+   "etag": "\"6b30d5c3-600e\"",
+   "modified": "Sun, 27 Dec 2026 09:09:23 GMT",
    "url": "https://asahilinux.org/blog/index.xml"
   },
   "bgregg": {
@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b32c393-29957\"",
-   "modified": "Mon, 28 Dec 2026 20:16:19 GMT",
+   "etag": "\"6b3320a4-29957\"",
+   "modified": "Tue, 29 Dec 2026 02:53:24 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Mon, 28 Dec 2026 20:34:28 GMT",
+   "modified": "Tue, 29 Dec 2026 03:36:35 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "W/\"c07b8fe5be896bff7bd6eaeeb2ed4154\"",
-   "modified": null,
+   "etag": "\"dnwwmxou4cbg-cpf\"",
+   "modified": "Tue, 29 Dec 2026 03:43:05 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"9c0ac167cbf942fc89fe5cbc02569a953d9a51ac81db74f760ebe86a7af6de41\"",
+   "etag": "\"22e160579a5bc5613d8193effcc38958a067322a39152b205e5901ff9272103b\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"c9d36498f55c4a423a86bc82f695723ba121af2e68db7c4c289715b8c4348c46\"",
+   "etag": "\"ae993eb6d7d85e0c00bd4739c27def1aa96292c1e748cca77d22acbac5d7fcc9\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,34 +102,34 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Mon, 28 Dec 2026 20:52:40 GMT",
+   "modified": "Tue, 29 Dec 2026 03:45:09 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"5969d-663b72300a4b8\"",
-   "modified": "Mon, 28 Dec 2026 20:01:17 GMT",
+   "etag": "\"5969d-663bd00935162\"",
+   "modified": "Tue, 29 Dec 2026 03:01:09 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"10e065-663b72854b0e7\"",
-   "modified": "Mon, 28 Dec 2026 20:02:47 GMT",
+   "etag": "\"10e065-663bc2f96d5c8\"",
+   "modified": "Tue, 29 Dec 2026 02:02:43 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
-   "etag": "\"6b0b4c6a-d1026\"",
-   "modified": "Sat, 28 Nov 2026 21:49:30 GMT",
+   "etag": "\"6b0b4c69-d1026\"",
+   "modified": "Sat, 28 Nov 2026 21:49:29 GMT",
    "url": "https://a13xp0p0v.github.io/feed.xml"
   },
   "thehackernews": {
    "etag": null,
-   "modified": "Mon, 28 Dec 2026 20:12:20 GMT",
+   "modified": "Tue, 29 Dec 2026 03:13:30 GMT",
    "url": "https://feeds.feedburner.com/TheHackersNews"
   }
  },
  "cves": {
   "7.4": 3696
  },
- "fetched": 1798491174,
+ "fetched": 1798515909,
  "status": {
   "longterm": [
    {
@@ -3355,6 +3355,21 @@
    "summary": "This week marked the release of Bcachefs 1.40 and is significant for now being 100% converted to Rust. There are \"no C remains in the codebase.\" With the significant Bcachefs out-of-tree file-system update, I was curious to see how the new version is…",
    "title": "Bcachefs 1.40 Benchmarks Show Faster Random Reads But Slower Elsewhere",
    "url": "https://www.phoronix.com/review/bcachefs-140"
+  },
+  "b27c60558d": {
+   "added": 1798515909,
+   "id": "b27c60558d",
+   "published": 1798508878,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-USB"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Along with the unusual staging pull request for Linux 7.5 given its uncertainty moving forward, Greg Kroah-Hartman also today submitted all of the USB/Thunderbolt updates for this next version of the Linux kernel…",
+   "title": "USB4STREAM Improvements For Linux 7.5, LLM Bots Dig Into The \"Gadget Driver Mess\"",
+   "url": "https://www.phoronix.com/news/Linux-7.5-USB"
   },
   "b3c9b67815": {
    "added": 1797819466,
