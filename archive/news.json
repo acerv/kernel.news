@@ -1,8 +1,8 @@
 {
  "cache": {
   "9to5linux": {
-   "etag": "W/\"79ec0515a5b701bbebac3cfc725cb433-br\"",
-   "modified": "Mon, 28 Dec 2026 17:08:24 GMT",
+   "etag": "W/\"7f516434661cef6c2c3f64720811a99c-br\"",
+   "modified": "Tue, 29 Dec 2026 15:30:17 GMT",
    "url": "https://9to5linux.com/feed"
   },
   "asahi": {
@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b33a4b0-29957\"",
-   "modified": "Tue, 29 Dec 2026 12:16:48 GMT",
+   "etag": "\"6b341544-29957\"",
+   "modified": "Tue, 29 Dec 2026 20:17:08 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -62,7 +62,7 @@
   },
   "kernelorg": {
    "etag": null,
-   "modified": "Wed, 23 Dec 2026 10:10:17 GMT",
+   "modified": "Tue, 29 Dec 2026 15:35:35 GMT",
    "url": "https://www.kernel.org/releases.json"
   },
   "linaro": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Tue, 29 Dec 2026 12:39:19 GMT",
+   "modified": "Tue, 29 Dec 2026 20:40:34 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnx841trdaaz-cpf\"",
-   "modified": "Tue, 29 Dec 2026 12:42:38 GMT",
+   "etag": "\"dnxigv7niyj6-cpz\"",
+   "modified": "Tue, 29 Dec 2026 20:49:34 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"c4f82699fa1ea2441c402d6306fd5aca0e938afdd09f3139b50763ae7305c74e\"",
+   "etag": "\"d6b0a1e2e1198391b294c905c7f1e908e8f238b5970faa6bd5b257203fb2e041\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"11085d77f35ecf7f2b3dfa8ea3149c03027848f2989c281e19c55025783299ba\"",
+   "etag": "\"676a6ad2c0e4d8421a0f8599999dc6bb65245ac42b566e362961d95e4c3eac1b\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,34 +102,34 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Tue, 29 Dec 2026 12:43:54 GMT",
+   "modified": "Tue, 29 Dec 2026 20:49:31 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"5969d-663c48c3185e2\"",
-   "modified": "Tue, 29 Dec 2026 12:01:17 GMT",
+   "etag": "\"5969d-663cb4065795e\"",
+   "modified": "Tue, 29 Dec 2026 20:01:10 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"10bb31-663c3bacb685c\"",
-   "modified": "Tue, 29 Dec 2026 11:02:43 GMT",
+   "etag": "\"10bb31-663cb45e91739\"",
+   "modified": "Tue, 29 Dec 2026 20:02:42 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
-   "etag": "\"6b0b4c6a-d1026\"",
-   "modified": "Sat, 28 Nov 2026 21:49:30 GMT",
+   "etag": "\"6b0b4c69-d1026\"",
+   "modified": "Sat, 28 Nov 2026 21:49:29 GMT",
    "url": "https://a13xp0p0v.github.io/feed.xml"
   },
   "thehackernews": {
    "etag": null,
-   "modified": "Tue, 29 Dec 2026 11:43:00 GMT",
+   "modified": "Tue, 29 Dec 2026 20:44:54 GMT",
    "url": "https://feeds.feedburner.com/TheHackersNews"
   }
  },
  "cves": {
-  "7.4": 3871
+  "7.4": 4000
  },
- "fetched": 1798548275,
+ "fetched": 1798577398,
  "status": {
   "longterm": [
    {
@@ -171,9 +171,9 @@
    "version": "7.4"
   },
   "next": {
-   "released": 1797872530,
-   "url": "https://git.kernel.org/next/linux-next/h/next-20261221",
-   "version": "next-20261221"
+   "released": 1798557776,
+   "url": "https://git.kernel.org/next/linux-next/h/next-20261229",
+   "version": "next-20261229"
   },
   "stable": [
    {
@@ -237,6 +237,21 @@
    "title": "Linux 6.12.123",
    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.12.123",
    "version": "6.12.123"
+  },
+  "034f854f49": {
+   "added": 1798577398,
+   "id": "034f854f49",
+   "published": 1798560080,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122936-CVE-2026-161735-5807@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "Doing atomic_dec() and then separate atomic_read() leaves small race window leading to double free in stratix10_svc_remove_async_client(): CPU 0 CPU 1 ===== ===== refcount == 2 stratix10_svc_remove_async_client() stratix10_svc_remove_async_client()…",
+   "title": "CVE-2026-161735: firmware: stratix10-svc: Use proper atomic to fix possible double free",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122936-CVE-2026-161735-5807@gregkh/"
   },
   "040773cc37": {
    "added": 1797635349,
@@ -407,6 +422,36 @@
    "title": "Slackware-Based Salix 2026.12 Released with Linux Kernel 6.18 LTS, Xfce 4.20",
    "url": "https://9to5linux.com/slackware-based-salix-2026-12-released-with-linux-kernel-6-18-lts-xfce-4-20"
   },
+  "09a2d594be": {
+   "added": 1798577398,
+   "id": "09a2d594be",
+   "published": 1798548399,
+   "refs": [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html"
+    ]
+   ],
+   "source": "the-hacker-news",
+   "summary": "A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers at Ikotas Labs, a security research firm, demonstrated yesterday.",
+   "title": "New \"BunkerBuster\" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules",
+   "url": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html"
+  },
+  "0aef31154d": {
+   "added": 1798577398,
+   "id": "0aef31154d",
+   "published": 1798560070,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122938-CVE-2026-161742-9114@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "Notification keys are checked against an inclusive maximum, but optee_notif_init() passes that maximum to bitmap_zalloc() as the number of bits. The bitmap is therefore one bit short.",
+   "title": "CVE-2026-161742: tee: optee: allocate a bitmap for all valid notification keys",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122938-CVE-2026-161742-9114@gregkh/"
+  },
   "0b61dab374": {
    "added": 1798491174,
    "id": "0b61dab374",
@@ -531,6 +576,21 @@
    "title": "Uncovering Hidden TCP Throttling in the Linux Kernel",
    "url": "https://www.cdn77.com/blog/debugging-nginx-linux-contribution"
   },
+  "0e5f78d8f1": {
+   "added": 1798577398,
+   "id": "0e5f78d8f1",
+   "published": 1798560387,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122943-CVE-2026-161749-a997@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "tcp_rtt_estimator() keeps its state in u32 fields, in microseconds. srtt_us holds 8 times the smoothed RTT, so it wraps at an RTT of 536.9 s. Samples can be larger than that: - For an ACK of retransmitted data, the sample is the timestamp clock minus TSecr…",
+   "title": "CVE-2026-161749: tcp: clamp RTT samples in tcp_rtt_estimator()",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122943-CVE-2026-161749-a997@gregkh/"
+  },
   "0e8632f76d": {
    "added": 1797907385,
    "id": "0e8632f76d",
@@ -651,6 +711,36 @@
    "title": "F2FS Enables Sub-Page Block Size Support + Other Enhancements For Linux 7.5",
    "url": "https://www.phoronix.com/news/Linux-7.5-F2FS"
   },
+  "17f8f2baf6": {
+   "added": 1798577398,
+   "id": "17f8f2baf6",
+   "published": 1798559782,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122903-CVE-2026-161722-454f@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "When setting a Xen event channel from a kthread, get a reference to the VM's mm prior to borrowing the mm, and bail with -EFAULT if the mm is dead or dying. The VM's irqfds are deactivated only when the VM itself is dying, i.e.",
+   "title": "CVE-2026-161722: KVM: x86/xen: Pin kvm->mm prior to borrowing mm when setting event channel",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122903-CVE-2026-161722-454f@gregkh/"
+  },
+  "189024b378": {
+   "added": 1798577398,
+   "id": "189024b378",
+   "published": 1798560077,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122936-CVE-2026-161734-07e1@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "nvme_strlen() strips the space padding from Identify Controller string fields without checking the remaining length. A device returning an all-space Model Number or Firmware Revision, which the NVMe spec's space padding rules allow, drives the index below…",
+   "title": "CVE-2026-161734: nvme: guard nvme_strlen() against all-space strings",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122936-CVE-2026-161734-07e1@gregkh/"
+  },
   "1a448d2520": {
    "added": 1797819466,
    "id": "1a448d2520",
@@ -695,6 +785,21 @@
    "summary": "This article takes a technical deep dive into how virtio-msg works and explores the protocol, initialization flow, notifications, and example bus bindings such as FF-A, PCI, and Xen.",
    "title": "How virtio-msg Works: A Technical Deep Dive into Message-Based Virtio",
    "url": "https://www.linaro.org/blog/how-virtio-msg-works-a-technical-deep-dive-into-message-based-virtio-1/"
+  },
+  "1c942a6ed3": {
+   "added": 1798577398,
+   "id": "1c942a6ed3",
+   "published": 1798560382,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122942-CVE-2026-161747-de30@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "fou_recv_pull() and gue_udp_recv() shrink the outer IPv4 tot_len or IPv6 payload_len in place. If the skb is a clone (e.g. AF_PACKET or tc mirred holds a copy), that copy sees a wrong outer length.",
+   "title": "CVE-2026-161747: fou: unclone skb before changing the outer header on receive",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122942-CVE-2026-161747-de30@gregkh/"
   },
   "1d27e44f20": {
    "added": 1797587940,
@@ -1520,6 +1625,21 @@
    "title": "Generic \"gpu_type\" Proposed For Linux DRM Drivers For Differentiating iGPU vs. dGPU",
    "url": "https://www.phoronix.com/news/Linux-GPU-Type-Proposal"
   },
+  "4203d79ff6": {
+   "added": 1798577398,
+   "id": "4203d79ff6",
+   "published": 1798560090,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122937-CVE-2026-161739-aa42@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "When lazily zeroing an inode table, ext4_init_inode_table() issues a cache flush to make sure the zeroed blocks have reached the disk before setting the EXT4_BG_INODE_ZEROED flag, but the return value is ignored.",
+   "title": "CVE-2026-161739: ext4: check return value of blkdev_issue_flush() when initializing inode tables",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122937-CVE-2026-161739-aa42@gregkh/"
+  },
   "4354313d04": {
    "added": 1798548275,
    "id": "4354313d04",
@@ -1855,6 +1975,22 @@
    "title": "Linux 7.5 Networking Merges Initial Infrastructure For QUIC, More WiFi 8",
    "url": "https://www.phoronix.com/news/Linux-7.5-Networking"
   },
+  "528bdaba05": {
+   "added": 1798577398,
+   "id": "528bdaba05",
+   "paywalled": 1,
+   "published": 1798554037,
+   "refs": [
+    [
+     "LWN.net",
+     "https://lwn.net/Articles/1113887/"
+    ]
+   ],
+   "source": "lwn-net",
+   "summary": "Confidential computing—the use of hardware to keep virtual-machine (VM) memory private from the host—was a popular topic at KVM Forum 2026, accounting for about a fifth of the talks.",
+   "title": "In-place memory conversion for confidential VMs",
+   "url": "https://lwn.net/Articles/1113887/"
+  },
   "5320ea4809": {
    "added": 1797884275,
    "id": "5320ea4809",
@@ -2088,6 +2224,21 @@
    "title": "CVE-2026-146211: nvmet: zero the reservation report tail beyond NUMD",
    "url": "https://lore.kernel.org/linux-cve-announce/2026121623-CVE-2026-146211-048e@gregkh/"
   },
+  "5ca7f7134e": {
+   "added": 1798577398,
+   "id": "5ca7f7134e",
+   "published": 1798559779,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122903-CVE-2026-161721-fcde@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "lan966x_xdp_xmit() counts a frame as transmitted when lan966x_fdma_xmit_xdpf() returns 0, and its caller only returns the frames that were not counted.",
+   "title": "CVE-2026-161721: net: lan966x: return an error for XDP frames that are not queued",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122903-CVE-2026-161721-fcde@gregkh/"
+  },
   "5d3d101928": {
    "added": 1797692537,
    "id": "5d3d101928",
@@ -2208,6 +2359,21 @@
    "title": "REJECTED: CVE-2026-143469: mm/shmem: don't drop a folio whose swap write failed",
    "url": "https://lore.kernel.org/linux-cve-announce/2026122114-REJECTED-95f6@gregkh/"
   },
+  "644b1ea86b": {
+   "added": 1798577398,
+   "id": "644b1ea86b",
+   "published": 1798559787,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122902-CVE-2026-161714-72ab@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "amd_mce_usable_address() reads the per-CPU smca_banks array at index m->bank on the running CPU. The index is not checked, and the bank belongs to m->extcpu, not to whichever CPU is decoding. m->bank is unbounded here.",
+   "title": "CVE-2026-161714: x86/mce/amd: Fix bank lookup in amd_mce_usable_address()",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122902-CVE-2026-161714-72ab@gregkh/"
+  },
   "65403201f5": {
    "added": 1798012198,
    "id": "65403201f5",
@@ -2297,6 +2463,21 @@
    "summary": "A big surprise this year was Con Kolivas returning to Linux kernel development in maintaining his various out-of-tree patches. He revived his \"-ck\" patchset and his work on the MuQSS scheduler that evolved from his former Brain F*** Scheduler initiative.",
    "title": "Con Kolivas Posts New MuQSS Scheduler Patches For The Linux Kernel",
    "url": "https://www.phoronix.com/news/MuQSS-Linux-7.4-ck2"
+  },
+  "6a0aa46686": {
+   "added": 1798577398,
+   "id": "6a0aa46686",
+   "published": 1798560082,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122936-CVE-2026-161736-cf63@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "printer_soft_reset() tests rx_reqs_active in its second draining loop but retrieves the next entry from rx_buffers. If rx_reqs_active is non-empty after endpoint shutdown, this operates on the wrong list and never removes the active entry, leading to list…",
+   "title": "CVE-2026-161736: usb: gadget: f_printer: use the active RX list in soft reset",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122936-CVE-2026-161736-cf63@gregkh/"
   },
   "6a6753fa8f": {
    "added": 1797962397,
@@ -2455,6 +2636,21 @@
    "title": "Benchmarking The AI+Rust Created NVDRIVER Against Nouveau vs. NVIDIA R620 Linux GPU Drivers",
    "url": "https://www.phoronix.com/review/nvdriver-benchmarks"
   },
+  "723a641fd1": {
+   "added": 1798577398,
+   "id": "723a641fd1",
+   "published": 1798559784,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122904-CVE-2026-161723-fa89@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "syzbot reported a KCSAN data race on struct trace_event_file::flags between filter_disable() and __trace_trigger_soft_disabled(): BUG: KCSAN: data-race in __trace_trigger_soft_disabled / apply_subsystem_event_filter write to 0xffff888100172888 of 8 bytes by…",
+   "title": "CVE-2026-161723: tracing/filters: Use atomic bitops and READ_ONCE() for trace_event_file::flags",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122904-CVE-2026-161723-fa89@gregkh/"
+  },
   "73c6331fd9": {
    "added": 1798124049,
    "id": "73c6331fd9",
@@ -2612,6 +2808,21 @@
    "summary": "CachyOS is now shipping its newest distribution kernel built atop this weekend's stable release of Linux 7.4…",
    "title": "CachyOS Squeezing More Performance Out Of Its Linux 7.4 Kernel",
    "url": "https://www.phoronix.com/news/CachyOS-More-LInux-7.4-Perf"
+  },
+  "783cab7987": {
+   "added": 1798577398,
+   "id": "783cab7987",
+   "published": 1798560075,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122938-CVE-2026-161744-c87b@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "fastrpc_context_alloc() takes a reference on fl via fastrpc_user_get() for the lifetime of every context, and fastrpc_context_free() always unlinks the context from fl->pending before releasing that reference with fastrpc_user_put().",
+   "title": "CVE-2026-161744: misc: fastrpc: remove dead context drain in fastrpc_user_free()",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122938-CVE-2026-161744-c87b@gregkh/"
   },
   "78725483a4": {
    "added": 1798052738,
@@ -2964,6 +3175,21 @@
    "title": "Btrfs Ready With More Performance Enhancements In Linux 7.5",
    "url": "https://www.phoronix.com/news/Linux-7.5-Btrfs"
   },
+  "88e628ebd8": {
+   "added": 1798577398,
+   "id": "88e628ebd8",
+   "published": 1798560384,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122942-CVE-2026-161748-850f@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "tcp_bpf_send_verdict() keeps the verdict of the sk_msg prog in psock->eval and runs the prog only when eval is __SK_NONE. For __SK_PASS it resets eval only after tcp_bpf_push() returns 0.",
+   "title": "CVE-2026-161748: bpf, sockmap: Don't let an SK_PASS verdict cover the next message",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122942-CVE-2026-161748-850f@gregkh/"
+  },
   "8a25bb2086": {
    "added": 1797692537,
    "id": "8a25bb2086",
@@ -3123,6 +3349,21 @@
    "summary": "Did your audio stop working when updating from say Linux 7.4-rc1 to 7.4-rc2 -- or straight to the latter from an earlier series? Then you are not alone, as a few people ran into a problem this patch should fix: ASoC: soc-core: reset rtd->num_components after…",
    "title": "Did your audio stop working when updating from say Linux 7.4-rc1 to 7.4-rc2 -- or straight to the latter from an…",
    "url": "https://lore.kernel.org/all/20261109102536.357134-1-ghidoliemanuele@gmail.com/"
+  },
+  "9357701e5d": {
+   "added": 1798577398,
+   "id": "9357701e5d",
+   "published": 1798560085,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122937-CVE-2026-161737-1c62@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "Fix the bb sizing in pte_update_cmd_size() to match what we emit in build_pt_update_batch_sram() on non-4K PAGE_SIZE hosts. For example, with 64K PAGE_SIZE we round down the number of GPU PTEs per SDI to be naturally aligned to 16, but that means we don't get…",
+   "title": "CVE-2026-161737: drm/xe/migrate: fix pte_update_cmd_size() for non-4K PAGE_SIZE",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122937-CVE-2026-161737-1c62@gregkh/"
   },
   "94fd233807": {
    "added": 1797587940,
@@ -3361,6 +3602,36 @@
    "title": "CVE-2026-146209: net: af_key: fix use-after-free in dump_sp() on policy migrate",
    "url": "https://lore.kernel.org/linux-cve-announce/2026121623-CVE-2026-146209-14b0@gregkh/"
   },
+  "9be84fb5ea": {
+   "added": 1798577398,
+   "id": "9be84fb5ea",
+   "published": 1798559774,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122903-CVE-2026-161719-e1d9@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "event_create_dir() takes a reference on the trace_event_file that is dropped by the release callback of the \"enable\" eventfs entry. A read-only (backup) instance only registers the first NR_RO_EVENT_ENTRIES entries, so release_ei() never reaches that callback…",
+   "title": "CVE-2026-161719: tracing: Fix trace_event_file leak on read-only instances",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122903-CVE-2026-161719-e1d9@gregkh/"
+  },
+  "9c649a4b36": {
+   "added": 1798577398,
+   "id": "9c649a4b36",
+   "published": 1798560073,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122938-CVE-2026-161743-f3ad@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "Currently, kprobe_optimizer() holds kprobe_mutex, text_mutex, and cpus_read_lock() simultaneously while executing synchronize_rcu_tasks(). Under PREEMPT_LAZY and server workloads with long-running CPU-bound kernel tasks or heavy cgroup writeback loops…",
+   "title": "CVE-2026-161743: kprobes: Make optprobe optimizer multi-generational and asynchronous",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122938-CVE-2026-161743-f3ad@gregkh/"
+  },
   "9d34d002af": {
    "added": 1797635061,
    "id": "9d34d002af",
@@ -3409,6 +3680,21 @@
    "summary": "xhci_resume() may halt and reset xHC. It then frees all virt devices without holding xhci->lock, before the host is reinitialized and started again.",
    "title": "CVE-2026-157678: xhci: check for halted host before accessing virt devices in xhci_check_args()",
    "url": "https://lore.kernel.org/linux-cve-announce/2026122211-CVE-2026-157678-1fa3@gregkh/"
+  },
+  "9e049ec140": {
+   "added": 1798577398,
+   "id": "9e049ec140",
+   "published": 1798560379,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122942-CVE-2026-161746-8938@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "Commit afa6d5a16bf2 (\"ext4: remove PAGE_SIZE checks for rec_len conversion\") made ext4_rec_len_from_disk() read a rec_len of 0 as \"this entry covers the whole block\" for every block size.",
+   "title": "CVE-2026-161746: ext4: do not accept rec_len 0 for block sizes below 64k",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122942-CVE-2026-161746-8938@gregkh/"
   },
   "9e04e1301e": {
    "added": 1798052738,
@@ -3716,6 +4002,36 @@
    "title": "CVE-2026-157689: Bluetooth: hci_serdev: Fix use-after-free in hci_uart_unregister_device()",
    "url": "https://lore.kernel.org/linux-cve-announce/2026122213-CVE-2026-157689-1a43@gregkh/"
   },
+  "b5cc4cf395": {
+   "added": 1798577398,
+   "id": "b5cc4cf395",
+   "published": 1798559772,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122903-CVE-2026-161718-9fb6@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "inet_csk_listen_start() moves the socket to TCP_LISTEN before calling ->get_port() and ->hash(). If one of them fails, the socket goes back to TCP_CLOSE without going through inet_csk_listen_stop().",
+   "title": "CVE-2026-161718: tcp: purge Fast Open RST queue when listen() fails",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122903-CVE-2026-161718-9fb6@gregkh/"
+  },
+  "b635b086dd": {
+   "added": 1798577398,
+   "id": "b635b086dd",
+   "published": 1798560389,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122942-CVE-2026-161745-ae20@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "ipv6_rpl_srh_rcv() modifies the SRH and the IPv6 destination address without ensuring the packet data is writable. The skb may be cloned, for example by an AF_PACKET socket receiving on the ingress device.",
+   "title": "CVE-2026-161745: ipv6: rpl: unclone the skb before modifying the packet",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122942-CVE-2026-161745-ae20@gregkh/"
+  },
   "b64168534d": {
    "added": 1797587940,
    "id": "b64168534d",
@@ -4014,6 +4330,21 @@
    "title": "REJECTED: CVE-2026-139086: nvmet-auth: reject incomplete DHCHAP messages",
    "url": "https://lore.kernel.org/linux-cve-announce/2026122157-REJECTED-5c92@gregkh/"
   },
+  "c29ad94108": {
+   "added": 1798577398,
+   "id": "c29ad94108",
+   "published": 1798559777,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122903-CVE-2026-161720-dae5@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "Each receive queue registers its page_pool as the XDP memory model, which takes a second reference on the pool. On disconnect, xennet_disconnect_backend() calls page_pool_destroy() but never unregisters the rxq, so the pool's user count never reaches zero and…",
+   "title": "CVE-2026-161720: xen-netfront: unregister the XDP rxq before destroying its page_pool",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122903-CVE-2026-161720-dae5@gregkh/"
+  },
   "c3ca67d9e7": {
    "added": 1797587940,
    "id": "c3ca67d9e7",
@@ -4088,6 +4419,21 @@
    "summary": "For Linux 7.4 there were more than 17k lines of new Rust kernel code while for Linux 7.5 it looks like it will be another big cycle for bringing up more Linux kernel infrastructure in the Rust programming language…",
    "title": "Rust SR-IOV & VFIO Infrastructure Coming For Linux 7.5",
    "url": "https://www.phoronix.com/news/Linux-7.5-Rust-SR-IOV-VFIO"
+  },
+  "c771ac0b1e": {
+   "added": 1798577398,
+   "id": "c771ac0b1e",
+   "published": 1798560092,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122937-CVE-2026-161740-7942@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "Fix two incorrect fixup definitions in alc269_fixups[]. The pin configuration table is missing a zero-initialized terminating entry, which can cause the pin fixup handler to read beyond the end of the array.",
+   "title": "CVE-2026-161740: ALSA: hda/realtek: Fix incorrect fixup definitions in alc269",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122937-CVE-2026-161740-7942@gregkh/"
   },
   "c77a05c8be": {
    "added": 1797587940,
@@ -4179,6 +4525,21 @@
    "title": "CVE-2026-157676: slimbus: messaging: hold lock until transaction is completed",
    "url": "https://lore.kernel.org/linux-cve-announce/2026122211-CVE-2026-157676-84d9@gregkh/"
   },
+  "ca9c638428": {
+   "added": 1798577398,
+   "id": "ca9c638428",
+   "published": 1798560068,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122936-CVE-2026-161733-04eb@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "The connect and accept code and their rdma cm event handlers check the status with SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}() or WARN_ON_ONCE() and then set the status of the next step, but a concurrent teardown can run in between, e.g.",
+   "title": "CVE-2026-161733: smb: smbdirect: don't let the connection setup overwrite a teardown status",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122936-CVE-2026-161733-04eb@gregkh/"
+  },
   "cb65242a12": {
    "added": 1797907385,
    "id": "cb65242a12",
@@ -4253,6 +4614,21 @@
    "summary": "Shirudo is an open source security platform, rewritten from Tetragon, that lets AI agents write targeted eBPF-based mitigations and load them into running kernels and workloads while patches roll out.",
    "title": "Cisco and OpenAI introduce Shirudo",
    "url": "https://isovalent.com/blog/post/cisco-openai-shirudo/"
+  },
+  "cd6b422499": {
+   "added": 1798577398,
+   "id": "cd6b422499",
+   "published": 1798560097,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122936-CVE-2026-161732-31ee@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "__smbdirect_socket_schedule_cleanup() and smbdirect_socket_cleanup_work() read and change sc->status without any lock, while they may run concurrently, e.g.",
+   "title": "CVE-2026-161732: smb: smbdirect: don't let concurrent teardowns move the status backwards",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122936-CVE-2026-161732-31ee@gregkh/"
   },
   "ce23663d38": {
    "added": 1797962397,
@@ -4344,6 +4720,36 @@
    "title": "QEMU 11.2 Released with ARM, RISC-V, PowerPC, and x86 Emulation Improvements",
    "url": "https://9to5linux.com/qemu-11-2-released-with-arm-risc-v-powerpc-and-x86-emulation-improvements"
   },
+  "d27effaa51": {
+   "added": 1798577398,
+   "id": "d27effaa51",
+   "published": 1798560087,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122937-CVE-2026-161738-db88@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "update_tind_extent_range() advances lb->curr_block, an ext4_lblk_t, by max_entries * max_entries for every empty triple-indirect slot. One triple-indirect block spans max_entries^3 logical blocks, which exceeds 2^32 as soon as the block size is 8K or larger…",
+   "title": "CVE-2026-161738: ext4: fix the logical block counter overflow in indirect migration",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122937-CVE-2026-161738-db88@gregkh/"
+  },
+  "d2c5e151bd": {
+   "added": 1798577398,
+   "id": "d2c5e151bd",
+   "published": 1798550020,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-NTFS3"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Following the merge request last week for improvements to the modern NTFS kernel driver for Linux 7.5, merged this week are improvements to the existing NTFS3 read/write kernel driver maintained by Paragon Software…",
+   "title": "NTFS3 Driver Sees Fixes & New Improvements With Linux 7.5",
+   "url": "https://www.phoronix.com/news/Linux-7.5-NTFS3"
+  },
   "d2e68a53b6": {
    "added": 1797633993,
    "id": "d2e68a53b6",
@@ -4358,6 +4764,21 @@
    "summary": "Bastien Nocera has written a blog post about some of the things he's been working on for the BlueZ Linux Bluetooth stack, as well as what's next.",
    "title": "Nocera: BlueZ news 2026",
    "url": "https://lwn.net/Articles/1115151/"
+  },
+  "d324898db9": {
+   "added": 1798577398,
+   "id": "d324898db9",
+   "published": 1798560095,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026122937-CVE-2026-161741-06da@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "Fix length calculation for HMC-network and CPC names in OCF event data by excluding the GDS subvector header size. This prevents a potential invalid read access beyond the available GDS name data.",
+   "title": "CVE-2026-161741: s390/sclp_ocf: Fix calculation GDS values length",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026122937-CVE-2026-161741-06da@gregkh/"
   },
   "d4490f22ba": {
    "added": 1797635349,
