@@ -1,8 +1,8 @@
 {
  "cache": {
   "9to5linux": {
-   "etag": "W/\"4ef563786d870e0c321c6496c4728755-br\"",
-   "modified": "Wed, 30 Dec 2026 14:54:06 GMT",
+   "etag": "W/\"6d908de5991260314cdbb78c437f485a-br\"",
+   "modified": "Wed, 30 Dec 2026 20:16:28 GMT",
    "url": "https://9to5linux.com/feed"
   },
   "asahi": {
@@ -31,7 +31,7 @@
    "url": "https://lore.kernel.org/linux-cve-announce/new.atom"
   },
   "ebpf": {
-   "etag": "W/\"3c2b293ceb0f843bb8bcc9549c5b64c5-ssl\"",
+   "etag": "W/\"f5d1a0841e7a57c2587bc39f4c8d963a-ssl\"",
    "modified": null,
    "url": "https://ebpf.io/blog/rss.xml"
   },
@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b352e5e-29957\"",
-   "modified": "Wed, 30 Dec 2026 16:16:30 GMT",
+   "etag": "\"6b356699-29957\"",
+   "modified": "Wed, 30 Dec 2026 20:16:25 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Wed, 30 Dec 2026 17:27:03 GMT",
+   "modified": "Wed, 30 Dec 2026 23:28:42 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dny93nbdp3lb-cpz\"",
-   "modified": "Wed, 30 Dec 2026 17:41:48 GMT",
+   "etag": "\"dnygqpx08ltp-cpb\"",
+   "modified": "Wed, 30 Dec 2026 23:41:04 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"eac752c1746d0b0c1e863115ca5152e2df1917311cbc81934fa70c1fd671c361\"",
+   "etag": "\"f73d5e019dec565f0c0588c04c63c543058e53269e2261f07f8dea394dc20a04\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"b977f99f87bc5ac8f44a6f7a95e8ce622b3045ec4a871edec337e37be256c1df\"",
+   "etag": "\"f592556f60ba18a9116744bde4e6efd9d8de0f7e0ea1f7c86b821f4bbded5b9d\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,34 +102,34 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Wed, 30 Dec 2026 17:44:11 GMT",
+   "modified": "Wed, 30 Dec 2026 23:43:34 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"52393-663dcdabc6341\"",
-   "modified": "Wed, 30 Dec 2026 17:01:13 GMT",
+   "etag": "\"52396-663e1e1d42440\"",
+   "modified": "Wed, 30 Dec 2026 23:01:07 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"10bb31-663dce03964fd\"",
-   "modified": "Wed, 30 Dec 2026 17:02:46 GMT",
+   "etag": "\"10bb31-663e1e7a94472\"",
+   "modified": "Wed, 30 Dec 2026 23:02:45 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
-   "etag": "\"6b0b4c6a-d1026\"",
-   "modified": "Sat, 28 Nov 2026 21:49:30 GMT",
+   "etag": "\"6b0b4c69-d1026\"",
+   "modified": "Sat, 28 Nov 2026 21:49:29 GMT",
    "url": "https://a13xp0p0v.github.io/feed.xml"
   },
   "thehackernews": {
    "etag": null,
-   "modified": "Wed, 30 Dec 2026 17:15:10 GMT",
+   "modified": "Wed, 30 Dec 2026 23:23:49 GMT",
    "url": "https://feeds.feedburner.com/TheHackersNews"
   }
  },
  "cves": {
   "7.4": 4001
  },
- "fetched": 1798652652,
+ "fetched": 1798674219,
  "status": {
   "longterm": [
    {
@@ -635,6 +635,21 @@
    "summary": "Writing 0 and then 1 to cgroup.pressure hides a cgroup's pressure files and shows them again with kernfs_show(). If a PSI trigger is written to one of these files at the same time, the show can hit this warning: WARNING: fs/kernfs/dir.c:1480 at…",
    "title": "CVE-2026-161607: kernfs: check the active count only before a node's first activation",
    "url": "https://lore.kernel.org/linux-cve-announce/2026122918-CVE-2026-161607-207e@gregkh/"
+  },
+  "129ad6bb78": {
+   "added": 1798674219,
+   "id": "129ad6bb78",
+   "published": 1798661787,
+   "refs": [
+    [
+     "9to5Linux",
+     "https://9to5linux.com/linuxconsole-2026-is-out-with-flatpak-support-opkg-manager-and-mate-1-29"
+    ]
+   ],
+   "source": "9to5linux",
+   "summary": "LinuxConsole 2026 independent distribution is now available for download powered by Linux kernel 6.18 LTS and featuring the latest MATE 1.29 desktop environment by default.",
+   "title": "LinuxConsole 2026 Is Out with Flatpak Support, Opkg Manager, and MATE 1.29",
+   "url": "https://9to5linux.com/linuxconsole-2026-is-out-with-flatpak-support-opkg-manager-and-mate-1-29"
   },
   "150ba25478": {
    "added": 1798548275,
@@ -1765,6 +1780,21 @@
    "title": "CVE-2026-157691: KVM: x86/mmu: Reload MMU on *every* page pre-fault attempt/iteration",
    "url": "https://lore.kernel.org/linux-cve-announce/2026122214-CVE-2026-157691-bea0@gregkh/"
   },
+  "48cd48a2dc": {
+   "added": 1798674219,
+   "id": "48cd48a2dc",
+   "published": 1794873600,
+   "refs": [
+    [
+     "eBPF.io",
+     "https://eorlov.org/posts/2026/filetrace-file-to-network-observability/"
+    ]
+   ],
+   "source": "ebpf-io",
+   "summary": "How Linux sendfile ties a file to a socket, and why ordinary reads and writes leave that link uncertain.",
+   "title": "Filetrace: connecting file reads to network traffic with eBPF",
+   "url": "https://eorlov.org/posts/2026/filetrace-file-to-network-observability/"
+  },
   "48f3d41ad1": {
    "added": 1798100772,
    "id": "48f3d41ad1",
@@ -2438,6 +2468,21 @@
    "summary": "Here is a look at how modern kernel teams use TuxSuite to fast-track development, optimize costs, and scale testing when needed without the overhead of hardware management.",
    "title": "Scaling Linux Kernel Testing Without Expanding Your Hardware Labs",
    "url": "https://www.linaro.org/blog/scaling-linux-kernel-testing-without-expanding-your-hardware-labs/"
+  },
+  "66ac1b16a0": {
+   "added": 1798674219,
+   "id": "66ac1b16a0",
+   "published": 1798656355,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/review/nvidia-nouveau-eoy2026"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "As part of my year-end benchmarking rituals tend to be a fresh look at open-source Nouveau graphics driver stack compared to the official NVIDIA Linux driver stack.",
+   "title": "Open-Source Nouveau + NVK Around 60% The Performance Of NVIDIA's Driver For 2026",
+   "url": "https://www.phoronix.com/review/nvidia-nouveau-eoy2026"
   },
   "66de643351": {
    "added": 1797884275,
@@ -5203,6 +5248,21 @@
    "summary": "The past few months has seen AMD Linux engineers working on supporting Enhanced SMT Protection \"ESMTP\" for SEV-SNP running virtual machines. For Linux 7.5, the guest VM support for ESMTP is now in place…",
    "title": "AMD Enhanced SMT Protection For Guest VMs Now Present In Linux 7.5",
    "url": "https://www.phoronix.com/news/AMD-Guest-ESMTP-Linux-7.5"
+  },
+  "e1c1e0d8ea": {
+   "added": 1798674219,
+   "id": "e1c1e0d8ea",
+   "published": 1798656203,
+   "refs": [
+    [
+     "9to5Linux",
+     "https://9to5linux.com/endeavouros-triton-rolls-out-with-linux-7-3-lts-kde-plasma-6-8-and-more"
+    ]
+   ],
+   "source": "9to5linux",
+   "summary": "EndeavourOS Triton distribution is now available for download with Linux kernel 7.3 LTS, KDE Plasma 6.8, and other changes. Here’s what’s new!",
+   "title": "EndeavourOS Triton Rolls Out with Linux 7.3 LTS, KDE Plasma 6.8, and More",
+   "url": "https://9to5linux.com/endeavouros-triton-rolls-out-with-linux-7-3-lts-kde-plasma-6-8-and-more"
   },
   "e35b63b393": {
    "added": 1798012198,
