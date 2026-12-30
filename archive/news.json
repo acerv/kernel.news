@@ -1,8 +1,8 @@
 {
  "cache": {
   "9to5linux": {
-   "etag": "W/\"7f516434661cef6c2c3f64720811a99c-br\"",
-   "modified": "Tue, 29 Dec 2026 15:30:17 GMT",
+   "etag": "W/\"e93a4ae627a2be4e87f9d3ca1ba06751-br\"",
+   "modified": "Tue, 29 Dec 2026 23:44:00 GMT",
    "url": "https://9to5linux.com/feed"
   },
   "asahi": {
@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b341544-29957\"",
-   "modified": "Tue, 29 Dec 2026 20:17:08 GMT",
+   "etag": "\"6b344d5d-29957\"",
+   "modified": "Wed, 30 Dec 2026 00:16:29 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Tue, 29 Dec 2026 20:40:34 GMT",
+   "modified": "Wed, 30 Dec 2026 01:42:09 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnxigv7niyj6-cpz\"",
-   "modified": "Tue, 29 Dec 2026 20:49:34 GMT",
+   "etag": "\"dnxoxzaw1v5w-cpz\"",
+   "modified": "Wed, 30 Dec 2026 01:54:02 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"d6b0a1e2e1198391b294c905c7f1e908e8f238b5970faa6bd5b257203fb2e041\"",
+   "etag": "\"c9b4bfe43f6de5cffb34e7a15313b1131b9a48928fbe44a1897193e778880068\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"676a6ad2c0e4d8421a0f8599999dc6bb65245ac42b566e362961d95e4c3eac1b\"",
+   "etag": "\"407a748608caa268c805fd3b36d5a578fe0a006275f9d60564212f7744a4c5b5\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,34 +102,34 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Tue, 29 Dec 2026 20:49:31 GMT",
+   "modified": "Wed, 30 Dec 2026 01:54:54 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"5969d-663cb4065795e\"",
-   "modified": "Tue, 29 Dec 2026 20:01:10 GMT",
+   "etag": "\"5969d-663cf71682939\"",
+   "modified": "Wed, 30 Dec 2026 01:01:12 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"10bb31-663cb45e91739\"",
-   "modified": "Tue, 29 Dec 2026 20:02:42 GMT",
+   "etag": "\"10bb31-663cdc9d0ba04\"",
+   "modified": "Tue, 29 Dec 2026 23:02:45 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
-   "etag": "\"6b0b4c69-d1026\"",
-   "modified": "Sat, 28 Nov 2026 21:49:29 GMT",
+   "etag": "\"6b0b4c6a-d1026\"",
+   "modified": "Sat, 28 Nov 2026 21:49:30 GMT",
    "url": "https://a13xp0p0v.github.io/feed.xml"
   },
   "thehackernews": {
    "etag": null,
-   "modified": "Tue, 29 Dec 2026 20:44:54 GMT",
+   "modified": "Wed, 30 Dec 2026 01:07:34 GMT",
    "url": "https://feeds.feedburner.com/TheHackersNews"
   }
  },
  "cves": {
   "7.4": 4000
  },
- "fetched": 1798577398,
+ "fetched": 1798595713,
  "status": {
   "longterm": [
    {
@@ -3209,6 +3209,21 @@
    "title": "Linux 7.3.10",
    "url": "https://cdn.kernel.org/pub/linux/kernel/v7.x/ChangeLog-7.3.10",
    "version": "7.3.10"
+  },
+  "8c7b956524": {
+   "added": 1798595713,
+   "id": "8c7b956524",
+   "published": 1798591543,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/ReactOS-2026-Arbiter"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "The ReactOS project for providing an open-source operating system with Windows software/driver binary compatibility had a pretty successful 2026.",
+   "title": "ReactOS Ends 2026 With Big Improvement Toward Booting On Modern Hardware & Driver Fixes",
+   "url": "https://www.phoronix.com/news/ReactOS-2026-Arbiter"
   },
   "8d396c5fb9": {
    "added": 1798491174,
