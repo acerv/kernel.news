@@ -1,18 +1,18 @@
 {
  "cache": {
   "9to5linux": {
-   "etag": "W/\"e93a4ae627a2be4e87f9d3ca1ba06751-br\"",
-   "modified": "Tue, 29 Dec 2026 23:44:00 GMT",
+   "etag": "W/\"4ef563786d870e0c321c6496c4728755-br\"",
+   "modified": "Wed, 30 Dec 2026 14:54:06 GMT",
    "url": "https://9to5linux.com/feed"
   },
   "asahi": {
-   "etag": "\"6b30d5c3-600e\"",
-   "modified": "Sun, 27 Dec 2026 09:09:23 GMT",
+   "etag": "\"6b30d5c6-600e\"",
+   "modified": "Sun, 27 Dec 2026 09:09:26 GMT",
    "url": "https://asahilinux.org/blog/index.xml"
   },
   "bgregg": {
-   "etag": "\"2349d-64a310a7bc380\"",
-   "modified": "Sat, 07 Feb 2026 00:32:30 GMT",
+   "etag": "\"2386b-663d94fe93300\"",
+   "modified": "Wed, 30 Dec 2026 12:47:40 GMT",
    "url": "https://www.brendangregg.com/blog/rss.xml"
   },
   "bootlin": {
@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b34be20-29957\"",
-   "modified": "Wed, 30 Dec 2026 08:17:36 GMT",
+   "etag": "\"6b352e5e-29957\"",
+   "modified": "Wed, 30 Dec 2026 16:16:30 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -56,13 +56,13 @@
    "url": "https://kernelci.org/feed/"
   },
   "kernellogger": {
-   "etag": "W/\"feac2143e3dcadfe70320331808f64ee\"",
+   "etag": "W/\"ea449e4a58e12f12afad8600c9bf4a74\"",
    "modified": null,
    "url": "https://hachyderm.io/@kernellogger.rss"
   },
   "kernelorg": {
    "etag": null,
-   "modified": "Tue, 29 Dec 2026 15:35:35 GMT",
+   "modified": "Wed, 30 Dec 2026 13:15:17 GMT",
    "url": "https://www.kernel.org/releases.json"
   },
   "linaro": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Wed, 30 Dec 2026 09:24:50 GMT",
+   "modified": "Wed, 30 Dec 2026 17:27:03 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "W/\"5792c40da8634ae022675f33b22ed642\"",
-   "modified": null,
+   "etag": "\"dny93nbdp3lb-cpz\"",
+   "modified": "Wed, 30 Dec 2026 17:41:48 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"7a769d8f463abfeb49ddc69240b175c5d65626e7926c8a99ffe5a94a29129b15\"",
+   "etag": "\"eac752c1746d0b0c1e863115ca5152e2df1917311cbc81934fa70c1fd671c361\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"5260af11c289fab09da65d00823d4af74a9ad6fb6328e8d03b564dfc4f760b80\"",
+   "etag": "\"b977f99f87bc5ac8f44a6f7a95e8ce622b3045ec4a871edec337e37be256c1df\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,17 +102,17 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Wed, 30 Dec 2026 09:28:28 GMT",
+   "modified": "Wed, 30 Dec 2026 17:44:11 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"5969d-663d62602dea5\"",
-   "modified": "Wed, 30 Dec 2026 09:01:12 GMT",
+   "etag": "\"52393-663dcdabc6341\"",
+   "modified": "Wed, 30 Dec 2026 17:01:13 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"10bb31-663d554f7a9ff\"",
-   "modified": "Wed, 30 Dec 2026 08:02:44 GMT",
+   "etag": "\"10bb31-663dce03964fd\"",
+   "modified": "Wed, 30 Dec 2026 17:02:46 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
@@ -122,14 +122,14 @@
   },
   "thehackernews": {
    "etag": null,
-   "modified": "Wed, 30 Dec 2026 08:48:21 GMT",
+   "modified": "Wed, 30 Dec 2026 17:15:10 GMT",
    "url": "https://feeds.feedburner.com/TheHackersNews"
   }
  },
  "cves": {
-  "7.4": 4000
+  "7.4": 4001
  },
- "fetched": 1798622936,
+ "fetched": 1798652652,
  "status": {
   "longterm": [
    {
@@ -138,19 +138,19 @@
     "version": "6.18.71"
    },
    {
-    "released": 1797684376,
-    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.12.123",
-    "version": "6.12.123"
+    "released": 1798635613,
+    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.12.124",
+    "version": "6.12.124"
    },
    {
-    "released": 1797684230,
-    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.6.166",
-    "version": "6.6.166"
+    "released": 1798635352,
+    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.6.167",
+    "version": "6.6.167"
    },
    {
-    "released": 1797683806,
-    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.1.196",
-    "version": "6.1.196"
+    "released": 1798635224,
+    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.1.197",
+    "version": "6.1.197"
    },
    {
     "eol": 1,
@@ -740,6 +740,26 @@
    "summary": "nvme_strlen() strips the space padding from Identify Controller string fields without checking the remaining length. A device returning an all-space Model Number or Firmware Revision, which the NVMe spec's space padding rules allow, drives the index below…",
    "title": "CVE-2026-161734: nvme: guard nvme_strlen() against all-space strings",
    "url": "https://lore.kernel.org/linux-cve-announce/2026122936-CVE-2026-161734-07e1@gregkh/"
+  },
+  "19a6f22420": {
+   "added": 1798652652,
+   "id": "19a6f22420",
+   "published": 1798635613,
+   "refs": [
+    [
+     "kernel.org",
+     "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.12.124"
+    ],
+    [
+     "Announcement",
+     "https://lore.kernel.org/lkml/?q=s%3A%22Linux%206.12.124%22"
+    ]
+   ],
+   "source": "kernel-org",
+   "summary": "Longterm maintenance update for the 6.12 series.",
+   "title": "Linux 6.12.124",
+   "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.12.124",
+   "version": "6.12.124"
   },
   "1a448d2520": {
    "added": 1797819466,
@@ -2464,6 +2484,26 @@
    "title": "Con Kolivas Posts New MuQSS Scheduler Patches For The Linux Kernel",
    "url": "https://www.phoronix.com/news/MuQSS-Linux-7.4-ck2"
   },
+  "69d5ec833d": {
+   "added": 1798652652,
+   "id": "69d5ec833d",
+   "published": 1798635352,
+   "refs": [
+    [
+     "kernel.org",
+     "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.6.167"
+    ],
+    [
+     "Announcement",
+     "https://lore.kernel.org/lkml/?q=s%3A%22Linux%206.6.167%22"
+    ]
+   ],
+   "source": "kernel-org",
+   "summary": "Longterm maintenance update for the 6.6 series.",
+   "title": "Linux 6.6.167",
+   "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.6.167",
+   "version": "6.6.167"
+  },
   "6a0aa46686": {
    "added": 1798577398,
    "id": "6a0aa46686",
@@ -3175,6 +3215,21 @@
    "title": "Btrfs Ready With More Performance Enhancements In Linux 7.5",
    "url": "https://www.phoronix.com/news/Linux-7.5-Btrfs"
   },
+  "881c021d00": {
+   "added": 1798652652,
+   "id": "881c021d00",
+   "published": 1798645984,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Input"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Linux 7.5 input subsystem updates include the removals of some old device drivers…",
+   "title": "Old Input Keypads & Mid-2000s Skype/VoIP Headset Drivers Retired In Linux 7.5",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Input"
+  },
   "88e628ebd8": {
    "added": 1798577398,
    "id": "88e628ebd8",
@@ -3189,6 +3244,21 @@
    "summary": "tcp_bpf_send_verdict() keeps the verdict of the sk_msg prog in psock->eval and runs the prog only when eval is __SK_NONE. For __SK_PASS it resets eval only after tcp_bpf_push() returns 0.",
    "title": "CVE-2026-161748: bpf, sockmap: Don't let an SK_PASS verdict cover the next message",
    "url": "https://lore.kernel.org/linux-cve-announce/2026122942-CVE-2026-161748-850f@gregkh/"
+  },
+  "89e1e93292": {
+   "added": 1798652652,
+   "id": "89e1e93292",
+   "published": 1798638424,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026123034-CVE-2026-161750-535f@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "Compound pages in registered buffers are accounted per ring, tracked in ctx->hpage_acct and charged when a ring takes its first reference to a given page.",
+   "title": "CVE-2026-161750: io_uring/rsrc: fix accounting for cloned buffers with huge pages",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026123034-CVE-2026-161750-535f@gregkh/"
   },
   "8a25bb2086": {
    "added": 1797692537,
@@ -3455,6 +3525,21 @@
    "title": "SparkyLinux 8.5 Released with Linux Kernel 7.4 Support and Debian 13.8 Base",
    "url": "https://9to5linux.com/sparkylinux-8-5-released-with-linux-kernel-7-4-support-and-debian-13-8-base"
   },
+  "9687d237df": {
+   "added": 1798652652,
+   "id": "9687d237df",
+   "published": 1798647551,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-ASUS-TF-Tablets"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "For those still hanging onto ASUS Transformer tablets/hybrids from the 2011~2012 era for those Android-focused devices, the mainline Linux 7.5 kernel coming out in 2027 is finally introducing some ASUS Transformer drivers for better upstream Linux support…",
+   "title": "Linux 7.5 Improves Support For 15 Year Old ASUS Transformer Tablets",
+   "url": "https://www.phoronix.com/news/Linux-7.5-ASUS-TF-Tablets"
+  },
   "974c1808c1": {
    "added": 1797884275,
    "id": "974c1808c1",
@@ -3538,6 +3623,21 @@
    "title": "Linux Kernel 7.4 Officially Released, This Is What’s New",
    "url": "https://9to5linux.com/linux-kernel-7-4-officially-released-this-is-whats-new"
   },
+  "9871192e66": {
+   "added": 1798652652,
+   "id": "9871192e66",
+   "published": 1798631778,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Dentry-Refcounts"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Merged on Tuesday were some late patches for the Linux 7.5 merge window but were still honored by Linus Torvalds as they contain a nice improvement to some core kernel code.",
+   "title": "Linux 7.5 Shows Up To 4.2x Improvement From Scalability Enhancements For Dentry Refcounts",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Dentry-Refcounts"
+  },
   "98bc3780d2": {
    "added": 1798548275,
    "id": "98bc3780d2",
@@ -3571,6 +3671,21 @@
    "summary": "Happy holidays everyone! Linux 7.4 has finally released, and with it another progress report. More upstreaming We continued to post patches to the kernel mailing lists this cycle, with some exciting changes coming down the pipe.",
    "title": "Progress Report: Linux 7.4",
    "url": "https://asahilinux.org/2026/12/progress-report-7-4/"
+  },
+  "9aab08793d": {
+   "added": 1798652652,
+   "id": "9aab08793d",
+   "published": 1798628252,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Ceph"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Ceph is seeing some nice improvements in the performance department to round out 2026 with code now merged for Linux 7.5…",
+   "title": "Ceph Seeing As Much As 5x Read Bandwidth Improvement In Linux 7.5",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Ceph"
   },
   "9ad34a3735": {
    "added": 1798144908,
@@ -4156,6 +4271,21 @@
    "summary": "In this blog we talk about the challenges of abstracting Virtio. Read the blog to find out more.",
    "title": "The Challenges of Abstracting Virtio",
    "url": "https://www.linaro.org/blog/the-challenges-of-abstracting-virtio/"
+  },
+  "ba79ffbefb": {
+   "added": 1798652652,
+   "id": "ba79ffbefb",
+   "published": 1798639195,
+   "refs": [
+    [
+     "LWN.net",
+     "https://lwn.net/Articles/1117028/"
+    ]
+   ],
+   "source": "lwn-net",
+   "summary": "Greg Kroah-Hartman has announced the release of the 6.12.124, 6.6.167, and 6.1.197 stable kernels. He has also explained why there was no -rc announcement ahead of their release: I was trying to take it a bit easy over the holiday break, but the constant \"why…",
+   "title": "Three stable kernels for Wednesday",
+   "url": "https://lwn.net/Articles/1117028/"
   },
   "bc4371e76e": {
    "added": 1798548275,
@@ -4879,6 +5009,21 @@
    "title": "LoongArch Sees New BPF JIT Features & Other Improvements For Linux 7.5",
    "url": "https://www.phoronix.com/news/Linux-7.5-LoongArch"
   },
+  "d870339613": {
+   "added": 1798652652,
+   "id": "d870339613",
+   "published": 1798462800,
+   "refs": [
+    [
+     "Brendan Gregg",
+     "http://www.brendangregg.com/blog//2026-12-29/performance-prompts.html"
+    ]
+   ],
+   "source": "brendan-gregg",
+   "summary": "We've entered a new performance engineering era, one focused on AI prompts, skills, and agents. This is the third era I've encountered after performance math (1960s-2000s) and performance tools (2000s-2020s).",
+   "title": "Performance Prompts",
+   "url": "http://www.brendangregg.com/blog//2026-12-29/performance-prompts.html"
+  },
   "d91c78150f": {
    "added": 1797587940,
    "id": "d91c78150f",
@@ -4909,6 +5054,26 @@
    "summary": "In this article, Alex Bennee provides a summary of the history of VirtIO and the areas Linaro is working on for the future. Read the blog to find out more.",
    "title": "Working on VirtIO",
    "url": "https://www.linaro.org/blog/working-on-virtio/"
+  },
+  "daa16320bd": {
+   "added": 1798652652,
+   "id": "daa16320bd",
+   "published": 1798635224,
+   "refs": [
+    [
+     "kernel.org",
+     "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.1.197"
+    ],
+    [
+     "Announcement",
+     "https://lore.kernel.org/lkml/?q=s%3A%22Linux%206.1.197%22"
+    ]
+   ],
+   "source": "kernel-org",
+   "summary": "Longterm maintenance update for the 6.1 series.",
+   "title": "Linux 6.1.197",
+   "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.1.197",
+   "version": "6.1.197"
   },
   "daab70b620": {
    "added": 1798548275,
