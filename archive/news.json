@@ -6,8 +6,8 @@
    "url": "https://9to5linux.com/feed"
   },
   "asahi": {
-   "etag": "\"6b30d5c6-600e\"",
-   "modified": "Sun, 27 Dec 2026 09:09:26 GMT",
+   "etag": "\"6b30d5c3-600e\"",
+   "modified": "Sun, 27 Dec 2026 09:09:23 GMT",
    "url": "https://asahilinux.org/blog/index.xml"
   },
   "bgregg": {
@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b356699-29957\"",
-   "modified": "Wed, 30 Dec 2026 20:16:25 GMT",
+   "etag": "\"6b35d76f-29957\"",
+   "modified": "Thu, 31 Dec 2026 04:17:51 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Wed, 30 Dec 2026 23:28:42 GMT",
+   "modified": "Thu, 31 Dec 2026 06:30:25 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnygqpx08ltp-cpb\"",
-   "modified": "Wed, 30 Dec 2026 23:41:04 GMT",
+   "etag": "\"dnyppe4gzgu1-cpb\"",
+   "modified": "Thu, 31 Dec 2026 06:42:30 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,7 +86,7 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"f73d5e019dec565f0c0588c04c63c543058e53269e2261f07f8dea394dc20a04\"",
+   "etag": "\"8380c25d7d794e62866e5bafd16218626cd0deefdc3fa6bbf38297829cfe8954\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
@@ -102,17 +102,17 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Wed, 30 Dec 2026 23:43:34 GMT",
+   "modified": "Thu, 31 Dec 2026 06:42:05 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"52396-663e1e1d42440\"",
-   "modified": "Wed, 30 Dec 2026 23:01:07 GMT",
+   "etag": "\"52396-663e7bfdc90ec\"",
+   "modified": "Thu, 31 Dec 2026 06:01:07 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"10bb31-663e1e7a94472\"",
-   "modified": "Wed, 30 Dec 2026 23:02:45 GMT",
+   "etag": "\"10bb31-663e6eeff06b7\"",
+   "modified": "Thu, 31 Dec 2026 05:02:43 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
@@ -122,14 +122,14 @@
   },
   "thehackernews": {
    "etag": null,
-   "modified": "Wed, 30 Dec 2026 23:23:49 GMT",
+   "modified": "Thu, 31 Dec 2026 06:22:36 GMT",
    "url": "https://feeds.feedburner.com/TheHackersNews"
   }
  },
  "cves": {
   "7.4": 4001
  },
- "fetched": 1798674219,
+ "fetched": 1798699353,
  "status": {
   "longterm": [
    {
@@ -1299,6 +1299,21 @@
    "title": "Several vulnerabilities have been discovered in the Linux kernel",
    "url": "https://lwn.net/Articles/1097401/"
   },
+  "2e39b37c80": {
+   "added": 1798699353,
+   "id": "2e39b37c80",
+   "published": 1798675506,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Box64-0.4.6-Released"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Box64 is out with a year-end release for this user-space x86_64 emulator that works across ARM64, RISC-V 64-bit, and LoongArch Linux systems. Box64 is one of the leading options for those wanting to run x86_64 binaries likes games on ARM64 Linux platforms…",
+   "title": "Box64 0.4.6 Released With Scalability Fixes, Better Non-4K Pagesize Handling",
+   "url": "https://www.phoronix.com/news/Box64-0.4.6-Released"
+  },
   "2e663bc94e": {
    "added": 1797587940,
    "id": "2e663bc94e",
@@ -1719,6 +1734,21 @@
    "summary": "All of the tooling updates for Linux's perf subsystem were merged this week for Linux 7.5 from new CPU reporting capabilities to lowering the per-symbol memory overhead…",
    "title": "Linux 7.5 Perf Tools Adds AMD Zen 6 Metrics, Gets Ready For Diamond Rapids & Nova Lake",
    "url": "https://www.phoronix.com/news/Linux-7.5-Perf-Tools"
+  },
+  "43ab4497de": {
+   "added": 1798699353,
+   "id": "43ab4497de",
+   "published": 1798681606,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Top-Phoronix-Articles-2026"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "So far this year on Phoronix were 229 original Linux hardware reviews / multi-page featured benchmark articles (a 230th still should be out tomorrow...) with a wide range of CPU, GPU, and other hardware testing plus kernel performance benchmarks, Linux…",
+   "title": "Intel Graphics, NVIDIA Vera & Ryzen 9 9950X3D2 Topped 2026 For Linux Fans",
+   "url": "https://www.phoronix.com/news/Top-Phoronix-Articles-2026"
   },
   "44a3e67d0d": {
    "added": 1797635061,
@@ -5038,6 +5068,21 @@
    "summary": "Early in the 7.4 merge window, Greg Kroah-Hartman applied a patch that caused the kernel to be marked as tainted whenever user space manually binds or unbinds a device driver to a device.",
    "title": "Tainting (or not) on manual driver binding",
    "url": "https://lwn.net/Articles/1103714/"
+  },
+  "d72c8a0861": {
+   "added": 1798699353,
+   "id": "d72c8a0861",
+   "published": 1798684560,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/GNU-Hurd-NVMe-SSD-UEFI"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "While it was only earlier today that the GNU Hurd Q3-2026 status report was published, hours later the Q4-2026 status report was publishes ahead of New Year's Eve.",
+   "title": "GNU Hurd Achieves Booting In UEFI - Early Support Too For Booting From An NVMe SSD",
+   "url": "https://www.phoronix.com/news/GNU-Hurd-NVMe-SSD-UEFI"
   },
   "d7e13f0bde": {
    "added": 1798491174,
