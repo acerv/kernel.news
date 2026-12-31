@@ -1,8 +1,8 @@
 {
  "cache": {
   "9to5linux": {
-   "etag": "W/\"6d908de5991260314cdbb78c437f485a-br\"",
-   "modified": "Wed, 30 Dec 2026 20:16:28 GMT",
+   "etag": "W/\"395180b6697becbeee019f7742cae649-br\"",
+   "modified": "Thu, 31 Dec 2026 13:46:28 GMT",
    "url": "https://9to5linux.com/feed"
   },
   "asahi": {
@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b35d76f-29957\"",
-   "modified": "Thu, 31 Dec 2026 04:17:51 GMT",
+   "etag": "\"6b3647b2-29957\"",
+   "modified": "Thu, 31 Dec 2026 12:16:50 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Thu, 31 Dec 2026 06:30:25 GMT",
+   "modified": "Thu, 31 Dec 2026 15:13:16 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnyppe4gzgu1-cpb\"",
-   "modified": "Thu, 31 Dec 2026 06:42:30 GMT",
+   "etag": "W/\"78d0cebc8c668032e1a7dfb561200ab9\"",
+   "modified": null,
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"8380c25d7d794e62866e5bafd16218626cd0deefdc3fa6bbf38297829cfe8954\"",
+   "etag": "\"fe3db36e597558d45483b7aec63cd2726de7437c0e0e5ec47f4fe4be48122afb\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"f592556f60ba18a9116744bde4e6efd9d8de0f7e0ea1f7c86b821f4bbded5b9d\"",
+   "etag": "\"f932e87f4d2c58062ec3a2b373d99ceceb6e2da560f2d90ab6908a930a29eaf6\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,34 +102,34 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Thu, 31 Dec 2026 06:42:05 GMT",
+   "modified": "Thu, 31 Dec 2026 15:23:43 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"52396-663e7bfdc90ec\"",
-   "modified": "Thu, 31 Dec 2026 06:01:07 GMT",
+   "etag": "\"52396-663ef4b181f80\"",
+   "modified": "Thu, 31 Dec 2026 15:01:08 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"10bb31-663e6eeff06b7\"",
-   "modified": "Thu, 31 Dec 2026 05:02:43 GMT",
+   "etag": "\"10bb31-663ee7a20cab6\"",
+   "modified": "Thu, 31 Dec 2026 14:02:42 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
-   "etag": "\"6b0b4c69-d1026\"",
-   "modified": "Sat, 28 Nov 2026 21:49:29 GMT",
+   "etag": "\"6b0b4c6a-d1026\"",
+   "modified": "Sat, 28 Nov 2026 21:49:30 GMT",
    "url": "https://a13xp0p0v.github.io/feed.xml"
   },
   "thehackernews": {
    "etag": null,
-   "modified": "Thu, 31 Dec 2026 06:22:36 GMT",
+   "modified": "Thu, 31 Dec 2026 15:07:57 GMT",
    "url": "https://feeds.feedburner.com/TheHackersNews"
   }
  },
  "cves": {
   "7.4": 4001
  },
- "fetched": 1798699353,
+ "fetched": 1798730675,
  "status": {
   "longterm": [
    {
@@ -1490,6 +1490,21 @@
    "summary": "Chronicling Cloudflare’s eight-year journey with eBPF, starting with the move from hardware to the eBPF ecosystem",
    "title": "Cloudflare’s eBPF Replatforming Part 1: The eBPF Pivot – From Hardware Lock-in to Programmable Networking",
    "url": "https://ebpf.io/blog/cloudflare-replatforming-1"
+  },
+  "3695ab4d37": {
+   "added": 1798730675,
+   "id": "3695ab4d37",
+   "published": 1798718363,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-Sun-3-LLM-Resurrection"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "While the Linux kernel has been dropping a lot of old hardware support this year due to falling into disrepair without active maintenance and being functionally obsolete while just leading to LLM noise, one area of Linux vintage hardware support that remains…",
+   "title": "Claude AI Brought Linux On Late 1980s Sun Microsystems Workstations Back To Life",
+   "url": "https://www.phoronix.com/news/Linux-Sun-3-LLM-Resurrection"
   },
   "375f0b27ba": {
    "added": 1797587940,
@@ -3185,6 +3200,21 @@
    "title": "REJECTED: CVE-2026-142883: io_uring/sqpoll: don't set IO_SQ_THREAD_SHOULD_STOP on thread exit",
    "url": "https://lore.kernel.org/linux-cve-announce/2026122126-REJECTED-b695@gregkh/"
   },
+  "825d1668e8": {
+   "added": 1798730675,
+   "id": "825d1668e8",
+   "published": 1798715750,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/ASUS-Aura-RGB-LED-Linux-7.5"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "If you happen to have an ASUS ROG NVMe external enclosure like the ROG STRIX Arion, the \"asus-aura-scsi\" driver was merged for Linux 7.5 to allow controlling the RGB LED lighting with the device…",
+   "title": "Linux 7.5 Introduces New Driver For RGB LEDs ON ASUS NVMe Enclosures",
+   "url": "https://www.phoronix.com/news/ASUS-Aura-RGB-LED-Linux-7.5"
+  },
   "825f72cff9": {
    "added": 1797587940,
    "id": "825f72cff9",
@@ -3490,6 +3520,21 @@
    "summary": "GNU Linux-libre 7.4 kernel is now available for download for those who want to build a 100% free computer and seek 100% freedom for their PCs, based on Linux kernel 7.4.",
    "title": "GNU Linux-Libre 7.4 Kernel Is Now Available for Software Freedom Lovers",
    "url": "https://9to5linux.com/gnu-linux-libre-7-4-kernel-is-now-available-for-software-freedom-lovers"
+  },
+  "9183d18641": {
+   "added": 1798730675,
+   "id": "9183d18641",
+   "published": 1798708176,
+   "refs": [
+    [
+     "linux-cve-announce",
+     "https://lore.kernel.org/linux-cve-announce/2026123126-REJECTED-4b24@gregkh/"
+    ]
+   ],
+   "source": "linux-cve-announce",
+   "summary": "CVE-2026-146176 has now been rejected and is no longer a valid CVE.",
+   "title": "REJECTED: CVE-2026-146176: USB: cdc-acm: refuse writes after disconnect",
+   "url": "https://lore.kernel.org/linux-cve-announce/2026123126-REJECTED-4b24@gregkh/"
   },
   "91ca0dd820": {
    "added": 1797635349,
@@ -3966,6 +4011,21 @@
    "title": "CVE-2026-157642: netfilter: nf_conntrack_reasm: do not set transport header to fragment header",
    "url": "https://lore.kernel.org/linux-cve-announce/2026122204-CVE-2026-157642-a4aa@gregkh/"
   },
+  "a1cd42f9ea": {
+   "added": 1798730675,
+   "id": "a1cd42f9ea",
+   "published": 1798716619,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/NVIDIA-VA-API-Ultra-Direct"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "While NVIDIA developed an open-source VA-API driver built atop Vulkan Video, coincidentally there is a major update to the open-source/third-party NVIDIA VA-API driver that originally provided VA-API support atop the NVIDIA NVDEC CUDA interfaces.",
+   "title": "NVIDIA VA-API Driver \"Ultra Direct Edition\" Brings Zero-Copy Decoding, No CUDA",
+   "url": "https://www.phoronix.com/news/NVIDIA-VA-API-Ultra-Direct"
+  },
   "a31e4fe575": {
    "added": 1797587940,
    "id": "a31e4fe575",
@@ -4025,6 +4085,21 @@
    "summary": "Next week we'll be in Paris for Kernel Recipes! We’re pleased to sponsor this gathering of the kernel community and contribute a talk on upstream H.264 and HEVC decoding for Rockchip RK3588/RK3576.",
    "title": "Decoding with Rockchip at Kernel Recipes 2026",
    "url": "https://www.collabora.com/news-and-blog/news-and-events/decoding-with-rockchip-at-kernel-recipes-2026.html"
+  },
+  "a781860782": {
+   "added": 1798730675,
+   "id": "a781860782",
+   "published": 1798724787,
+   "refs": [
+    [
+     "9to5Linux",
+     "https://9to5linux.com/enlightenment-0-28-1-released-with-networking-audio-and-bluetooth-fixes"
+    ]
+   ],
+   "source": "9to5linux",
+   "summary": "Enlightenment 0.28.1 desktop environment is now available for download with various fixes and improvements to networking, audio, Bluetooth, display configuration, power management, and desktop stability.",
+   "title": "Enlightenment 0.28.1 Released with Networking, Audio, and Bluetooth Fixes",
+   "url": "https://9to5linux.com/enlightenment-0-28-1-released-with-networking-audio-and-bluetooth-fixes"
   },
   "a87a49bed6": {
    "added": 1797635349,
