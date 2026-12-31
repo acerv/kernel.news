@@ -31,7 +31,7 @@
    "url": "https://lore.kernel.org/linux-cve-announce/new.atom"
   },
   "ebpf": {
-   "etag": "W/\"f5d1a0841e7a57c2587bc39f4c8d963a-ssl\"",
+   "etag": "W/\"6ae2c18e1ff2ac30378d31a9f4475da5-ssl\"",
    "modified": null,
    "url": "https://ebpf.io/blog/rss.xml"
   },
@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b3647b2-29957\"",
-   "modified": "Thu, 31 Dec 2026 12:16:50 GMT",
+   "etag": "\"6b36b818-29957\"",
+   "modified": "Thu, 31 Dec 2026 20:16:24 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Thu, 31 Dec 2026 15:13:16 GMT",
+   "modified": "Thu, 31 Dec 2026 21:35:14 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "W/\"78d0cebc8c668032e1a7dfb561200ab9\"",
-   "modified": null,
+   "etag": "\"dnz92hrpobul-cpb\"",
+   "modified": "Thu, 31 Dec 2026 21:52:57 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"fe3db36e597558d45483b7aec63cd2726de7437c0e0e5ec47f4fe4be48122afb\"",
+   "etag": "\"32e32d46ac0708da08f9b101e5c44aff80538d1a9a81c01259cae79414dfc47b\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"f932e87f4d2c58062ec3a2b373d99ceceb6e2da560f2d90ab6908a930a29eaf6\"",
+   "etag": "\"38e61df2dc11d543389c1470beedf48433f9bad77ccf2282e26eb1c0d9704a9f\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,34 +102,34 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Thu, 31 Dec 2026 15:23:43 GMT",
+   "modified": "Thu, 31 Dec 2026 21:55:11 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"52396-663ef4b181f80\"",
-   "modified": "Thu, 31 Dec 2026 15:01:08 GMT",
+   "etag": "\"52396-663f4529a1114\"",
+   "modified": "Thu, 31 Dec 2026 21:01:09 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"10bb31-663ee7a20cab6\"",
-   "modified": "Thu, 31 Dec 2026 14:02:42 GMT",
+   "etag": "\"11309f-663f381be996e\"",
+   "modified": "Thu, 31 Dec 2026 20:02:45 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
-   "etag": "\"6b0b4c6a-d1026\"",
-   "modified": "Sat, 28 Nov 2026 21:49:30 GMT",
+   "etag": "\"6b0b4c69-d1026\"",
+   "modified": "Sat, 28 Nov 2026 21:49:29 GMT",
    "url": "https://a13xp0p0v.github.io/feed.xml"
   },
   "thehackernews": {
    "etag": null,
-   "modified": "Thu, 31 Dec 2026 15:07:57 GMT",
+   "modified": "Thu, 31 Dec 2026 21:38:23 GMT",
    "url": "https://feeds.feedburner.com/TheHackersNews"
   }
  },
  "cves": {
   "7.4": 4001
  },
- "fetched": 1798730675,
+ "fetched": 1798754111,
  "status": {
   "longterm": [
    {
@@ -5588,6 +5588,21 @@
    "summary": "The qcomtee_cb_params_to_args() walks the argument array QTEE asked for and indexes the parameter array the supplicant supplied, but it never looks at num_params.",
    "title": "CVE-2026-157688: tee: qcomtee: user: check the parameter count from the supplicant",
    "url": "https://lore.kernel.org/linux-cve-announce/2026122213-CVE-2026-157688-71a4@gregkh/"
+  },
+  "ece4c78229": {
+   "added": 1798754111,
+   "id": "ece4c78229",
+   "published": 1798747733,
+   "refs": [
+    [
+     "people.kernel.org",
+     "https://people.kernel.org/kuba/netdev-bugs-in-2026"
+    ]
+   ],
+   "source": "people-kernel-org",
+   "summary": "So much has changed around us in 2026 that writing a traditional retrospective for an open source software project feels completely out of place.",
+   "title": "netdev (bugs) in 2026",
+   "url": "https://people.kernel.org/kuba/netdev-bugs-in-2026"
   },
   "edccdb2647": {
    "added": 1797587940,
