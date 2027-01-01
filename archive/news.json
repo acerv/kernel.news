@@ -6,8 +6,8 @@
    "url": "https://9to5linux.com/feed"
   },
   "asahi": {
-   "etag": "\"6b30d5c3-600e\"",
-   "modified": "Sun, 27 Dec 2026 09:09:23 GMT",
+   "etag": "\"6b30d5c6-600e\"",
+   "modified": "Sun, 27 Dec 2026 09:09:26 GMT",
    "url": "https://asahilinux.org/blog/index.xml"
   },
   "bgregg": {
@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b37611f-29957\"",
-   "modified": "Fri, 01 Jan 2027 08:17:35 GMT",
+   "etag": "\"6b37d644-29957\"",
+   "modified": "Fri, 01 Jan 2027 16:37:24 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Fri, 01 Jan 2027 11:18:40 GMT",
+   "modified": "Fri, 01 Jan 2027 19:40:49 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnzq6l6913eo-cnt\"",
-   "modified": "Fri, 01 Jan 2027 11:17:37 GMT",
+   "etag": "\"do0173m47bnb-cp7\"",
+   "modified": "Fri, 01 Jan 2027 19:55:30 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"1663b97b4698aa87803beee6650046998879c05527c019b2ea1fce7c28b926d7\"",
+   "etag": "\"13b8c0671d2e0d4ccd3087232152b6e03e3a6b98a71aad830be156eb730b93c3\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"7df56c075336113a090e13fd63834fe2ebb6fe45fe75b45d867c44685654925e\"",
+   "etag": "\"2c2277a54c48198f0eec8a26d84ee0400ad821e2c0a3e5e84d5827f603e11837\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,34 +102,34 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Fri, 01 Jan 2027 11:20:12 GMT",
+   "modified": "Fri, 01 Jan 2027 19:57:37 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"52396-664000f0e3c6f\"",
-   "modified": "Fri, 01 Jan 2027 11:01:15 GMT",
+   "etag": "\"52396-66406c3ca9e63\"",
+   "modified": "Fri, 01 Jan 2027 19:01:17 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"11309f-6640014c314d4\"",
-   "modified": "Fri, 01 Jan 2027 11:02:51 GMT",
+   "etag": "\"11309f-664051bd2c6ba\"",
+   "modified": "Fri, 01 Jan 2027 17:02:44 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
-   "etag": "\"6b0b4c69-d1026\"",
-   "modified": "Sat, 28 Nov 2026 21:49:29 GMT",
+   "etag": "\"6b0b4c6a-d1026\"",
+   "modified": "Sat, 28 Nov 2026 21:49:30 GMT",
    "url": "https://a13xp0p0v.github.io/feed.xml"
   },
   "thehackernews": {
    "etag": null,
-   "modified": "Fri, 1 Jan 2027 10:32:48 GMT",
+   "modified": "Fri, 1 Jan 2027 19:38:33 GMT",
    "url": "https://feeds.feedburner.com/TheHackersNews"
   }
  },
  "cves": {
   "7.4": 4001
  },
- "fetched": 1798802425,
+ "fetched": 1798833505,
  "status": {
   "longterm": [
    {
@@ -696,6 +696,21 @@
    "title": "CVE-2026-157641: net/mlx5: Enter error state on surprise removal",
    "url": "https://lore.kernel.org/linux-cve-announce/2026122204-CVE-2026-157641-02fc@gregkh/"
   },
+  "1717445137": {
+   "added": 1798833505,
+   "id": "1717445137",
+   "published": 1798803392,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-exFAT"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "In addition to working on the modern NTFS driver for Linux as maintainer, Namjae Jeon also continues maintaining the exFAT file-system driver for the Linux kernel. For this week's Linux 7.5 merge, exFAT saw mostly an assortment of bug fixes…",
+   "title": "exFAT Driver Sees Several Fixes For Linux 7.5",
+   "url": "https://www.phoronix.com/news/Linux-7.5-exFAT"
+  },
   "176dc123a4": {
    "added": 1798216798,
    "id": "176dc123a4",
@@ -835,6 +850,21 @@
    "summary": "This article takes a technical deep dive into how virtio-msg works and explores the protocol, initialization flow, notifications, and example bus bindings such as FF-A, PCI, and Xen.",
    "title": "How virtio-msg Works: A Technical Deep Dive into Message-Based Virtio",
    "url": "https://www.linaro.org/blog/how-virtio-msg-works-a-technical-deep-dive-into-message-based-virtio-1/"
+  },
+  "1b9b7b5bb2": {
+   "added": 1798833505,
+   "id": "1b9b7b5bb2",
+   "published": 1798813834,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/AMDGPU-HDR-Better-2027"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Igalia engineer Melissa Wen has been working on improving high dynamic range (HDR) support for AMD graphics on Linux in cooperation with Valve and AMD.",
+   "title": "Igalia Continues Improving AMDGPU HDR Linux Support",
+   "url": "https://www.phoronix.com/news/AMDGPU-HDR-Better-2027"
   },
   "1c942a6ed3": {
    "added": 1798577398,
@@ -1659,6 +1689,21 @@
    "summary": "We are glad to announce that video recordings of the talks are available on our YouTube channel. You can use the complete conference playlist or look for “video” links in each contribution in the schedule",
    "title": "Linux Plumbers Conference: LPC 2026 Video recordings are available",
    "url": "https://lpc.events/blog/current/index.php/2026/10/19/lpc-2026-video-recordings-are-available/"
+  },
+  "3f735a8e3b": {
+   "added": 1798833505,
+   "id": "3f735a8e3b",
+   "published": 1798815507,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-More-Networking"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Fueled on by AI/LLMs, in recent months the Linux networking subsystem and the various WiFi drivers have seen various fixes to protect against malicious access points. That work has continued with Linux 7.5 seeing more hardening against malicious WiFi APs…",
+   "title": "Linux 7.5 Continues Hardening The Network Code Against Malicious APs",
+   "url": "https://www.phoronix.com/news/Linux-7.5-More-Networking"
   },
   "3f83549f05": {
    "added": 1797635061,
@@ -4252,6 +4297,21 @@
    "title": "Bcachefs 1.40 Benchmarks Show Faster Random Reads But Slower Elsewhere",
    "url": "https://www.phoronix.com/review/bcachefs-140"
   },
+  "b00465145e": {
+   "added": 1798833505,
+   "id": "b00465145e",
+   "published": 1798804113,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Felix86-83p-Native-Performance"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Felix86 as the open-source user-space emulator for enabling x86/x86_64 applications and games to run on RISC-V hardware is out with a new release. This JIT-based translation of x86 instructions to RISC-V is now benchmarking up to 83% of the native performance…",
+   "title": "Felix86 Emulator For x86_64 Games/Apps On RISC-V Up To 83% The Native Performance",
+   "url": "https://www.phoronix.com/news/Felix86-83p-Native-Performance"
+  },
   "b27c60558d": {
    "added": 1798515909,
    "id": "b27c60558d",
@@ -5014,6 +5074,25 @@
    "summary": "Following today's Linux 7.4 stable kernel release, the GNU Linux-libre 7.4-gnu downstream kernel is now out for that kernel flavor that strips out non-free-software microcode/firmware elements, other blob-like data in the C code, and stripping out the ability…",
    "title": "GNU Linux-Libre 7.4 Released, \"Free The Firmware\" Call To Reverse Engineer More Firmware",
    "url": "https://www.phoronix.com/news/GNU-Linux-Libre-7.4-gnu"
+  },
+  "d1daaffdd1": {
+   "added": 1798833505,
+   "id": "d1daaffdd1",
+   "published": 1798818555,
+   "refs": [
+    [
+     "forum.qubes-os.org",
+     "https://forum.qubes-os.org/t/qubes-virtio-gpu-technical-preview/44790"
+    ],
+    [
+     "Lobsters",
+     "https://lobste.rs/s/gmvfn9/qubes_virtio_gpu_technical_preview"
+    ]
+   ],
+   "source": "lobsters",
+   "summary": "",
+   "title": "Qubes virtio-gpu Technical Preview",
+   "url": "https://forum.qubes-os.org/t/qubes-virtio-gpu-technical-preview/44790"
   },
   "d26157a1dc": {
    "added": 1797619529,
