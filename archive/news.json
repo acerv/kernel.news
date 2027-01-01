@@ -1,13 +1,13 @@
 {
  "cache": {
   "9to5linux": {
-   "etag": "W/\"395180b6697becbeee019f7742cae649-br\"",
-   "modified": "Thu, 31 Dec 2026 13:46:28 GMT",
+   "etag": "W/\"3d90812b5c0f917fe803a5f099c3e0a2-br\"",
+   "modified": "Fri, 01 Jan 2027 00:45:17 GMT",
    "url": "https://9to5linux.com/feed"
   },
   "asahi": {
-   "etag": "\"6b30d5c3-600e\"",
-   "modified": "Sun, 27 Dec 2026 09:09:23 GMT",
+   "etag": "\"6b30d5c6-600e\"",
+   "modified": "Sun, 27 Dec 2026 09:09:26 GMT",
    "url": "https://asahilinux.org/blog/index.xml"
   },
   "bgregg": {
@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b36b818-29957\"",
-   "modified": "Thu, 31 Dec 2026 20:16:24 GMT",
+   "etag": "\"6b36f05d-29957\"",
+   "modified": "Fri, 01 Jan 2027 00:16:29 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Thu, 31 Dec 2026 21:35:14 GMT",
+   "modified": "Fri, 01 Jan 2027 02:36:30 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"dnz92hrpobul-cpb\"",
-   "modified": "Thu, 31 Dec 2026 21:52:57 GMT",
+   "etag": "\"dnzfcv31vcf8-cnt\"",
+   "modified": "Fri, 01 Jan 2027 02:48:37 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"32e32d46ac0708da08f9b101e5c44aff80538d1a9a81c01259cae79414dfc47b\"",
+   "etag": "\"4bdcd807ab3982f108c9bc2b5e3cbbb0b8d81e3ce784ab00ccd75dffa03aa778\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"38e61df2dc11d543389c1470beedf48433f9bad77ccf2282e26eb1c0d9704a9f\"",
+   "etag": "\"31bb4eeba367466fb8d533c2b3ebf874fca936d69a10f5c075a43808ce2718c4\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,34 +102,34 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Thu, 31 Dec 2026 21:55:11 GMT",
+   "modified": "Fri, 01 Jan 2027 02:49:33 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"52396-663f4529a1114\"",
-   "modified": "Thu, 31 Dec 2026 21:01:09 GMT",
+   "etag": "\"52396-663f8839fcaf9\"",
+   "modified": "Fri, 01 Jan 2027 02:01:11 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"11309f-663f381be996e\"",
-   "modified": "Thu, 31 Dec 2026 20:02:45 GMT",
+   "etag": "\"11309f-663f88930df4d\"",
+   "modified": "Fri, 01 Jan 2027 02:02:44 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
-   "etag": "\"6b0b4c69-d1026\"",
-   "modified": "Sat, 28 Nov 2026 21:49:29 GMT",
+   "etag": "\"6b0b4c6a-d1026\"",
+   "modified": "Sat, 28 Nov 2026 21:49:30 GMT",
    "url": "https://a13xp0p0v.github.io/feed.xml"
   },
   "thehackernews": {
    "etag": null,
-   "modified": "Thu, 31 Dec 2026 21:38:23 GMT",
+   "modified": "Fri, 1 Jan 2027 02:13:14 GMT",
    "url": "https://feeds.feedburner.com/TheHackersNews"
   }
  },
  "cves": {
   "7.4": 4001
  },
- "fetched": 1798754111,
+ "fetched": 1798771799,
  "status": {
   "longterm": [
    {
@@ -421,6 +421,21 @@
    "summary": "Salix 2026.12 distribution is now available for download as a major release that comes with Xfce 4.20, Linux kernel 6.18 LTS, GRUB bootloader, and a more streamlined installation.",
    "title": "Slackware-Based Salix 2026.12 Released with Linux Kernel 6.18 LTS, Xfce 4.20",
    "url": "https://9to5linux.com/slackware-based-salix-2026-12-released-with-linux-kernel-6-18-lts-xfce-4-20"
+  },
+  "0924dba4c6": {
+   "added": 1798771799,
+   "id": "0924dba4c6",
+   "published": 1798764482,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Older-Laptops-HDR"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "While Intel has been supporting High Dynamic Range (HDR) with their newer generations of iGPUs/dGPUs, a limitation not widely published was that it hasn't worked for older Intel laptops with pre-Icelake hardware.",
+   "title": "Linux 7.5 Finally Enables HDR Support For Pre-Icelake Intel Laptops",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Older-Laptops-HDR"
   },
   "09a2d594be": {
    "added": 1798577398,
