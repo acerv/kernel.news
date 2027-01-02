@@ -6,8 +6,8 @@
    "url": "https://9to5linux.com/feed"
   },
   "asahi": {
-   "etag": "\"6b30d5c6-600e\"",
-   "modified": "Sun, 27 Dec 2026 09:09:26 GMT",
+   "etag": "\"6b30d5c3-600e\"",
+   "modified": "Sun, 27 Dec 2026 09:09:23 GMT",
    "url": "https://asahilinux.org/blog/index.xml"
   },
   "bgregg": {
@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b37d644-29957\"",
-   "modified": "Fri, 01 Jan 2027 16:37:24 GMT",
+   "etag": "\"6b3841d5-29957\"",
+   "modified": "Sat, 02 Jan 2027 00:16:21 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Fri, 01 Jan 2027 19:40:49 GMT",
+   "modified": "Sat, 02 Jan 2027 01:02:04 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"do0173m47bnb-cp7\"",
-   "modified": "Fri, 01 Jan 2027 19:55:30 GMT",
+   "etag": "\"do07zuggefmn-cp7\"",
+   "modified": "Sat, 02 Jan 2027 01:15:09 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"13b8c0671d2e0d4ccd3087232152b6e03e3a6b98a71aad830be156eb730b93c3\"",
+   "etag": "\"f93d3a1b695609102c4615f1350f6191f91f8011d2b496b9698411a0784fe45a\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"2c2277a54c48198f0eec8a26d84ee0400ad821e2c0a3e5e84d5827f603e11837\"",
+   "etag": "\"fd66052326039b99ee604cc273f0b094b0c7cde7a37971b7bcf5e5d155d22ce3\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,17 +102,17 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Fri, 01 Jan 2027 19:57:37 GMT",
+   "modified": "Sat, 02 Jan 2027 01:15:04 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"52396-66406c3ca9e63\"",
-   "modified": "Fri, 01 Jan 2027 19:01:17 GMT",
+   "etag": "\"52396-6640bca859d44\"",
+   "modified": "Sat, 02 Jan 2027 01:01:05 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"11309f-664051bd2c6ba\"",
-   "modified": "Fri, 01 Jan 2027 17:02:44 GMT",
+   "etag": "\"11309f-6640a2322edc1\"",
+   "modified": "Fri, 01 Jan 2027 23:02:42 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
@@ -122,14 +122,14 @@
   },
   "thehackernews": {
    "etag": null,
-   "modified": "Fri, 1 Jan 2027 19:38:33 GMT",
+   "modified": "Sat, 2 Jan 2027 01:09:18 GMT",
    "url": "https://feeds.feedburner.com/TheHackersNews"
   }
  },
  "cves": {
   "7.4": 4001
  },
- "fetched": 1798833505,
+ "fetched": 1798852531,
  "status": {
   "longterm": [
    {
@@ -4251,6 +4251,21 @@
    "summary": "",
    "title": "Nftables, named sets, and counting things (some notes)",
    "url": "https://utcc.utoronto.ca/~cks/space/blog/linux/NftablesNamedSetsAndCounters"
+  },
+  "ad2cbc56a4": {
+   "added": 1798852531,
+   "id": "ad2cbc56a4",
+   "published": 1798836496,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Microsoft-More-Hyper-V-Linux"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Don't expect Microsoft to slow down their open-source/Linux contributions in 2027, especially as it pertains to Hyper-V and in turn their Azure infrastructure where Linux continues to dominate among their customers.",
+   "title": "Microsoft Triples The Size Of Their Hyper-V / Azure Linux Maintainer Team",
+   "url": "https://www.phoronix.com/news/Microsoft-More-Hyper-V-Linux"
   },
   "adcca428f2": {
    "added": 1797962397,
