@@ -1,8 +1,8 @@
 {
  "cache": {
   "9to5linux": {
-   "etag": "W/\"fd7157e0f6315aff533f36b8d0031375-br\"",
-   "modified": "Fri, 01 Jan 2027 07:01:41 GMT",
+   "etag": "W/\"91376023d123818cce5779ba5a71476e-br\"",
+   "modified": "Sat, 02 Jan 2027 07:43:13 GMT",
    "url": "https://9to5linux.com/feed"
   },
   "asahi": {
@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b3841d5-29957\"",
-   "modified": "Sat, 02 Jan 2027 00:16:21 GMT",
+   "etag": "\"6b387a7a-29957\"",
+   "modified": "Sat, 02 Jan 2027 04:18:02 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Sat, 02 Jan 2027 01:02:04 GMT",
+   "modified": "Sat, 02 Jan 2027 07:44:18 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"do07zuggefmn-cp7\"",
-   "modified": "Sat, 02 Jan 2027 01:15:09 GMT",
+   "etag": "\"do0gfcsvjv0n-cp7\"",
+   "modified": "Sat, 02 Jan 2027 07:51:33 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -102,17 +102,17 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Sat, 02 Jan 2027 01:15:04 GMT",
+   "modified": "Sat, 02 Jan 2027 07:52:35 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"52396-6640bca859d44\"",
-   "modified": "Sat, 02 Jan 2027 01:01:05 GMT",
+   "etag": "\"52396-66410d28ab9e6\"",
+   "modified": "Sat, 02 Jan 2027 07:01:14 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"11309f-6640a2322edc1\"",
-   "modified": "Fri, 01 Jan 2027 23:02:42 GMT",
+   "etag": "\"11309f-6640f2aa678c4\"",
+   "modified": "Sat, 02 Jan 2027 05:02:43 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
@@ -122,14 +122,14 @@
   },
   "thehackernews": {
    "etag": null,
-   "modified": "Sat, 2 Jan 2027 01:09:18 GMT",
+   "modified": "Sat, 2 Jan 2027 07:31:08 GMT",
    "url": "https://feeds.feedburner.com/TheHackersNews"
   }
  },
  "cves": {
   "7.4": 4001
  },
- "fetched": 1798852531,
+ "fetched": 1798876370,
  "status": {
   "longterm": [
    {
@@ -4635,6 +4635,21 @@
    "summary": "",
    "title": "Hardware State Read-Out in Kernel Mode-Setting (KMS)",
    "url": "https://www.mripard.dev/2026/12/09/drm-state-readout.html"
+  },
+  "bf95a63d5f": {
+   "added": 1798876370,
+   "id": "bf95a63d5f",
+   "published": 1798875793,
+   "refs": [
+    [
+     "9to5Linux",
+     "https://9to5linux.com/gentoo-based-mocaccinoos-27-01-released-with-improved-language-support"
+    ]
+   ],
+   "source": "9to5linux",
+   "summary": "MocaccinoOS 27.01 distribution is now available for download with Linux kernel 6.18.71 LTS, improved language support, Cinnamon 6.8.7, Mesa 26.3.2, and more.",
+   "title": "Gentoo-Based MocaccinoOS 27.01 Released with Improved Language Support",
+   "url": "https://9to5linux.com/gentoo-based-mocaccinoos-27-01-released-with-improved-language-support"
   },
   "bfeeaedddd": {
    "added": 1797635349,
