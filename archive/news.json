@@ -1,8 +1,8 @@
 {
  "cache": {
   "9to5linux": {
-   "etag": "W/\"91376023d123818cce5779ba5a71476e-br\"",
-   "modified": "Sat, 02 Jan 2027 07:43:13 GMT",
+   "etag": "W/\"c235e4146fbc832c51615ca7363307b1-br\"",
+   "modified": "Sat, 02 Jan 2027 08:51:08 GMT",
    "url": "https://9to5linux.com/feed"
   },
   "asahi": {
@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b387a7a-29957\"",
-   "modified": "Sat, 02 Jan 2027 04:18:02 GMT",
+   "etag": "\"6b38eaa9-29957\"",
+   "modified": "Sat, 02 Jan 2027 12:16:41 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Sat, 02 Jan 2027 07:44:18 GMT",
+   "modified": "Sat, 02 Jan 2027 15:25:42 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"do0gfcsvjv0n-cp7\"",
-   "modified": "Sat, 02 Jan 2027 07:51:33 GMT",
+   "etag": "\"do0q3fopsy0p-cpu\"",
+   "modified": "Sat, 02 Jan 2027 15:26:10 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"f93d3a1b695609102c4615f1350f6191f91f8011d2b496b9698411a0784fe45a\"",
+   "etag": "\"cb62b75adee44b860e3d4f9fcfa4e2b4e77605b05cea421b8fc32b133c65c40b\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"fd66052326039b99ee604cc273f0b094b0c7cde7a37971b7bcf5e5d155d22ce3\"",
+   "etag": "\"33d76805aff146a78f4a9ffda0b4bc1d629d581d2a7e14a2a119599ecbf8c117\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,17 +102,17 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Sat, 02 Jan 2027 07:52:35 GMT",
+   "modified": "Sat, 02 Jan 2027 15:26:08 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"52396-66410d28ab9e6\"",
-   "modified": "Sat, 02 Jan 2027 07:01:14 GMT",
+   "etag": "\"52396-664178780032c\"",
+   "modified": "Sat, 02 Jan 2027 15:01:20 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"11309f-6640f2aa678c4\"",
-   "modified": "Sat, 02 Jan 2027 05:02:43 GMT",
+   "etag": "\"11309f-66416b61826f1\"",
+   "modified": "Sat, 02 Jan 2027 14:02:47 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
@@ -122,14 +122,14 @@
   },
   "thehackernews": {
    "etag": null,
-   "modified": "Sat, 2 Jan 2027 07:31:08 GMT",
+   "modified": "Sat, 2 Jan 2027 14:25:36 GMT",
    "url": "https://feeds.feedburner.com/TheHackersNews"
   }
  },
  "cves": {
   "7.4": 4001
  },
- "fetched": 1798876370,
+ "fetched": 1798903615,
  "status": {
   "longterm": [
    {
