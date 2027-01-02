@@ -1,8 +1,8 @@
 {
  "cache": {
   "9to5linux": {
-   "etag": "W/\"c235e4146fbc832c51615ca7363307b1-br\"",
-   "modified": "Sat, 02 Jan 2027 08:51:08 GMT",
+   "etag": "W/\"d8a024754d9f7ad4901d293bce672873-br\"",
+   "modified": "Sat, 02 Jan 2027 17:48:14 GMT",
    "url": "https://9to5linux.com/feed"
   },
   "asahi": {
@@ -46,8 +46,8 @@
    "url": "https://hnrss.org/newest?q=linux+kernel&points=80"
   },
   "igalia": {
-   "etag": "\"6b38eaa9-29957\"",
-   "modified": "Sat, 02 Jan 2027 12:16:41 GMT",
+   "etag": "\"6b395b29-29957\"",
+   "modified": "Sat, 02 Jan 2027 20:16:41 GMT",
    "url": "https://www.igalia.com/feed.xml"
   },
   "kernelci": {
@@ -72,12 +72,12 @@
   },
   "linux-magazine": {
    "etag": null,
-   "modified": "Sat, 02 Jan 2027 15:25:42 GMT",
+   "modified": "Sat, 02 Jan 2027 20:47:18 GMT",
    "url": "https://www.linux-magazine.com/rss/feed/lmi_news"
   },
   "lobsters": {
-   "etag": "\"do0q3fopsy0p-cpu\"",
-   "modified": "Sat, 02 Jan 2027 15:26:10 GMT",
+   "etag": "\"do0wxvpsum2i-cpu\"",
+   "modified": "Sat, 02 Jan 2027 20:48:03 GMT",
    "url": "https://lobste.rs/t/linux.rss"
   },
   "ltp": {
@@ -86,12 +86,12 @@
    "url": "https://github.com/linux-test-project/ltp/releases.atom"
   },
   "lwn": {
-   "etag": "\"cb62b75adee44b860e3d4f9fcfa4e2b4e77605b05cea421b8fc32b133c65c40b\"",
+   "etag": "\"2f37e36c8871d97d1d0afbad76d17e7b99f4442f389d6a700a8630727fc4cf20\"",
    "modified": null,
    "url": "https://lwn.net/headlines/rss"
   },
   "lwn-features": {
-   "etag": "\"33d76805aff146a78f4a9ffda0b4bc1d629d581d2a7e14a2a119599ecbf8c117\"",
+   "etag": "\"4bbd20db09c37b53c94356e766e227ce7d446ac51d22c39d796fc3f844cfb6aa\"",
    "modified": null,
    "url": "https://lwn.net/headlines/Features"
   },
@@ -102,17 +102,17 @@
   },
   "phoronix": {
    "etag": null,
-   "modified": "Sat, 02 Jan 2027 15:26:08 GMT",
+   "modified": "Sat, 02 Jan 2027 20:50:31 GMT",
    "url": "https://www.phoronix.com/rss.php"
   },
   "planet": {
-   "etag": "\"52396-664178780032c\"",
-   "modified": "Sat, 02 Jan 2027 15:01:20 GMT",
+   "etag": "\"52396-6641bb7e8b9b0\"",
+   "modified": "Sat, 02 Jan 2027 20:01:12 GMT",
    "url": "https://planet.kernel.org/rss20.xml"
   },
   "planet-igalia": {
-   "etag": "\"11309f-66416b61826f1\"",
-   "modified": "Sat, 02 Jan 2027 14:02:47 GMT",
+   "etag": "\"11309f-6641bbd64accb\"",
+   "modified": "Sat, 02 Jan 2027 20:02:44 GMT",
    "url": "https://planet.igalia.com/atom.xml"
   },
   "popov": {
@@ -122,14 +122,14 @@
   },
   "thehackernews": {
    "etag": null,
-   "modified": "Sat, 2 Jan 2027 14:25:36 GMT",
+   "modified": "Sat, 2 Jan 2027 20:16:58 GMT",
    "url": "https://feeds.feedburner.com/TheHackersNews"
   }
  },
  "cves": {
   "7.4": 4001
  },
- "fetched": 1798903615,
+ "fetched": 1798923032,
  "status": {
   "longterm": [
    {
@@ -1581,6 +1581,21 @@
    "title": "Nouveau Patches Aim To Avoid Unnecessarily Waking NVIDIA Laptop GPUs So Often",
    "url": "https://www.phoronix.com/news/Nouveau-Reduce-Multi-GPU-Wake"
   },
+  "380ce79029": {
+   "added": 1798923032,
+   "id": "380ce79029",
+   "published": 1798921949,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/ReactOS-NVMe-Driver"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "On top of many other exciting ReactOS improvements in recent weeks, this open-source software project working to offer Windows application/driver binary compatibility now has a native NVMe storage driver.",
+   "title": "ReactOS Lands Initial NVMe Storage Driver For Improving Modern PC Compatibility",
+   "url": "https://www.phoronix.com/news/ReactOS-NVMe-Driver"
+  },
   "3a341f8bd7": {
    "added": 1798216798,
    "id": "3a341f8bd7",
@@ -2145,6 +2160,21 @@
    "summary": "Confidential computing—the use of hardware to keep virtual-machine (VM) memory private from the host—was a popular topic at KVM Forum 2026, accounting for about a fifth of the talks.",
    "title": "In-place memory conversion for confidential VMs",
    "url": "https://lwn.net/Articles/1113887/"
+  },
+  "53160f7158": {
+   "added": 1798923032,
+   "id": "53160f7158",
+   "published": 1798912093,
+   "refs": [
+    [
+     "9to5Linux",
+     "https://9to5linux.com/slax-linux-2027-01-released-with-bluetooth-pairing-and-easier-clock-setup"
+    ]
+   ],
+   "source": "9to5linux",
+   "summary": "Slax Linux 2027.01 is now available for download as the latest version of this portable Linux distro with updated components, Bluetooth pairing, and an easier clock setup.",
+   "title": "Slax Linux 2027.01 Released with Bluetooth Pairing and Easier Clock Setup",
+   "url": "https://9to5linux.com/slax-linux-2027-01-released-with-bluetooth-pairing-and-easier-clock-setup"
   },
   "5320ea4809": {
    "added": 1797884275,
@@ -3459,6 +3489,21 @@
    "summary": "The ReactOS project for providing an open-source operating system with Windows software/driver binary compatibility had a pretty successful 2026.",
    "title": "ReactOS Ends 2026 With Big Improvement Toward Booting On Modern Hardware & Driver Fixes",
    "url": "https://www.phoronix.com/news/ReactOS-2026-Arbiter"
+  },
+  "8d1462c6a5": {
+   "added": 1798923032,
+   "id": "8d1462c6a5",
+   "published": 1798921562,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/GhostBSD-December-2026"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "The GhostBSD project that is a desktop-focused BSD operating system published today their December 2026 development report. The past month saw a lot of activity for the project around improving WiFi and Bluetooth connectivity, more reliable WiFi, sound…",
+   "title": "GhostBSD Adds A Bluetooth Manager, WiFi Working After Suspend & Welcoming AI Policy",
+   "url": "https://www.phoronix.com/news/GhostBSD-December-2026"
   },
   "8d396c5fb9": {
    "added": 1798491174,
@@ -5252,6 +5297,21 @@
    "title": "Linux 6.18.70",
    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.70",
    "version": "6.18.70"
+  },
+  "d6a48f840f": {
+   "added": 1798923032,
+   "id": "d6a48f840f",
+   "published": 1798920982,
+   "refs": [
+    [
+     "Phoronix",
+     "https://www.phoronix.com/news/Linux-7.5-Turbostat"
+    ]
+   ],
+   "source": "phoronix",
+   "summary": "Turbostat, the command-line utility that lives within the Linux kernel source tree for reporting x86 CPU topology, clock frequencies, temperatures, power metrics, and other data will now also report Intel NPU power metrics…",
+   "title": "Turbostat With Linux 7.5 To Report Intel NPU Power Consumption",
+   "url": "https://www.phoronix.com/news/Linux-7.5-Turbostat"
   },
   "d725420997": {
    "added": 1797587940,
